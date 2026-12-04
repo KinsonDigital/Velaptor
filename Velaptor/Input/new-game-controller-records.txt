@@ -1,0 +1,66 @@
+# Game Controller DB for SDL in 2.0.16 format
+# Source: https://github.com/mdqinc/SDL_GameControllerDB
+
+# Windows
+    --Wired--
+❓03000938d5e040000ff02000000007200,Xbox One Controller,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,leftshoulder:b4,leftstick:b8,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b9,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,paddle1:b10,paddle2:b11,paddle3:b12,paddle4:b23,platform:Windows,
+
+# Mac OS X
+
+
+# Linux
+    --Wired-- Not in xbox mode no rumble
+❓030029e0373500008210000010010000,GameSir G7 SE,a:b0,b:b1,x:b3,y:b4,back:b10,guide:b12,start:b11,leftshoulder:b6,rightshoulder:b7,leftstick:b13,rightstick:b14,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:a5,righttrigger:a4,dpup:h0.1,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,platform:Linux,
+
+----------------------------
+
+    --Wired--
+✅0300604ec82d00000a31000014010000,8BitDo Ultimate 2C,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,platform:Linux,
+
+    --Wireless (BT)-- works, but does not have haptics
+❌0500a76938426974446f20556c746900,
+
+    --Wireless (2.4G)--
+✅0300604ec82d00000a31000014010000,8BitDo Ultimate 2C,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,platform:Linux,
+
+----------------------------
+
+-- The 8BitDo Zero 2 controllers have the following input protocol modes:
+1. switch -> Y + Start | Nintendo Switch input | GREEN LED
+2. dinput -> B + Start | Microsoft/Windows Direct Input
+3. xinput -> X + Start | XBox 360 controller input
+4. Keyboard -> R + Start | Acts as a keyboard
+
+03009e1dc82d00001890000011010000
+
+    --Wired-- switch mode
+✅0300d71f7e0500000920000000006803,8BitDo Zero 2,a:b1,b:b0,back:b6,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b4,rightshoulder:b5,start:b7,x:b3,y:b2,platform:Linux,
+
+
+    --Wireless (BT)-- dinput mode (start + X)
+✅0500846bc82d00003032000000010000,8BitDo Zero 2 (dinput mode),a:b1,b:b0,x:b4,y:b3,back:b10,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b6,rightshoulder:b7,start:b11,platform:Linux,
+
+    --Wireless (BT)-- xinput mode (start + X)
+✅0500846b5e040000e002000003090000,8BitDo Zero 2, (xinput mode)a:b0,b:b1,x:b2,y:b3,back:b6,dpdown:+a1,dpleft:-a0,dpright:+a0,dpup:-a1,leftshoulder:b4,rightshoulder:b5,start:b7,platform:Linux,
+
+----------------------------
+
+    --Wired--
+✅030010f85e040000000b000017050000,Microsoft Xbox One Elite 2,a:b0,b:b1,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,paddle1:b11,paddle2:b12,paddle3:b13,paddle4:b14,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b2,y:b3,crc:f810,platform:Linux,
+
+----------------------------
+
+    --Wireless (BT)--
+✅030018dc5e040000220b000000006800,Xbox One Elite 2 Controller,a:b0,b:b1,x:b2,y:b3,dpup:b11,dpdown:b12,dpleft:b13,dpright:b14,back:b4,guide:b5,start:b6,leftstick:b7,rightstick:b8,leftshoulder:b9,rightshoulder:b10,lefttrigger:a4,righttrigger:a5,leftx:a0,lefty:a1,rightx:a2,righty:a3,paddle1:b15,paddle2:b16,paddle3:b17,paddle4:b18,crc:dc18,platform:Linux,
+
+# Android
+
+
+# iOS
+
+---
+
+## PLAYGROUND BELOW
+
+
+0300604ec82d00000a31000014010000,8BitDo Ultimate 2C,a:b0,b:b1,back:b10,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b12,leftshoulder:b6,leftstick:b13,lefttrigger:a5,leftx:a0,lefty:a1,paddle1:b5,paddle2:b2,rightshoulder:b7,rightstick:b14,righttrigger:a4,rightx:a2,righty:a3,start:b11,x:b3,y:b4,platform:Linux,
