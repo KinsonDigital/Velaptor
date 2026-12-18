@@ -19,13 +19,30 @@ public interface IAppInput<out TState>
     int TotalDevices { get; }
 
     /// <summary>
-    /// Gets the list of connected devices.
+    /// Gets the total number of devices that are aloud to be connected at once.
     /// </summary>
-    IReadOnlyCollection<string> ConnectedDevices { get; }
+    uint TotalDevicesAloud { get; }
 
     /// <summary>
-    /// Returns the current state of the input.
+    /// Gets the list of connected devices.
+    /// </summary>
+    IReadOnlyCollection<string> ConnectedDeviceNames { get; }
+
+    /// <summary>
+    /// Gets the list of connected device IDs.
+    /// </summary>
+    IReadOnlyCollection<int> ConnectedDeviceIds { get; }
+
+    /// <summary>
+    /// Returns the current state of the first connected input.
     /// </summary>
     /// <returns>The state of the input.</returns>
     TState GetState();
+
+    /// <summary>
+    /// Returns the current state of the input that matches the given <paramref name="id"/>.
+    /// </summary>
+    /// <param name="id">The unique device ID of the input.</param>
+    /// <returns>The state of the input.</returns>
+    TState GetState(int id);
 }

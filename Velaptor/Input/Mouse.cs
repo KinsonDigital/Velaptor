@@ -48,7 +48,13 @@ internal sealed class Mouse : IAppInput<MouseState>
 
     // TODO: Implement this
     /// <inheritdoc/>
-    public IReadOnlyCollection<string> ConnectedDevices { get; }
+    public IReadOnlyCollection<string> ConnectedDeviceNames { get; }
+
+    // TODO: Implement this
+    public IReadOnlyCollection<int> ConnectedDeviceIds { get; }
+
+    // TODO: Implement this
+    public uint TotalDevicesAloud => throw new NotImplementedException();
 
     /// <summary>
     /// Gets the current state of the mouse.
@@ -61,6 +67,8 @@ internal sealed class Mouse : IAppInput<MouseState>
             this.middleMouseButton.isDown,
             this.mouseScrollDirection,
             this.scrollWheelValue);
+
+    public MouseState GetState(int id) => throw new NotImplementedException();
 
     /// <summary>
     /// Updates the state of the mouse.

@@ -11,7 +11,6 @@ using Batching;
 using Content.Fonts;
 
 // ReSharper disable once RedundantUsingDirective - Here to remove warnings about use of IBatcher in comments below.
-using WebGpu.Batching;
 
 /// <summary>
 /// Renders text to the screen using a particular font.

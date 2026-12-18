@@ -72,3 +72,6 @@ dotnet_diagnostic.CS8604.severity = none
 
 # Suppress "Convert closure to method group" — prefer explicit lambdas in tests
 resharper_convert_closure_to_method_group_highlighting = none
+
+# IDE0053: Use expression body for lambda expression
+dotnet_diagnostic.IDE0053.severity = silent

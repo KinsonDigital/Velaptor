@@ -30,10 +30,16 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
     // TODO: Implement this
     /// <inheritdoc/>
     public int TotalDevices { get; }
-    
+
     // TODO: Implement this
     /// <inheritdoc/>
-    public IReadOnlyCollection<string> ConnectedDevices { get; }
+    public IReadOnlyCollection<string> ConnectedDeviceNames { get; }
+
+    // TODO: Implement this
+    public IReadOnlyCollection<int> ConnectedDeviceIds { get; }
+
+    // TODO: Implement this
+    public uint TotalDevicesAloud { get; }
 
     /// <summary>
     /// Gets the current state of the keyboard.
@@ -52,4 +58,6 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
 
         return keyboardState;
     }
+
+    public KeyboardState GetState(int id) => throw new NotImplementedException();
 }

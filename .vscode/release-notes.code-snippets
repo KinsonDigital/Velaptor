@@ -63,5 +63,54 @@
 			"[${1|BranchValidator,CASL,GitHubData,GitHubReleaseChecker,GotNuget,KDActionUtils,TagVerifier,Velaptor,VersionValidator|}](https://github.com/KinsonDigital/${1|BranchValidator,CASL,GitHubData,GitHubReleaseChecker,GotNuget,KDActionUtils,TagVerifier,Velaptor,VersionValidator|})"
 		],
 		"description": "Outside contributor link"
-	}
+	},
+    "XUnit Ctor Null Param": {
+        "scope": "csharp",
+        "prefix": "xunit-ctor-null-param",
+        "body": [
+            "[Fact]",
+            "public void Ctor_WithNull${1:PARAM-NAME}Param_ThrowsException()",
+            "{",
+                "\t// Arrange & Act",
+                "\tvar act = () =>",
+                "\t{",
+                    "\t\t_ = new ${2:CLASS-NAME}(",
+                    "\t\t\t);",
+                "\t};",
+                "",
+                "\t// Assert",
+                "\tvar exception = act.ShouldThrow<ArgumentNullException>();",
+                "\texception.Message.ShouldBe(\"Value cannot be null. (Parameter '${0}${1:PARAM-NAME}')\");",
+            "}",
+        ]
+    },
+    "XUnit Method Test": {
+        "scope": "csharp",
+        "prefix": "xunit-method-test",
+        "body": [
+            "[Fact]",
+            "public void ${1:MEMBER}_${2:SCENARIO}_${3:EXPECTED-RESULT}()",
+            "{",
+                "\t// Arrange",
+                "\t${0}",
+                "\t// Act",
+                "\t\t",
+                "\t// Assert",
+                "",
+            "}",
+        ]
+    },
+    "XUnit SUS": {
+        "scope": "csharp",
+        "prefix": "xunit-sus",
+        "body": [
+            "/// <summary>",
+            "/// Creates a new instance of <see cref=\"GameController\"/> for the purpose of testing.",
+            "/// </summary>",
+            "/// <returns>The instance to test.</returns>",
+            "[Fact]",
+            "private ${1:CLASS} CreateSystemUnderTest() =>",
+                "\tnew (${0});",
+        ]
+    },
 }
