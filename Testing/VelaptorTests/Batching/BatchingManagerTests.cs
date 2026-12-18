@@ -31,20 +31,20 @@ public class BatchingManagerTests : TestsBase
 {
     private readonly IPushReactable<BatchSizeData> mockBatchSizeReactable;
     private readonly IReactableFactory mockReactableFactory;
-    private readonly IDisposable mockBatchSizeUnsubscriber;
-    private TextureBatchPullSubscription? textureBatchPullReactor;
-    private IRespondSubscription<Memory<RenderItem<FontGlyphBatchItem>>>? fontBatchPullReactor;
-    private IRespondSubscription<Memory<RenderItem<ShapeBatchItem>>>? shapeBatchPullReactor;
-    private IRespondSubscription<Memory<RenderItem<LineBatchItem>>>? lineBatchPullReactor;
-    private IReceiveSubscription? emptyBatchReactor;
-    private IReceiveSubscription<BatchSizeData>? batchSizeReactor;
+    private readonly IDisposable mockBatchSizeUnsub;
+    private TextureBatchPullSubscription? textureBatchPullSub;
+    private IRespondSubscription<Memory<RenderItem<FontGlyphBatchItem>>>? fontBatchPullSub;
+    private IRespondSubscription<Memory<RenderItem<ShapeBatchItem>>>? shapeBatchPullSub;
+    private IRespondSubscription<Memory<RenderItem<LineBatchItem>>>? lineBatchPullSub;
+    private IReceiveSubscription? emptyBatchSub;
+    private IReceiveSubscription<BatchSizeData>? batchSizeSub;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BatchingManagerTests"/> class.
     /// </summary>
     public BatchingManagerTests()
     {
-        this.mockBatchSizeUnsubscriber = Substitute.For<IDisposable>();
+        this.mockBatchSizeUnsub = Substitute.For<IDisposable>();
         var mockTexturePullUnsubscriber = Substitute.For<IDisposable>();
         var mockFontPullUnsubscriber = Substitute.For<IDisposable>();
         var mockShapePullUnsubscriber = Substitute.For<IDisposable>();
@@ -56,17 +56,17 @@ public class BatchingManagerTests : TestsBase
             .Do(callInfo =>
             {
                 var reactor = callInfo.Arg<IReceiveSubscription<BatchSizeData>>();
-                this.batchSizeReactor = reactor;
+                this.batchSizeSub = reactor;
             });
 
-        this.mockBatchSizeReactable.Subscribe(Arg.Any<IReceiveSubscription<BatchSizeData>>()).Returns(_ => this.mockBatchSizeUnsubscriber);
+        this.mockBatchSizeReactable.Subscribe(Arg.Any<IReceiveSubscription<BatchSizeData>>()).Returns(_ => this.mockBatchSizeUnsub);
 
         var mockPushReactable = Substitute.For<IPushReactable>();
         mockPushReactable.When(x => x.Subscribe(Arg.Any<IReceiveSubscription>()))
             .Do(callInfo =>
             {
                 var reactor = callInfo.Arg<IReceiveSubscription>();
-                this.emptyBatchReactor = reactor;
+                this.emptyBatchSub = reactor;
             });
         mockPushReactable.Subscribe(Arg.Any<IReceiveSubscription>()).Returns(_ => mockEmptyBatchUnsubscriber);
 
@@ -75,7 +75,7 @@ public class BatchingManagerTests : TestsBase
             .Do(callInfo =>
             {
                 var reactor = callInfo.Arg<IRespondSubscription<Memory<RenderItem<TextureBatchItem>>>>();
-                this.textureBatchPullReactor = reactor;
+                this.textureBatchPullSub = reactor;
             });
 
         mockTextureBatchPullReactable.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<TextureBatchItem>>>>())
@@ -86,7 +86,7 @@ public class BatchingManagerTests : TestsBase
             .Do(callInfo =>
             {
                 var reactor = callInfo.Arg<IRespondSubscription<Memory<RenderItem<FontGlyphBatchItem>>>>();
-                this.fontBatchPullReactor = reactor;
+                this.fontBatchPullSub = reactor;
             });
         mockFontBatchPullReactable.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<FontGlyphBatchItem>>>>())
             .Returns(_ => mockFontPullUnsubscriber);
@@ -97,7 +97,7 @@ public class BatchingManagerTests : TestsBase
                 callInfo =>
                 {
                     var reactor = callInfo.Arg<IRespondSubscription<Memory<RenderItem<ShapeBatchItem>>>>();
-                    this.shapeBatchPullReactor = reactor;
+                    this.shapeBatchPullSub = reactor;
                 });
         mockShapeBatchPullReactable.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<ShapeBatchItem>>>>())
             .Returns(_ => mockShapePullUnsubscriber);
@@ -107,7 +107,7 @@ public class BatchingManagerTests : TestsBase
             .Do(callInfo =>
             {
                 var reactor = callInfo.Arg<IRespondSubscription<Memory<RenderItem<LineBatchItem>>>>();
-                this.lineBatchPullReactor = reactor;
+                this.lineBatchPullSub = reactor;
             });
         mockLineBatchPullReactable.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<LineBatchItem>>>>())
             .Returns(_ => mockLinePullUnsubscriber);
@@ -147,7 +147,7 @@ public class BatchingManagerTests : TestsBase
 
         var sut = CreateSystemUnderTest();
 
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = batchSize });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = batchSize });
 
         var textureItems = BatchItemFactory.CreateTextureItemsWithOrderedValues(totalItems: halfBatchSize);
         var fontItems = BatchItemFactory.CreateFontItemsWithOrderedValues(totalItems: halfBatchSize);
@@ -175,7 +175,7 @@ public class BatchingManagerTests : TestsBase
         }
 
         // Act
-        this.emptyBatchReactor.OnReceive();
+        this.emptyBatchSub.OnReceive();
 
         // Assert
         sut.TextureItems.ToArray().ShouldAllBe(expected => expected == default);
@@ -191,8 +191,8 @@ public class BatchingManagerTests : TestsBase
         var sut = CreateSystemUnderTest();
 
         // Act
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2 });
-        this.batchSizeReactor.OnUnsubscribe();
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2 });
+        this.batchSizeSub.OnUnsubscribe();
 
         // Assert
         sut.TextureItems.ToArray().Length.ShouldBe(2);
@@ -207,7 +207,7 @@ public class BatchingManagerTests : TestsBase
         sut.LineItems.ToArray().Length.ShouldBe(2);
         sut.LineItems.ToArray().ShouldAllBe(expected => expected == default);
 
-        this.mockBatchSizeUnsubscriber.Received(1).Dispose();
+        this.mockBatchSizeUnsub.Received(1).Dispose();
     }
 
     [Fact]
@@ -216,7 +216,7 @@ public class BatchingManagerTests : TestsBase
         // Arrange
         var sut = CreateSystemUnderTest();
 
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3 });
         var itemA = BatchItemFactory.CreateTextureItemWithOrderedValues(textureId: 123);
         var itemB = BatchItemFactory.CreateTextureItemWithOrderedValues(textureId: 456);
         var itemC = BatchItemFactory.CreateTextureItemWithOrderedValues(textureId: 789);
@@ -225,7 +225,7 @@ public class BatchingManagerTests : TestsBase
         sut.AddTextureItem(itemB, 2, DateTime.Now);
 
         // Act
-        var actual = this.textureBatchPullReactor.OnRespond();
+        var actual = this.textureBatchPullSub.OnRespond();
 
         // Assert
         actual.ToArray().Length.ShouldBe(2);
@@ -243,7 +243,7 @@ public class BatchingManagerTests : TestsBase
         // Arrange
         var sut = CreateSystemUnderTest();
 
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3 });
         var itemA = BatchItemFactory.CreateFontItemWithOrderedValues(textureId: 123);
         var itemB = BatchItemFactory.CreateFontItemWithOrderedValues(textureId: 456);
         var itemC = BatchItemFactory.CreateFontItemWithOrderedValues(textureId: 789);
@@ -252,7 +252,7 @@ public class BatchingManagerTests : TestsBase
         sut.AddFontItem(itemB, 2, DateTime.Now);
 
         // Act
-        var actual = this.fontBatchPullReactor.OnRespond();
+        var actual = this.fontBatchPullSub.OnRespond();
 
         // Assert
         actual.ToArray().Length.ShouldBe(2);
@@ -270,7 +270,7 @@ public class BatchingManagerTests : TestsBase
         // Arrange
         var sut = CreateSystemUnderTest();
 
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3 });
         var itemA = BatchItemFactory.CreateShapeItemWithOrderedValues(new Vector2(11, 22));
         var itemB = BatchItemFactory.CreateShapeItemWithOrderedValues(new Vector2(33, 44));
         var itemC = BatchItemFactory.CreateShapeItemWithOrderedValues(new Vector2(55, 66));
@@ -279,7 +279,7 @@ public class BatchingManagerTests : TestsBase
         sut.AddShapeItem(itemB, 2, DateTime.Now);
 
         // Act
-        var actual = this.shapeBatchPullReactor.OnRespond();
+        var actual = this.shapeBatchPullSub.OnRespond();
 
         // Assert
         actual.ToArray().Length.ShouldBe(2);
@@ -297,7 +297,7 @@ public class BatchingManagerTests : TestsBase
         // Arrange
         var sut = CreateSystemUnderTest();
 
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3 });
         var itemA = BatchItemFactory.CreateLineItemWithOrderedValues(new Vector2(11, 22));
         var itemB = BatchItemFactory.CreateLineItemWithOrderedValues(new Vector2(33, 44));
         var itemC = BatchItemFactory.CreateLineItemWithOrderedValues(new Vector2(55, 66));
@@ -306,7 +306,7 @@ public class BatchingManagerTests : TestsBase
         sut.AddLineItem(itemB, 2, DateTime.Now);
 
         // Act
-        var actual = this.lineBatchPullReactor.OnRespond();
+        var actual = this.lineBatchPullSub.OnRespond();
 
         // Assert
         actual.ToArray().Length.ShouldBe(2);
@@ -448,13 +448,13 @@ public class BatchingManagerTests : TestsBase
         this.mockBatchSizeReactable.When(x => x.Push(Arg.Any<Guid>(), Arg.Any<BatchSizeData>()))
             .Do(_ =>
             {
-                this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Texture });
+                this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Texture });
             });
 
         var sut = CreateSystemUnderTest();
 
         // Initialize batch size
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Texture });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Texture });
 
         sut.AddTextureItem(itemA, 1, renderStampA);
         sut.AddTextureItem(itemB, 2, renderStampB);
@@ -491,13 +491,13 @@ public class BatchingManagerTests : TestsBase
         this.mockBatchSizeReactable.When(x => x.Push(Arg.Any<Guid>(), Arg.Any<BatchSizeData>()))
             .Do(_ =>
             {
-                this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = (BatchType)invalidValue });
+                this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = (BatchType)invalidValue });
             });
 
         var sut = CreateSystemUnderTest();
 
         // Initialize batch size
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Texture });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Texture });
 
         sut.AddTextureItem(itemA, 1, DateTime.Now);
         sut.AddTextureItem(itemB, 2, DateTime.Now);
@@ -516,7 +516,7 @@ public class BatchingManagerTests : TestsBase
     {
         // Arrange
         var sut = CreateSystemUnderTest();
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2 });
         var itemA = BatchItemFactory.CreateTextureItemWithOrderedValues(textureId: 123);
         var itemB = BatchItemFactory.CreateTextureItemWithOrderedValues(textureId: 456);
 
@@ -552,13 +552,13 @@ public class BatchingManagerTests : TestsBase
         this.mockBatchSizeReactable.When(x => x.Push(Arg.Any<Guid>(), Arg.Any<BatchSizeData>()))
             .Do(_ =>
             {
-                this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Font });
+                this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Font });
             });
 
         var sut = CreateSystemUnderTest();
 
         // Initialize batch size
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Font });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Font });
 
         sut.AddFontItem(itemA, 1, renderStampA);
         sut.AddFontItem(itemB, 2, renderStampB);
@@ -585,7 +585,7 @@ public class BatchingManagerTests : TestsBase
     {
         // Arrange
         var sut = CreateSystemUnderTest();
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2 });
         var itemA = BatchItemFactory.CreateFontItemWithOrderedValues(textureId: 123);
         var itemB = BatchItemFactory.CreateFontItemWithOrderedValues(textureId: 456);
 
@@ -621,13 +621,13 @@ public class BatchingManagerTests : TestsBase
         this.mockBatchSizeReactable.When(x => x.Push(Arg.Any<Guid>(), Arg.Any<BatchSizeData>()))
             .Do(_ =>
             {
-                this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Rect });
+                this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Rect });
             });
 
         var sut = CreateSystemUnderTest();
 
         // Initialize batch size
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Rect });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Rect });
 
         sut.AddShapeItem(itemA, 1, renderStampA);
         sut.AddShapeItem(itemB, 2, renderStampB);
@@ -654,7 +654,7 @@ public class BatchingManagerTests : TestsBase
     {
         // Arrange
         var sut = CreateSystemUnderTest();
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2 });
         var itemA = BatchItemFactory.CreateShapeItemWithOrderedValues(new Vector2(10, 20));
         var itemB = BatchItemFactory.CreateShapeItemWithOrderedValues(new Vector2(30, 40));
 
@@ -690,13 +690,13 @@ public class BatchingManagerTests : TestsBase
         this.mockBatchSizeReactable.When(x => x.Push(Arg.Any<Guid>(), Arg.Any<BatchSizeData>()))
             .Do(_ =>
             {
-                this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Line });
+                this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 3, TypeOfBatch = BatchType.Line });
             });
 
         var sut = CreateSystemUnderTest();
 
         // Initialize batch size
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Line });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2, TypeOfBatch = BatchType.Line });
 
         sut.AddLineItem(itemA, 1, renderStampA);
         sut.AddLineItem(itemB, 2, renderStampB);
@@ -723,7 +723,7 @@ public class BatchingManagerTests : TestsBase
     {
         // Arrange
         var sut = CreateSystemUnderTest();
-        this.batchSizeReactor.OnReceive(new BatchSizeData { BatchSize = 2 });
+        this.batchSizeSub.OnReceive(new BatchSizeData { BatchSize = 2 });
         var itemA = BatchItemFactory.CreateLineItemWithOrderedValues(new Vector2(10, 20));
         var itemB = BatchItemFactory.CreateLineItemWithOrderedValues(new Vector2(30, 40));
 
