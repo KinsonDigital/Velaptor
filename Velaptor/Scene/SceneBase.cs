@@ -49,7 +49,7 @@ public abstract class SceneBase : IScene
     public SizeU WindowSize { get; private set; }
 
     /// <inheritdoc/>
-    public Point WindowCenter => new ((int)WindowSize.Width / 2, (int)WindowSize.Height / 2);
+    public Point WindowCenter => new((int)WindowSize.Width / 2, (int)WindowSize.Height / 2);
 
     /// <inheritdoc/>
     public virtual void LoadContent() => IsLoaded = true;

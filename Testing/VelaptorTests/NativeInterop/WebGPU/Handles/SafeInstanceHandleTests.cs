@@ -89,5 +89,5 @@ public sealed class SafeInstanceHandleTests
     /// Creates a new instance of <see cref="SafeInstanceHandle"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private SafeInstanceHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeInstanceHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

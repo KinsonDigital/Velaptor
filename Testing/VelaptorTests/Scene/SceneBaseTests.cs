@@ -177,5 +177,5 @@ public class SceneBaseTests
     /// Creates a new instance of <see cref="SceneBaseFake"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private SceneBaseFake CreateSystemUnderTest() => new (this.mockReactableFactory);
+    private SceneBaseFake CreateSystemUnderTest() => new(this.mockReactableFactory);
 }

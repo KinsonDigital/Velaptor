@@ -42,7 +42,7 @@ internal sealed class AppSettingsService : IAppSettingsService
     }
 
     /// <inheritdoc/>
-    public AppSettings Settings { get; private set; } = new ();
+    public AppSettings Settings { get; private set; } = new();
 
     /// <summary>
     /// Loads the app settings data.

@@ -90,5 +90,5 @@ public sealed class SafeAdapterHandleTests
     /// Creates a new <see cref="SafeAdapterHandle"/> for testing.
     /// </summary>
     /// <returns>The handle to test.</returns>
-    private SafeAdapterHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeAdapterHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

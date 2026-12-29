@@ -20,7 +20,7 @@ public record struct KeyboardState
     /// <summary>
     /// Gets the state of the keys.
     /// </summary>
-    internal Dictionary<KeyCode, bool> KeyStates { get; private set; } = new (Capacity);
+    internal Dictionary<KeyCode, bool> KeyStates { get; private set; } = new(Capacity);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KeyboardState"/> struct.
@@ -203,5 +203,5 @@ public record struct KeyboardState
     /// <summary>
     /// Initializes the key states if they are null.
     /// </summary>
-    private void InitKeyStates() => KeyStates ??= new (Capacity);
+    private void InitKeyStates() => KeyStates ??= new(Capacity);
 }

@@ -14,7 +14,7 @@ public sealed class Option : Control
 {
     private const int BoxTextPadding = 5;
     private const float BoxWidthHeight = 20;
-    private static readonly List<(int, Guid, bool)> CheckStates = new ();
+    private static readonly List<(int, Guid, bool)> CheckStates = new();
     private readonly Guid id;
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
@@ -103,7 +103,7 @@ public sealed class Option : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         var screenPos = Position.ToWorld(BoxWidthHeight, BoxWidthHeight);
 

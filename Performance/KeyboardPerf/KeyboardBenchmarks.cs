@@ -135,7 +135,7 @@ public class KeyboardBenchmarks
     [Benchmark(Description = $"{nameof(Keyboard)}.{nameof(Keyboard.GetState)}")]
     public void GetState()
     {
-        this.keyboard.GetState();
+        this.keyboard.GetPrimaryState();
     }
 
     /// <summary>

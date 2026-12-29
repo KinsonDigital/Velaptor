@@ -131,7 +131,7 @@ internal static class RenderingExtensions
     /// <param name="p1">The line end vector component.</param>
     /// <returns>The <see cref="LineBatchItem"/> with the new line end vector component.</returns>
     public static LineBatchItem SetP1(this LineBatchItem item, Vector2 p1) =>
-        new (p1,
+        new(p1,
             item.P2,
             item.Color,
             item.Thickness);
@@ -143,7 +143,7 @@ internal static class RenderingExtensions
     /// <param name="p2">The line end vector component.</param>
     /// <returns>The <see cref="LineBatchItem"/> with the new line end vector component.</returns>
     public static LineBatchItem SetP2(this LineBatchItem item, Vector2 p2) =>
-        new (item.P1,
+        new(item.P1,
             p2,
             item.Color,
             item.Thickness);
@@ -155,7 +155,7 @@ internal static class RenderingExtensions
     /// <param name="item">The batch item.</param>
     /// <returns>The <see cref="LineBatchItem"/> with the components swapped.</returns>
     public static LineBatchItem SwapEnds(this LineBatchItem item) =>
-        new (item.P2,
+        new(item.P2,
             item.P1,
             item.Color,
             item.Thickness);

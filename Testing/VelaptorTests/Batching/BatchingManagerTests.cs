@@ -71,14 +71,14 @@ public class BatchingManagerTests : TestsBase
         mockPushReactable.Subscribe(Arg.Any<IReceiveSubscription>()).Returns(_ => mockEmptyBatchUnsubscriber);
 
         var mockTextureBatchPullReactable = Substitute.For<IBatchPullReactable<TextureBatchItem>>();
-        mockTextureBatchPullReactable.When(x => x.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<TextureBatchItem>>>>()))
+        mockTextureBatchPullReactable.When(x => x.Subscribe(Arg.Any<TextureBatchPullSubscription>()))
             .Do(callInfo =>
             {
-                var reactor = callInfo.Arg<IRespondSubscription<Memory<RenderItem<TextureBatchItem>>>>();
+                var reactor = callInfo.Arg<TextureBatchPullSubscription>();
                 this.textureBatchPullSub = reactor;
             });
 
-        mockTextureBatchPullReactable.Subscribe(Arg.Any<IRespondSubscription<Memory<RenderItem<TextureBatchItem>>>>())
+        mockTextureBatchPullReactable.Subscribe(Arg.Any<TextureBatchPullSubscription>())
             .Returns(_ => mockTexturePullUnsubscriber);
 
         var mockFontBatchPullReactable = Substitute.For<IBatchPullReactable<FontGlyphBatchItem>>();
@@ -744,5 +744,5 @@ public class BatchingManagerTests : TestsBase
     /// Creates a new instance of <see cref="BatchingManager"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private BatchingManager CreateSystemUnderTest() => new (this.mockReactableFactory);
+    private BatchingManager CreateSystemUnderTest() => new(this.mockReactableFactory);
 }

@@ -44,7 +44,7 @@ internal abstract class WebGpuBufferBase<TData> : IWebGpuBuffer<TData>
     public uint Capacity { get; private set; }
 
     /// <inheritdoc/>
-    public Vector2 WindowSize { get; set; } = new (800f, 600f);
+    public Vector2 WindowSize { get; set; } = new(800f, 600f);
 
     /// <summary>
     /// Gets the size in bytes of a single vertex.

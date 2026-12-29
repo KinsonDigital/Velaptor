@@ -35,7 +35,7 @@ internal class TelemetryService : ITelemetryService
     private readonly ITelemetryClient telemetryClient;
     private readonly ICpuService cpuService;
     private readonly IGpuService gpuService;
-    private readonly JsonSerializerOptions serializeOptions = new ()
+    private readonly JsonSerializerOptions serializeOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Converters = { new JsonStringEnumConverter() },
     };

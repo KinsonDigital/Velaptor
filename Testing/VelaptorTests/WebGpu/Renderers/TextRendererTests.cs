@@ -796,7 +796,7 @@ public class TextRendererTests : TestsBase
     /// </summary>
     /// <returns>The instance to test.</returns>
     private TextRenderer CreateSystemUnderTest()
-        => new (
+        => new(
             this.mockWgpuInvoker,
             this.mockTexturePipeline,
             this.mockBuffer,

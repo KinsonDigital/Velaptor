@@ -25,7 +25,7 @@ internal static class BatchItemFactory
         Color clr = default,
         RenderEffects effects = RenderEffects.None,
         uint textureId = 0) =>
-        new (srcRect,
+        new(srcRect,
             destRect,
             size,
             angle,
@@ -49,7 +49,7 @@ internal static class BatchItemFactory
         Color clr = default,
         RenderEffects effects = RenderEffects.None,
         int textureId = 0) =>
-            new (srcRect == default ? new RectangleF(1, 2, 3, 4) : srcRect,
+            new(srcRect == default ? new RectangleF(1, 2, 3, 4) : srcRect,
                 destRect == default ? new RectangleF(5, 6, 7, 8) : destRect,
                 size == 0 ? 9 : size,
                 angle == 0 ? 10 : angle,
@@ -109,7 +109,7 @@ internal static class BatchItemFactory
         Color tintColor = default,
         RenderEffects effects = RenderEffects.None,
         int textureId = 0) =>
-            new (srcRect == default ? new RectangleF(1, 2, 3, 4) : srcRect,
+            new(srcRect == default ? new RectangleF(1, 2, 3, 4) : srcRect,
                 destRect == default ? new RectangleF(5, 6, 7, 8) : destRect,
                 glyph == '\0' ? 'V' : glyph,
                 size == 0 ? 9 : size,
@@ -174,7 +174,7 @@ internal static class BatchItemFactory
         ColorGradient gradientType = ColorGradient.None,
         Color gradientStart = default,
         Color gradientStop = default) =>
-            new (position == default ? new Vector2(1, 2) : position,
+            new(position == default ? new Vector2(1, 2) : position,
                 width == 0 ? 3 : width,
                 height == 0 ? 4 : height,
                 color == default ? Color.FromArgb(5, 6, 7, 8) : color,
@@ -239,7 +239,7 @@ internal static class BatchItemFactory
         Vector2 p2 = default,
         Color color = default,
         float thickness = 0) =>
-            new (p1 == default ? new Vector2(1, 2) : p1,
+            new(p1 == default ? new Vector2(1, 2) : p1,
                 p2 == default ? new Vector2(3, 4) : p2,
                 color == default ? Color.FromArgb(5, 6, 7, 8) : color,
                 thickness == 0 ? 9 : thickness);

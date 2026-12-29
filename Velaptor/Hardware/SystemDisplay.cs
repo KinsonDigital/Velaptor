@@ -97,7 +97,7 @@ public readonly record struct SystemDisplay
     /// <summary>
     /// Gets the center location of the display.
     /// </summary>
-    public Vector2 Center => new (Width / 2f, Height / 2f);
+    public Vector2 Center => new(Width / 2f, Height / 2f);
 
     /// <summary>
     /// Gets the approximate dpi of the display on the horizontal axis.

@@ -107,3 +107,45 @@ public enum TxtBoxColorComponent
     /// </summary>
     Blue,
 }
+
+/// <summary>
+/// Represents the current testing state for controllers.
+/// </summary>
+public enum ControllerTestState
+{
+    /// <summary>
+    /// Testing buttons.
+    /// </summary>
+    Buttons,
+
+    /// <summary>
+    /// Testing axes.
+    /// </summary>
+    Axes,
+
+    /// <summary>
+    /// Testing rumble.
+    /// </summary>
+    Rumble,
+
+    /// <summary>
+    /// Testing sensors.
+    /// </summary>
+    Sensors,
+}
+
+/// <summary>
+/// Represents the type of rumble to manipulation.
+/// </summary>
+public enum RumbleToManipulate
+{
+    /// <summary>
+    /// Light rumble manipulation.
+    /// </summary>
+    Light,
+
+    /// <summary>
+    /// Heavy rumble manipulation.
+    /// </summary>
+    Heavy,
+}

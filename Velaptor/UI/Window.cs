@@ -29,8 +29,8 @@ public abstract class Window : IWindow
     private readonly IAppInput<KeyboardState> keyboard;
     private readonly IContentManager contentManager;
     private readonly ITextRenderer textRenderer;
-    private readonly Dictionary<decimal, (string text, SizeF size)> fpsCache = new ();
-    private readonly Queue<decimal> cacheInsertionOrder = new ();
+    private readonly Dictionary<decimal, (string text, SizeF size)> fpsCache = new();
+    private readonly Queue<decimal> cacheInsertionOrder = new();
     private KeyboardState prevKeyState;
     private IFont? font;
     private bool vpsVisible;
@@ -302,7 +302,7 @@ public abstract class Window : IWindow
     /// </summary>
     private void ProcessInput()
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         var currentKeysUp = !currentKeyState.AnyCtrlKeysDown() || !currentKeyState.AnyAltKeysDown() ||
                             !currentKeyState.AnyShiftKeysDown() || currentKeyState.IsKeyUp(KeyCode.S);

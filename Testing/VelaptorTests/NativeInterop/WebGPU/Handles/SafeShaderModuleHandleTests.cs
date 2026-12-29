@@ -90,5 +90,5 @@ public sealed class SafeShaderModuleHandleTests
     /// Creates a new <see cref="SafeShaderModuleHandle"/> for testing.
     /// </summary>
     /// <returns>The handle to test.</returns>
-    private SafeShaderModuleHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeShaderModuleHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

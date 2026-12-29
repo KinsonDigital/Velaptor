@@ -126,5 +126,5 @@ public class AtlasJSONDataPathResolverTests
     /// Creates a new instance of <see cref="AtlasJSONDataPathResolver"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private AtlasJSONDataPathResolver CreateSystemUnderTest() => new (this.mockAppService, this.mockFile, this.mockPath);
+    private AtlasJSONDataPathResolver CreateSystemUnderTest() => new(this.mockAppService, this.mockFile, this.mockPath);
 }

@@ -117,12 +117,12 @@ public static class ExtensionMethods
         }
     }
 
-    public static Size ToSize(this Vector2 value) => new ((int)value.X, (int)value.Y);
+    public static Size ToSize(this Vector2 value) => new((int)value.X, (int)value.Y);
 
-    public static Vector2 ToVector2(this Point value) => new (value.X, value.Y);
-    public static Vector2 ToVector2(this Size value) => new (value.Width, value.Height);
+    public static Vector2 ToVector2(this Point value) => new(value.X, value.Y);
+    public static Vector2 ToVector2(this Size value) => new(value.Width, value.Height);
 
-    public static Point ToPoint(this Vector2 value) => new ((int)value.X, (int)value.Y);
+    public static Point ToPoint(this Vector2 value) => new((int)value.X, (int)value.Y);
 
     /// <summary>
     /// Splits the given <param name="value"></param> based on uppercase characters.

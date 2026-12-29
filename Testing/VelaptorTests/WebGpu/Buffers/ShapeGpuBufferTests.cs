@@ -298,5 +298,5 @@ public class ShapeGpuBufferTests
     /// Creates a new instance of <see cref="ShapeGpuBuffer"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private ShapeGpuBuffer CreateSystemUnderTest() => new (this.mockDevice, this.mockReactableFactory);
+    private ShapeGpuBuffer CreateSystemUnderTest() => new(this.mockDevice, this.mockReactableFactory);
 }

@@ -31,7 +31,7 @@ internal sealed class SafeSurfaceHandle : SafeHandleZeroOrMinusOneIsInvalid
 
         this.wgpu = wgpu;
 
-        SetHandle(wgpu.CreateWebGpuSurface(wgpu.Wgpu, window, instanceHandle));
+        SetHandle(wgpu.CreateWebGpuSurface(window, instanceHandle));
     }
 
     /// <inheritdoc/>

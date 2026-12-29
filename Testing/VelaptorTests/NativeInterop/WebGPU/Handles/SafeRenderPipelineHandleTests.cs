@@ -90,5 +90,5 @@ public sealed class SafeRenderPipelineHandleTests
     /// Creates a new <see cref="SafeRenderPipelineHandle"/> for testing.
     /// </summary>
     /// <returns>The handle to test.</returns>
-    private SafeRenderPipelineHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeRenderPipelineHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

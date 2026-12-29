@@ -189,7 +189,7 @@ public class FontStatsServiceTests
     /// Creates a new service for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private FontStatsService CreateSystemUnderTest() => new (
+    private FontStatsService CreateSystemUnderTest() => new(
         this.mockFreeTypeService,
         this.mockFontPathResolver,
         this.mockDirectory,

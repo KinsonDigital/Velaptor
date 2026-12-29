@@ -136,7 +136,7 @@ public sealed class Slider : Control
             IsSolid = true,
         };
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
         var mousePos = currentMouseState.GetPosition().ToVector2();
         var mousePosVector = new Vector2(mousePos.X, mousePos.Y);
         var mouseIsDown = !this.mouseClickDisabled && currentMouseState.IsButtonDown(MouseButton.LeftButton);

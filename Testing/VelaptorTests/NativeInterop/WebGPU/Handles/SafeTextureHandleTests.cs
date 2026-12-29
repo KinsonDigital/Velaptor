@@ -145,5 +145,5 @@ public sealed class SafeTextureHandleTests
     /// Creates a <see cref="SafeDeviceHandle"/> for use in tests.
     /// </summary>
     /// <returns>The device handle.</returns>
-    private SafeDeviceHandle CreateDeviceHandle() => new (this.mockWgpu, 0xABCD);
+    private SafeDeviceHandle CreateDeviceHandle() => new(this.mockWgpu, 0xABCD);
 }

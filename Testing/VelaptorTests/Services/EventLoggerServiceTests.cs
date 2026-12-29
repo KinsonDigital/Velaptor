@@ -299,7 +299,7 @@ public class EventLoggerServiceTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private EventLoggerService CreateService()
-        => new (this.mockDir,
+        => new(this.mockDir,
             this.mockFile,
             this.mockConsoleService,
             this.mockDateTimeService,

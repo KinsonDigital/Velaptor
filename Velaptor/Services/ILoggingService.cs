@@ -5,6 +5,8 @@
 namespace Velaptor.Services;
 
 using System;
+using System.Diagnostics;
+
 
 /// <summary>
 /// Provides logging services to the console and/or a file.
@@ -41,4 +43,7 @@ internal interface ILoggingService
     /// <param name="eventName">The name of the event.</param>
     /// <param name="msg">The message to log.</param>
     void Event(string eventName, string msg);
+
+    /// <inheritdoc cref="Debug.WriteLine(string?)"/>
+    void DebugWriteLine(string value);
 }

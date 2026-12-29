@@ -23,7 +23,7 @@ public class KeyCodeExtensionsTests
     /// Gets the data for testing the <see cref="KeyCodeExtensions.ToChar(KeyCode, bool)"/> method.
     /// </summary>
     public static TheoryData<KeyCode, bool, char> ToCharTestData =>
-        new ()
+        new()
         {
             { KeyCode.A, true, 'A' },
             { KeyCode.A, false, 'a' },

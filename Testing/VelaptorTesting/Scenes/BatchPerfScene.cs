@@ -20,8 +20,8 @@ public class BatchPerfScene : SceneBase
 {
     private readonly IShapeRenderer shapeRenderer;
     private readonly IAppInput<KeyboardState> keyboard;
-    private readonly Random random = new ();
-    private readonly List<Line> lines = new ();
+    private readonly Random random = new();
+    private readonly List<Line> lines = new();
     private readonly Label lblTotal;
     private readonly Label lblInstructions;
 
@@ -78,7 +78,7 @@ public class BatchPerfScene : SceneBase
 
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         var removeAmount = currentKeyState.AnyShiftKeysDown() ? 5 : 1;
 

@@ -9,9 +9,9 @@ using NativeInterop.GLFW;
 using Scene;
 using Services;
 using Telemetry;
-using VelaptorIWindow = UI.IWindow;
-using SilkIWindow = Silk.NET.Windowing.IWindow;
 using WebGpu;
+using SilkIWindow = Silk.NET.Windowing.IWindow;
+using VelaptorIWindow = UI.IWindow;
 
 /// <summary>
 /// Velaptor application-specific functionality.

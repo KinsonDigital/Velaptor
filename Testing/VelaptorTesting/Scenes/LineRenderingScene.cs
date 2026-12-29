@@ -73,8 +73,8 @@ public class LineRenderingScene : SceneBase
     /// <inheritdoc cref="Velaptor.IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetState();
-        this.currentMouseState = this.mouse.GetState();
+        this.currentKeyState = this.keyboard.GetPrimaryState();
+        this.currentMouseState = this.mouse.GetPrimaryState();
 
         if (!this.mouseEnteredAtLeastOnce)
         {

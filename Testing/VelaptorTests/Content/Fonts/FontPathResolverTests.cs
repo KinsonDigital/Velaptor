@@ -126,5 +126,5 @@ public class FontPathResolverTests
     /// Creates a new instance of <see cref="FontPathResolver"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private FontPathResolver CreateSystemUnderTest() => new (this.mockAppService, this.mockFile, this.mockPath);
+    private FontPathResolver CreateSystemUnderTest() => new(this.mockAppService, this.mockFile, this.mockPath);
 }

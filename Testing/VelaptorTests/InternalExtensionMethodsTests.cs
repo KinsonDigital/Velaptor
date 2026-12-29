@@ -226,10 +226,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 30, Item = "itemC" },
-            new () { Layer = 40, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 30, Item = "itemC" },
+            new() { Layer = 40, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -247,10 +247,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 30, Item = "itemC" },
-            new () { Layer = 40, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 30, Item = "itemC" },
+            new() { Layer = 40, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -268,10 +268,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -289,10 +289,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -310,10 +310,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
             default,
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -331,10 +331,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);

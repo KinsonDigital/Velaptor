@@ -702,5 +702,5 @@ public class AudioTests : TestsBase
     /// </summary>
     /// <returns>The instance to test.</returns>
     private Audio CreateSystemUnderTest()
-        => new (this.mockDisposeReactable, this.mockCASLAudio, AudioId);
+        => new(this.mockDisposeReactable, this.mockCASLAudio, AudioId);
 }

@@ -27,9 +27,11 @@ internal sealed class NativeInputFactory : INativeInputFactory
     }
 
     /// <inheritdoc/>
-    [ExcludeFromCodeCoverage(Justification = "Too complicated to mock SILK static method 'IWindow.CreateInput()'")]
+    [ExcludeFromCodeCoverage(Justification = "Exception test, but not the rest. Too complicated to mock SILK static method 'IWindow.CreateInput()'")]
     public IInputContext CreateInput()
     {
+        ObjectDisposedException.ThrowIf(this.isDisposed, this);
+
         this.inputContext ??= this.window.CreateInput();
 
         return this.inputContext;

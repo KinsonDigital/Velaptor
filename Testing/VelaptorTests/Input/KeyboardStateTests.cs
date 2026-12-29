@@ -19,7 +19,7 @@ using Xunit;
 public class KeyboardStateTests
 {
     private const char InvalidCharacter = '□';
-    private readonly Dictionary<KeyCode, bool> keyStates = new ();
+    private readonly Dictionary<KeyCode, bool> keyStates = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KeyboardStateTests"/> class.
@@ -35,7 +35,7 @@ public class KeyboardStateTests
     }
 
     public static TheoryData<KeyCode, bool> StandardNumberKeyCodeData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -63,7 +63,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> StandardNumberKeysWithShiftDownCharacterData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -81,7 +81,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> StandardNumberKeysWithShiftUpCharacterData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -99,7 +99,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, bool> NumpadNumberKeyCodeData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -127,7 +127,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> LetterKeyUpperCaseCharacterData =>
-        new ()
+        new()
         {
             { KeyCode.A, 'A' },
             { KeyCode.B, 'B' },
@@ -159,7 +159,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> LetterKeyLowerCaseCharacterData =>
-        new ()
+        new()
         {
             { KeyCode.A, 'a' },
             { KeyCode.B, 'b' },
@@ -191,7 +191,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> SymbolKeyCharacterWithShiftUpData =>
-        new ()
+        new()
         {
             { KeyCode.Equal, '=' },
             { KeyCode.Comma, ',' },
@@ -211,7 +211,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> SymbolKeyCharacterWithShiftDownData =>
-        new ()
+        new()
         {
             { KeyCode.Equal, '+' },
             { KeyCode.Comma, '<' },

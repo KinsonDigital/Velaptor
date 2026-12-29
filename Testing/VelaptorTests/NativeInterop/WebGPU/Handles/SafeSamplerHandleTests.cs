@@ -90,5 +90,5 @@ public sealed class SafeSamplerHandleTests
     /// Creates a new <see cref="SafeSamplerHandle"/> for testing.
     /// </summary>
     /// <returns>The handle to test.</returns>
-    private SafeSamplerHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeSamplerHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

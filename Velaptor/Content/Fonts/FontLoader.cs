@@ -32,7 +32,7 @@ internal sealed class FontLoader : IFontLoader
     private const string DefaultItalicFontName = $"TimesNewRoman-Italic{FontFileExtension}";
     private const string DefaultBoldItalicFontName = $"TimesNewRoman-BoldItalic{FontFileExtension}";
     private const string DefaultFontPrefix = "[DEFAULT]";
-    private readonly ConcurrentDictionary<string, FontCacheEntry> fontCache = new ();
+    private readonly ConcurrentDictionary<string, FontCacheEntry> fontCache = new();
     private readonly IPushReactable<DisposeTextureData> disposeReactable;
     private readonly IFontAtlasService fontAtlasService;
     private readonly IEmbeddedResourceLoaderService<Stream?> embeddedFontResourceService;

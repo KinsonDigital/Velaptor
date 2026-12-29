@@ -21,7 +21,7 @@ public class CircleShapeTests
     /// </summary>
     /// <returns>The data to use during the test.</returns>
     public static TheoryData<Vector2, float, Color, bool, float, ColorGradient, Color, Color, bool> IsEmptyTestData() =>
-        new ()
+        new()
         {
             // Position, Diameter, Color, IsSolid, Thickness, Type, Start, Stop, EXPECTED
             { Vector2.Zero, 1f, Color.Empty, false, 1f, ColorGradient.None, Color.Empty, Color.Empty, true },

@@ -23,7 +23,7 @@ using Services;
 internal sealed class TextureLoader : ITextureLoader
 {
     private readonly IImageService imageService;
-    private readonly ConcurrentDictionary<string, ITexture?> textureCache = new ();
+    private readonly ConcurrentDictionary<string, ITexture?> textureCache = new();
     private readonly IPushReactable<DisposeTextureData> disposeReactable;
     private readonly IDisposable unsubscriber;
     private readonly ITextureFactory textureFactory;

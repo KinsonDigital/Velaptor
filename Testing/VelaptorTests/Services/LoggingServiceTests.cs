@@ -25,6 +25,7 @@ public class LoggingServiceTests
     private readonly IPath mockPath;
     private readonly ILogger mockConsoleLogger;
     private readonly ILogger mockFileLogger;
+    private readonly IDebugService mockDebugService;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="LoggingServiceTests"/> class.
@@ -45,6 +46,8 @@ public class LoggingServiceTests
 
         this.mockEventLoggerService = Substitute.For<IEventLoggerService>();
         this.mockPath = Substitute.For<IPath>();
+
+        this.mockDebugService = Substitute.For<IDebugService>();
     }
 
     #region Constructor Tests
@@ -59,7 +62,8 @@ public class LoggingServiceTests
                 this.mockConsoleLoggerService,
                 this.mockFileLoggerService,
                 this.mockEventLoggerService,
-                this.mockPath);
+                this.mockPath,
+                this.mockDebugService);
         };
 
         // Assert
@@ -78,7 +82,8 @@ public class LoggingServiceTests
                 null,
                 this.mockFileLoggerService,
                 this.mockEventLoggerService,
-                this.mockPath);
+                this.mockPath,
+                this.mockDebugService);
         };
 
         // Assert
@@ -97,7 +102,8 @@ public class LoggingServiceTests
                 this.mockConsoleLoggerService,
                 null,
                 this.mockEventLoggerService,
-                this.mockPath);
+                this.mockPath,
+                this.mockDebugService);
         };
 
         // Assert
@@ -116,7 +122,8 @@ public class LoggingServiceTests
                 this.mockConsoleLoggerService,
                 this.mockFileLoggerService,
                 null,
-                this.mockPath);
+                this.mockPath,
+                this.mockDebugService);
         };
 
         // Assert
@@ -135,12 +142,33 @@ public class LoggingServiceTests
                 this.mockConsoleLoggerService,
                 this.mockFileLoggerService,
                 this.mockEventLoggerService,
-                null);
+                null,
+                this.mockDebugService);
         };
 
         // Assert
         var exception = act.ShouldThrow<ArgumentNullException>();
         exception.Message.ShouldBe("Value cannot be null. (Parameter 'path')");
+    }
+
+    [Fact]
+    public void Ctor_WithNullDebugServiceParam_ThrowsException()
+    {
+        // Arrange & Act
+        var act = () =>
+        {
+            _ = new LoggingService(
+                this.mockAppSettingsService,
+                this.mockConsoleLoggerService,
+                this.mockFileLoggerService,
+                this.mockEventLoggerService,
+                this.mockPath,
+                null);
+        };
+
+        // Assert
+        var exception = act.ShouldThrow<ArgumentNullException>();
+        exception.Message.ShouldBe("Value cannot be null. (Parameter 'debugService')");
     }
     #endregion
 
@@ -158,7 +186,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Info(string.Empty);
@@ -181,7 +209,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Info("test-info-msg");
@@ -207,7 +235,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Info("test-info-msg");
@@ -233,7 +261,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Info("test-info-msg");
@@ -262,7 +290,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Warning(string.Empty);
@@ -285,7 +313,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Warning("test-info-msg");
@@ -311,7 +339,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Warning("test-info-msg");
@@ -337,7 +365,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Warning("test-info-msg");
@@ -366,7 +394,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Error(string.Empty);
@@ -389,7 +417,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Error("test-info-msg");
@@ -415,7 +443,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Error("test-info-msg");
@@ -441,7 +469,7 @@ public class LoggingServiceTests
 
         this.mockAppSettingsService.Settings.Returns(appSettings);
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Error("test-info-msg");
@@ -483,7 +511,7 @@ public class LoggingServiceTests
             });
         this.mockPath.GetFileName(Arg.Any<string>()).Returns($"{nameof(LoggingServiceTests)}.cs");
 
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         try
@@ -511,7 +539,7 @@ public class LoggingServiceTests
     public void Event_WhenInvoked_LogsEvent()
     {
         // Arrange
-        var sut = CreateService();
+        var sut = CreateSystemUnderTest();
 
         // Act
         sut.Event("test-event", "test msg");
@@ -519,18 +547,32 @@ public class LoggingServiceTests
         // Assert
         this.mockEventLoggerService.Received(1).Event("test-event", "test msg");
     }
+
+    [Fact]
+    public void DebugWriteLine_WhenInvoked_WritesDebugLine()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+
+        // Act
+        sut.DebugWriteLine("test-value");
+
+        // Assert
+        this.mockDebugService.Received(1).WriteLine("test-value");
+    }
     #endregion
 
     /// <summary>
     /// Creates a new instance of <see cref="LoggingService"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private LoggingService CreateService()
-        => new (this.mockAppSettingsService,
+    private LoggingService CreateSystemUnderTest()
+        => new(this.mockAppSettingsService,
             this.mockConsoleLoggerService,
             this.mockFileLoggerService,
             this.mockEventLoggerService,
-            this.mockPath);
+            this.mockPath,
+            this.mockDebugService);
 
     /// <summary>
     /// Verifies that logging methods for the file logger were not invoked.

@@ -126,5 +126,5 @@ public class ImageLoaderTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private ImageLoader CreateSystemUnderTest()
-        => new (this.mockPath, this.mockImageService, this.mockTexturePathResolver);
+        => new(this.mockPath, this.mockImageService, this.mockTexturePathResolver);
 }

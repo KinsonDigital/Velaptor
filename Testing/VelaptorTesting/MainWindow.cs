@@ -166,7 +166,7 @@ public class MainWindow : Window
     {
         Title = $"Scene: {SceneManager.CurrentScene?.Name ?? "No Scene Loaded"}";
 
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         if (currentKeyState.IsKeyUp(KeyCode.PageDown) && this.prevKeyState.IsKeyDown(KeyCode.PageDown))
         {

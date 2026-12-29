@@ -23,7 +23,7 @@ using Guards;
 [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Param naming to match original library.")]
 internal sealed class FreeTypeInvoker : IFreeTypeInvoker
 {
-    private readonly FreeTypeLibrary library = new ();
+    private readonly FreeTypeLibrary library = new();
     private FreeTypeFaceFacade? facade;
 
     /// <inheritdoc/>
