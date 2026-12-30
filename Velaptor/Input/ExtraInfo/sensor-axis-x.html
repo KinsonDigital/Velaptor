@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Controller — Sensor Axes (X, Y &amp; Z)</title>
+<style>
+  :root {
+    --x: #d23b3b;
+    --y: #1a9e5c;
+    --z: #2f6fd0;
+    --ink: #2b2b33;
+    --muted: #6b6b78;
+    --pad: #e9e9f0;
+    --pad-edge: #3a3a45;
+    --bg: #f7f7f4;
+    --card: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3rem;
+    max-width: 1100px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  h1 { font-size: 1.5rem; margin: 0 0 .2rem; }
+  h1 .axis-badge {
+    display: inline-block; width: 1.35em; height: 1.35em; line-height: 1.35em;
+    text-align: center; border-radius: .3em; background: var(--x); color: #fff;
+    font-size: 1.05rem; vertical-align: baseline; margin-right: .35em;
+  }
+  h1 .axis-badge.y { background: var(--y); }
+  h1 .axis-badge.z { background: var(--z); }
+  h1.axis-head { margin-top: 2.75rem; }
+  .sub { color: var(--muted); margin: 0 0 1.6rem; }
+  .sub code { color: var(--ink); }
+  .rule {
+    background: var(--card); border: 1px solid #dcdce4; border-left: 4px solid var(--ink);
+    border-radius: 8px; padding: .6rem 1rem; margin: 0 0 1.6rem; font-size: .92rem;
+  }
+  main { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; }
+  section {
+    background: var(--card); border: 1px solid #dcdce4; border-radius: 12px;
+    padding: 1rem 1rem .5rem; box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    flex: 1 1 420px; max-width: 540px;
+  }
+  section h2 { font-size: 1rem; margin: .1rem 0 .2rem; }
+  section p.cap { margin: 0 0 .35rem; color: var(--muted); font-size: .85rem; }
+  svg { width: 100%; height: auto; display: block; }
+  text { font-family: inherit; }
+  .lbl  { font-size: 13px; fill: var(--ink); }
+  .mut  { font-size: 12px; fill: var(--muted); }
+  .ax   { font-size: 15px; font-weight: 700; }
+  .ax-x { fill: var(--x); }
+  .ax-y { fill: var(--y); }
+  .ax-z { fill: var(--z); }
+  .rock {
+    transform-box: view-box;
+    transform-origin: 270px 240px;
+    animation: rock 3.4s ease-in-out infinite;
+  }
+  @keyframes rock {
+    0%, 100% { transform: rotate(12deg); }
+    50%      { transform: rotate(-13deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rock { animation: none; transform: rotate(-9deg); }
+  }
+  .notes {
+    background: var(--card); border: 1px solid #dcdce4; border-radius: 12px;
+    padding: 1rem 1.4rem; margin-top: 1.25rem; flex-basis: 100%;
+  }
+  .notes h2 { font-size: 1rem; margin: .1rem 0 .5rem; }
+  .notes ul { margin: 0; padding-left: 1.15rem; }
+  .notes li { margin: .35rem 0; }
+  .notes code { background: #f0f0ee; padding: .05rem .3rem; border-radius: .25rem; font-size: .85em; }
+  .quote { color: var(--muted); font-style: italic; }
+  .swatch-x { color: var(--x); font-weight: 700; }
+  .swatch-y { color: var(--y); font-weight: 700; }
+  .swatch-z { color: var(--z); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- shared art: controller outlines, face details, arrowheads, eye icon -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="mkr-x" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--x)"/></marker>
+    <marker id="mkr-y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--y)"/></marker>
+    <marker id="mkr-z" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--z)"/></marker>
+    <marker id="mkr-eye" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/></marker>
+    <!-- face-on outline, Xbox style -->
+    <path id="padtop" d="M 270 130 C 300 130 322 132 340 134 C 352 128 372 126 388 132
+      C 404 138 420 148 430 164 C 444 184 458 204 464 228 C 470 254 468 282 458 306
+      C 448 332 432 352 414 364 C 402 372 386 370 378 358 C 370 346 366 330 360 316
+      C 352 300 338 290 320 287 C 303 284 286 283 270 283 C 254 283 237 284 220 287
+      C 202 290 188 300 180 316 C 174 330 170 346 162 358 C 154 370 138 372 126 364
+      C 108 352 92 332 82 306 C 72 282 70 254 76 228 C 82 204 96 184 110 164
+      C 120 148 136 138 152 132 C 168 126 188 128 200 134 C 218 132 240 130 270 130 Z"/>
+    <g id="padface" fill="none" stroke="#b9b9c6" stroke-width="2">
+      <circle cx="185" cy="195" r="22"/><circle cx="185" cy="195" r="12"/>
+      <circle cx="334" cy="262" r="20"/><circle cx="334" cy="262" r="11"/>
+      <path d="M 224 251 v 30 m -15 -15 h 30" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="368" cy="158" r="9"/><circle cx="392" cy="182" r="9"/>
+      <circle cx="344" cy="182" r="9"/><circle cx="368" cy="206" r="9"/>
+      <circle cx="270" cy="168" r="8"/><circle cx="270" cy="168" r="2.5" fill="#b9b9c6"/>
+      <rect x="243" y="200" width="15" height="9" rx="4.5"/><circle cx="298" cy="204" r="5.5"/>
+    </g>
+    <!-- cross-section perpendicular to X (face on top, triggers right, grip hanging left) — used rotated -90 -->
+    <path id="xprof" d="M 118 240 C 118 226 130 218 150 216 L 390 216 C 410 218 422 226 422 240 C 422 252 410 260 392 261 L 360 261 C 352 280 300 290 270 290 C 240 290 188 280 180 261 L 148 261 C 130 260 118 252 118 240 Z"/>
+    <!-- cross-section perpendicular to Y (plate, triggers up, grip toward player) -->
+    <path id="yprof" d="M 118 240 C 118 226 130 218 150 216 L 390 216 C 410 218 422 226 422 240 C 422 252 410 260 392 261 L 360 261 C 352 280 300 290 270 290 C 240 290 188 280 180 261 L 148 261 C 130 260 118 252 118 240 Z"/>
+    <g id="eyeicon">
+      <path d="M -15 0 Q 0 -10 15 0 Q 0 10 -15 0 Z" fill="#fff" stroke="var(--ink)" stroke-width="2"/>
+      <circle r="4.5" fill="var(--ink)"/>
+    </g>
+  </defs>
+</svg>
+
+<h1>Game Controller Sensor Axes</h1>
+<p class="sub">SDL standard frame (<code>GameControllerGetSensorData</code>) · Velaptor: <code>GyroX/Y/Z</code> → <code>TiltX/Y/Z</code></p>
+<p class="rule"><b>Hold it like this in every panel:</b> sit back, lift the controller in front of your face at arm's length — <b>buttons pointing at your face, trigger/shoulder edge pointing at the ceiling</b>, like a steering wheel. <b>Every rotation panel is drawn from where its eye icon says you are.</b> Sight along an axis from its arrowhead end: <b>counter-clockwise = positive</b> gyro reading.</p>
+
+<!-- ================= X ================= -->
+<h1 class="axis-head"><span class="axis-badge">X</span> Axis — game controller sensor frame</h1>
+<p class="sub">Velaptor: <code>GyroX</code> → integrated into <code>TiltX</code> · steering-wheel pose</p>
+
+<main>
+  <section>
+    <h2>Where the X axis is</h2>
+    <p class="cap">Your view of the buttons — X runs straight across the face</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="Controller held facing you with the X axis running left to right across the face">
+      <use href="#padtop" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+      <use href="#padface"/>
+      <text x="270" y="118" text-anchor="middle" class="mut">triggers — pointing at the ceiling</text>
+      <text x="270" y="404" text-anchor="middle" class="mut">grips — hanging down</text>
+      <line x1="270" y1="250" x2="270" y2="140" stroke="var(--y)" stroke-width="2.5" opacity=".28" marker-end="url(#mkr-y)"/>
+      <text x="282" y="152" class="ax ax-y" opacity=".45">+Y</text>
+      <circle cx="270" cy="240" r="10" fill="#fff" stroke="var(--z)" stroke-width="2.5" opacity=".4"/>
+      <circle cx="270" cy="240" r="3" fill="var(--z)" opacity=".4"/>
+      <text x="290" y="244" class="ax ax-z" opacity=".5">+Z</text>
+      <line x1="34" y1="240" x2="506" y2="240" stroke="var(--x)" stroke-width="4" marker-end="url(#mkr-x)"/>
+      <text x="42" y="228" class="ax ax-x">&#8722;X (left grip)</text>
+      <text x="506" y="228" text-anchor="end" class="ax ax-x">+X (right grip)</text>
+      <text x="270" y="320" text-anchor="middle" class="mut">left grip &#8594; right grip, across the face</text>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Which way it rotates</h2>
+    <p class="cap">Sighting along +X — stand at the pad's right end and look at its left</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="Controller seen from its right end, nodding about the X axis; positive rotation tips the trigger edge toward you">
+      <use href="#xprof" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(-78 270 240)"/>
+      <use href="#xprof" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(-103 270 240)"/>
+      <path d="M 389 98 A 185 185 0 0 0 151 98" fill="none" stroke="var(--x)" stroke-width="3" marker-end="url(#mkr-x)"/>
+      <text x="395" y="90" class="ax ax-x" font-size="14">GyroX +</text>
+      <text x="145" y="106" text-anchor="end" class="mut">trigger edge tips</text>
+      <text x="145" y="120" text-anchor="end" class="mut">toward your face</text>
+      <g class="rock">
+        <g transform="rotate(-90 270 240)">
+          <rect x="396" y="210" width="26" height="13" rx="6" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+          <rect x="394" y="230" width="24" height="15" rx="7" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+          <use href="#xprof" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+          <path d="M 130 226 C 200 220 340 220 410 226" fill="none" stroke="#c9c9d4" stroke-width="1.5"/>
+        </g>
+      </g>
+      <text x="208" y="244" text-anchor="end" class="mut">buttons face you</text>
+      <text x="334" y="244" class="mut">back of pad</text>
+      <text x="196" y="404" text-anchor="end" class="mut">grips hang below</text>
+      <circle cx="270" cy="240" r="11" fill="none" stroke="var(--x)" stroke-width="3"/>
+      <circle cx="270" cy="240" r="3.5" fill="var(--x)"/>
+      <line x1="108" y1="344" x2="252" y2="252" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#mkr-eye)"/>
+      <use href="#eyeicon" x="90" y="352"/>
+      <text x="90" y="378" text-anchor="middle" class="mut">you — at the right end</text>
+      <text x="504" y="60" text-anchor="end" class="mut">right-hand rule: thumb along +X (your right),</text>
+      <text x="504" y="76" text-anchor="end" class="mut">fingers curl the positive direction —</text>
+      <text x="504" y="92" text-anchor="end" class="mut">counter-clockwise from where your eye sits</text>
+    </svg>
+  </section>
+
+  <section class="notes">
+    <h2>Reading the X axis in Velaptor</h2>
+    <ul>
+      <li><span class="swatch-x">Axis definition (SDL):</span> <span class="quote">&ldquo;for game controllers held in front of you, &minus;X &hellip; +X : left &hellip; right&rdquo;</span> — <span class="swatch-x">+X</span> points toward the <b>right grip</b>, painted onto the pad, never onto the room.</li>
+      <li><b>Rotation around X</b> = nodding the pad. <span class="swatch-x">GyroX &gt; 0</span>: the trigger edge tips toward your face and the buttons end up facing the floor. <span class="swatch-x">GyroX &lt; 0</span>: buttons tilt up toward the ceiling.</li>
+      <li>Code (<code>UpdateSensorStates</code>): <code>TiltX += GyroX · deg/s · dt</code>, corrected toward gravity with <code>atan2(AccelY, AccelZ)</code> — rotation about X moves gravity through the Y&#8209;Z plane. Sign check: tipping the trigger edge toward you drives <code>AccelY</code> down and <code>AccelZ</code> up, and <code>atan2(ay, az)</code> grows — gyro and correction agree.</li>
+      <li>Reference: <code>TiltX = 90°</code> is this pose at rest; <code>0°</code> is the pad lying face-up flat; <code>180°</code> is face-down.</li>
+      <li>Blind axis: only when X lies along gravity — <b>right grip pointing straight at the floor</b>. Then <code>refX = √(ay² + az²) ≈ 0</code> and the correction is skipped (<code>BlindAxisThreshold</code>).</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ================= Y ================= -->
+<h1 class="axis-head"><span class="axis-badge y">Y</span> Axis — game controller sensor frame</h1>
+<p class="sub">Velaptor: <code>GyroY</code> → integrated into <code>TiltY</code> · steering-wheel pose</p>
+
+<main>
+  <section>
+    <h2>Where the Y axis is</h2>
+    <p class="cap">Your view of the buttons — Y runs up the face, to the triggers</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="Controller held facing you with the Y axis running from the grip edge up to the trigger edge">
+      <use href="#padtop" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+      <use href="#padface"/>
+      <text x="270" y="118" text-anchor="middle" class="mut">triggers — pointing at the ceiling</text>
+      <text x="270" y="404" text-anchor="middle" class="mut">grips — hanging down</text>
+      <line x1="34" y1="240" x2="506" y2="240" stroke="var(--x)" stroke-width="2.5" opacity=".28" marker-end="url(#mkr-x)"/>
+      <text x="42" y="228" class="ax ax-x" opacity=".4">&#8722;X</text>
+      <text x="506" y="228" text-anchor="end" class="ax ax-x" opacity=".4">+X</text>
+      <circle cx="270" cy="240" r="10" fill="#fff" stroke="var(--z)" stroke-width="2.5" opacity=".4"/>
+      <circle cx="270" cy="240" r="3" fill="var(--z)" opacity=".4"/>
+      <text x="288" y="244" class="ax ax-z" opacity=".5">+Z</text>
+      <line x1="270" y1="252" x2="270" y2="140" stroke="var(--y)" stroke-width="4" marker-end="url(#mkr-y)"/>
+      <text x="284" y="152" class="ax ax-y">+Y</text>
+      <text x="270" y="320" text-anchor="middle" class="mut">grip edge &#8594; trigger edge, pointing at the ceiling</text>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Which way it rotates</h2>
+    <p class="cap">Sighting along +Y — float above the pad and look down at the trigger edge</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="Controller seen from above, yawing about the vertical Y axis; positive rotation turns the buttons to face the player's right">
+      <use href="#yprof" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(12 270 240)"/>
+      <use href="#yprof" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(-13 270 240)"/>
+      <path d="M 389 98 A 185 185 0 0 0 151 98" fill="none" stroke="var(--y)" stroke-width="3" marker-end="url(#mkr-y)"/>
+      <text x="395" y="90" class="ax ax-y" font-size="14">GyroY +</text>
+      <text x="145" y="106" text-anchor="end" class="mut">buttons swing to</text>
+      <text x="145" y="120" text-anchor="end" class="mut">face your right</text>
+      <g class="rock">
+        <rect x="210" y="204" width="22" height="14" rx="6" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+        <rect x="308" y="204" width="22" height="14" rx="6" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+        <use href="#yprof" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+        <path d="M 130 226 C 200 220 340 220 410 226" fill="none" stroke="#c9c9d4" stroke-width="1.5"/>
+      </g>
+      <text x="270" y="196" text-anchor="middle" class="mut">triggers point at the ceiling</text>
+      <text x="108" y="244" text-anchor="end" class="mut">left side</text>
+      <text x="432" y="244" class="mut">right side</text>
+      <text x="170" y="306" text-anchor="end" class="mut">grips hang toward you</text>
+      <circle cx="270" cy="240" r="11" fill="none" stroke="var(--y)" stroke-width="3"/>
+      <circle cx="270" cy="240" r="3.5" fill="var(--y)"/>
+      <line x1="270" y1="326" x2="270" y2="256" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#mkr-eye)"/>
+      <use href="#eyeicon" x="270" y="340"/>
+      <text x="292" y="345" class="mut">you — above, looking down</text>
+      <text x="504" y="60" text-anchor="end" class="mut">right-hand rule: thumb along +Y (up),</text>
+      <text x="504" y="76" text-anchor="end" class="mut">fingers curl the positive direction —</text>
+      <text x="504" y="92" text-anchor="end" class="mut">counter-clockwise from the ceiling</text>
+    </svg>
+  </section>
+
+  <section class="notes">
+    <h2>Reading the Y axis in Velaptor</h2>
+    <ul>
+      <li><span class="swatch-y">Axis definition (SDL):</span> <span class="quote">&ldquo;for game controllers held in front of you, &minus;Y &hellip; +Y : bottom &hellip; top&rdquo;</span> — <span class="swatch-y">+Y</span> runs from the grip edge to the <b>trigger edge</b>; in the steering-wheel pose it points at the ceiling.</li>
+      <li><b>Rotation around Y</b> = rudder / yaw around the pad's own vertical. <span class="swatch-y">GyroY &gt; 0</span>: the buttons swing to face your <b>right</b> shoulder — left grip comes toward you, right grip goes away. <span class="swatch-y">GyroY &lt; 0</span>: the other way.</li>
+      <li>Code (<code>UpdateSensorStates</code>): <code>TiltY += GyroY · deg/s · dt</code> and <b>nothing else</b> — no gravity correction, seeded at <code>0°</code> by <code>EnableSensors</code>.</li>
+      <li>Why never corrected: in this pose gravity lies <b>along Y</b> (at rest the accelerometer reads <code>AccelY ≈ +9.81</code>, and <code>AccelX = AccelZ = 0</code>). Twisting about gravity's own direction moves nothing the accelerometer can feel, and a gamepad has no magnetometer — so <code>TiltY</code> is the axis that <b>drifts</b>, by design.</li>
+      <li>Practical: call <code>EnableSensors</code> again to re-zero <code>TiltY</code> when you notice drift, or avoid using it as an absolute angle.</li>
+      <li><b>Watch the right channel:</b> this twist shows up in <code>GyroY</code> (rate, spikes while you turn) and <code>TiltY</code> (angle, walks while you turn). <code>AccelY</code> will barely move — gravity lies along Y in this pose, and a rotation about gravity's own direction is invisible to the accelerometer by definition. That flat <code>AccelY</code> is proof the axis is working, not that it isn't.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- ================= Z ================= -->
+<h1 class="axis-head"><span class="axis-badge z">Z</span> Axis — game controller sensor frame</h1>
+<p class="sub">Velaptor: <code>GyroZ</code> → integrated into <code>TiltZ</code> · steering-wheel pose — the one you discovered works</p>
+
+<main>
+  <section>
+    <h2>Where the Z axis is</h2>
+    <p class="cap">Your view of the buttons — Z comes out of the face straight at you</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="Controller held facing you with the Z axis pointing out of the face at the viewer">
+      <use href="#padtop" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+      <use href="#padface"/>
+      <text x="270" y="118" text-anchor="middle" class="mut">triggers — pointing at the ceiling</text>
+      <text x="270" y="404" text-anchor="middle" class="mut">grips — hanging down</text>
+      <line x1="34" y1="240" x2="506" y2="240" stroke="var(--x)" stroke-width="2.5" opacity=".28" marker-end="url(#mkr-x)"/>
+      <text x="42" y="228" class="ax ax-x" opacity=".4">&#8722;X</text>
+      <text x="506" y="228" text-anchor="end" class="ax ax-x" opacity=".4">+X</text>
+      <line x1="270" y1="250" x2="270" y2="140" stroke="var(--y)" stroke-width="2.5" opacity=".28" marker-end="url(#mkr-y)"/>
+      <text x="282" y="152" class="ax ax-y" opacity=".45">+Y</text>
+      <circle cx="270" cy="240" r="16" fill="#fff" stroke="var(--z)" stroke-width="3.5"/>
+      <circle cx="270" cy="240" r="5" fill="var(--z)"/>
+      <text x="296" y="246" class="ax ax-z">+Z</text>
+      <text x="270" y="320" text-anchor="middle" class="mut">straight out of the buttons — at your face</text>
+    </svg>
+  </section>
+
+  <section>
+    <h2>Which way it rotates</h2>
+    <p class="cap">Sighting along +Z from its tip — your own view of the buttons</p>
+    <svg viewBox="0 0 540 420" role="img" aria-label="The controller face twisting counter-clockwise about the Z axis, as seen by the player">
+      <use href="#padtop" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(12 270 240)"/>
+      <use href="#padtop" fill="none" stroke="#c2c2cd" stroke-width="1.5" stroke-dasharray="4 4" transform="rotate(-13 270 240)"/>
+      <path d="M 434 130 A 210 210 0 0 0 106 130" fill="none" stroke="var(--z)" stroke-width="3" marker-end="url(#mkr-z)"/>
+      <text x="270" y="24" text-anchor="middle" class="ax ax-z" font-size="15">GyroZ + &#8212; counter-clockwise, like turning a steering wheel</text>
+      <g class="rock">
+        <use href="#padtop" fill="var(--pad)" stroke="var(--pad-edge)" stroke-width="2"/>
+        <use href="#padface"/>
+      </g>
+      <circle cx="270" cy="240" r="11" fill="none" stroke="var(--z)" stroke-width="3"/>
+      <circle cx="270" cy="240" r="3.5" fill="var(--z)"/>
+      <line x1="270" y1="326" x2="270" y2="256" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5" marker-end="url(#mkr-eye)"/>
+      <use href="#eyeicon" x="270" y="340"/>
+      <text x="292" y="345" class="mut">you — straight in front</text>
+      <text x="270" y="404" text-anchor="middle" class="ax ax-z">&#8857; +Z points out of the page — straight at your eyes</text>
+    </svg>
+  </section>
+
+  <section class="notes">
+    <h2>Reading the Z axis in Velaptor</h2>
+    <ul>
+      <li><span class="swatch-z">Axis definition (SDL):</span> <span class="quote">&ldquo;for game controllers held in front of you, &minus;Z &hellip; +Z : farther &hellip; closer&rdquo;</span> — <span class="swatch-z">+Z</span> sticks straight out of the face, through the buttons, at your face. This is SDL's reference pose, which is why the axes are defined in it.</li>
+      <li><b>Rotation around Z</b> = the steering-wheel twist. <span class="swatch-z">GyroZ &gt; 0</span>: counter-clockwise as you look at the buttons — top edge sweeps to your left. <span class="swatch-z">GyroZ &lt; 0</span>: clockwise.</li>
+      <li>Code (<code>UpdateSensorStates</code>): <code>TiltZ += GyroZ · deg/s · dt</code>, corrected with <code>atan2(AccelX, AccelY)</code> — rotation about Z moves gravity through the X&#8209;Y plane. Sign check: a counter-clockwise twist drives <code>AccelX</code> positive, and <code>atan2(ax, ay)</code> grows — gyro and correction agree. Reference: <code>TiltZ = 0°</code> is exactly this pose.</li>
+      <li>Why it seemed broken on your lap: the raw <code>GyroZ</code> moves there too — it is the same body-fixed twist. But lying face-up, <b>gravity lies along Z</b>, so <code>refZ = √(ax² + ay²) ≈ 0</code>, the correction is skipped (<code>BlindAxisThreshold</code>) and <code>TiltZ</code> rides the gyro alone — it wanders instead of snapping back. Held facing you, gravity is perpendicular to Z and the angle locks to truth. <b>The steering-wheel pose is the right place to feel X and Z.</b></li>
+    </ul>
+  </section>
+</main>
+
+<p class="sub" style="margin-top:1rem; text-align:center">all three axes in this file · <code>sensor-axis-x.html</code></p>
+
+</body>
+</html>
