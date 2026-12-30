@@ -11,7 +11,7 @@ using System.Numerics;
 using Silk.NET.GLFW;
 
 /// <summary>
-/// Invokes GLFW calls.
+/// Invokes GLFW functions.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "Cannot test it due to direct interaction with the GLFW library.")]
 internal sealed class GlfwInvoker : IGlfwInvoker
@@ -99,9 +99,6 @@ internal sealed class GlfwInvoker : IGlfwInvoker
 
         return result;
     }
-
-    /// <inheritdoc/>
-    public void UpdateGamepadMappings(string newMappings) => GlfwProvider.GLFW.Value.UpdateGamepadMappings(newMappings);
 
     /// <inheritdoc cref="IDisposable.Dispose"/>
     public void Dispose()
