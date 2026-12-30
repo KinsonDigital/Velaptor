@@ -225,6 +225,7 @@ internal static class InternalExtensionMethods
         // us from creating it just to immediately disposing of it.
         var registrations = container.GetCurrentRegistrations()
             .Where(r => typeof(IDisposable).IsAssignableFrom(r.ServiceType) &&
+                r.ServiceType != typeof(ISdlInvoker) &&
                 r.ServiceType != typeof(IWgpuInvoker))
             .Select(r => r.ServiceType).ToImmutableArray();
 
