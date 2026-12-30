@@ -771,7 +771,7 @@ public enum ControllerButton
 /// <summary>
 /// Represents either the left or right thumbsticks on a game controller.
 /// </summary>
-public enum Thumbsticks
+public enum ThumbSticks
 {
     /// <summary>
     /// The left thumbstick.
