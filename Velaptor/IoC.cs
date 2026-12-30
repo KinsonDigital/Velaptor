@@ -133,6 +133,8 @@ internal static class IoC
 
         SetupRendering();
 
+        SetupInput();
+
         SetupFactories();
 
         SetupServices();
@@ -159,15 +161,22 @@ internal static class IoC
         IoCContainer.Register<IComparer<RenderItem<LineBatchItem>>, RenderItemComparer<LineBatchItem>>(Lifestyle.Singleton);
 
         IoCContainer.Register<IBatchingManager, BatchingManager>(Lifestyle.Singleton);
-        IoCContainer.Register<IAppInput<KeyboardState>, Keyboard>(Lifestyle.Singleton);
-        IoCContainer.Register<IAppInput<MouseState>, Mouse>(Lifestyle.Singleton);
-        IoCContainer.Register<IAppInput<GameControllerState>, GameController>(Lifestyle.Singleton);
         IoCContainer.Register<IFrameMetricsTracker>(() => new FrameMetricsTracker(), Lifestyle.Singleton);
 
         IoCContainer.RegisterSingleton(() => new HttpClient { Timeout = TimeSpan.FromSeconds(5) });
         IoCContainer.Register<IDebugService, DebugService>(Lifestyle.Singleton);
 
         isInitialized = true;
+    }
+
+    /// <summary>
+    /// Sets up various input capabilities.
+    /// </summary>
+    private static void SetupInput()
+    {
+        IoCContainer.Register<IAppInput<KeyboardState>, Keyboard>(Lifestyle.Singleton);
+        IoCContainer.Register<IAppInput<MouseState>, Mouse>(Lifestyle.Singleton);
+        IoCContainer.Register<IGameController, GameController>(Lifestyle.Singleton);
     }
 
     /// <summary>
