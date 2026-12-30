@@ -165,6 +165,7 @@ internal static class IoC
         IoCContainer.Register<IFrameMetricsTracker>(() => new FrameMetricsTracker(), Lifestyle.Singleton);
 
         IoCContainer.RegisterSingleton(() => new HttpClient { Timeout = TimeSpan.FromSeconds(5) });
+        IoCContainer.Register<IDebugService, DebugService>(Lifestyle.Singleton);
 
         isInitialized = true;
     }
