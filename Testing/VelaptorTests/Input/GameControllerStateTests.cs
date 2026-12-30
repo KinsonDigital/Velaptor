@@ -6,6 +6,9 @@ namespace VelaptorTests.Input;
 
 using System;
 using System.ComponentModel;
+using Shouldly;
+using Velaptor.Input;
+using Xunit;
 
 /// <summary>
 /// Tests the <see cref="GameControllerState"/> struct.

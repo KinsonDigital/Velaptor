@@ -5,8 +5,8 @@
 namespace Velaptor.WebGpu;
 
 using System;
-using System.ComponentModel;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -20,11 +20,11 @@ using Input.Exceptions;
 using NativeInterop.GLFW;
 using ReactableData;
 using Scene;
+using Services;
 using Silk.NET.Input;
 using Silk.NET.Maths;
 using Silk.NET.Windowing;
 using Telemetry;
-using Services;
 using SilkIWindow = Silk.NET.Windowing.IWindow;
 using SilkMouseButton = Silk.NET.Input.MouseButton;
 using SilkWindowBorder = Silk.NET.Windowing.WindowBorder;
@@ -111,7 +111,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.frameMetricsTracker = frameMetricsTracker;
 
         // NOTE: Make sure if any new reactables are added here, to call the
-        // 'UnsubscribeAll()' method for the reactable in the 'Reset()' method.
+        // 'UnsubscribeAll()' method for the reactable in the 'Cleanup()' method.
         this.pushReactable = reactableFactory.CreateNoDataPushReactable();
         this.mouseReactable = reactableFactory.CreateMouseReactable();
         this.keyboardReactable = reactableFactory.CreateKeyboardReactable();
@@ -434,18 +434,13 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void Window_Update(double time)
     {
-        var frameTime = new FrameTime
-        {
-            ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0),
-        };
+        this.pushReactable.Push(PushNotifications.Update);
+
+        var frameTime = new FrameTime { ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0), };
 
         Update?.Invoke(frameTime);
 
-        this.mouseStateData = this.mouseStateData with
-        {
-            ScrollDirection = MouseScrollDirection.None,
-            ScrollWheelValue = 0,
-        };
+        this.mouseStateData = this.mouseStateData with { ScrollDirection = MouseScrollDirection.None, ScrollWheelValue = 0, };
 
         this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
@@ -455,10 +450,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void Window_Render(double time)
     {
-        var frameTime = new FrameTime
-        {
-            ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0),
-        };
+        var frameTime = new FrameTime { ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0), };
 
         Draw?.Invoke(frameTime);
 
@@ -494,11 +486,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void MouseInput_MouseDown(IMouse mouse, SilkMouseButton button)
     {
-        this.mouseStateData = this.mouseStateData with
-        {
-            Button = (VelaptorMouseButton)button,
-            ButtonIsDown = true,
-        };
+        this.mouseStateData = this.mouseStateData with { Button = (VelaptorMouseButton)button, ButtonIsDown = true, };
 
         this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
@@ -508,11 +496,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void MouseInput_MouseUp(IMouse mouse, SilkMouseButton button)
     {
-        this.mouseStateData = this.mouseStateData with
-        {
-            Button = (VelaptorMouseButton)button,
-            ButtonIsDown = false,
-        };
+        this.mouseStateData = this.mouseStateData with { Button = (VelaptorMouseButton)button, ButtonIsDown = false, };
 
         this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
@@ -529,7 +513,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
             {
                 > 0 => MouseScrollDirection.ScrollUp,
                 < 0 => MouseScrollDirection.ScrollDown,
-                _ => MouseScrollDirection.None
+                _ => MouseScrollDirection.None,
             },
         };
 
@@ -541,11 +525,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void MouseMove_MouseMove(IMouse mouse, Vector2 position)
     {
-        this.mouseStateData = this.mouseStateData with
-        {
-            X = (int)position.X,
-            Y = (int)position.Y,
-        };
+        this.mouseStateData = this.mouseStateData with { X = (int)position.X, Y = (int)position.Y, };
 
         this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
@@ -620,7 +600,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         var mainDisplay = this.systemDisplayService.MainDisplay;
 
         float ToDisplayScale(float value) => value * mainDisplay.HorizontalDPI /
-                   (this.platform.CurrentPlatform == OSPlatform.OSX ? 72f : 96f);
+                                             (this.platform.CurrentPlatform == OSPlatform.OSX ? 72f : 96f);
 
         var halfWidth = ToDisplayScale(Width / 2f);
         var halfHeight = ToDisplayScale(Height / 2f);

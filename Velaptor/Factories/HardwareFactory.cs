@@ -42,7 +42,7 @@ public static class HardwareFactory
     {
         var displayService = IoC.Container.GetInstance<ISystemDisplayService>();
 
-        return [..displayService.Displays];
+        return [.. displayService.Displays];
     }
 
     /// <summary>

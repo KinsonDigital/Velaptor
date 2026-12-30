@@ -11,7 +11,6 @@ using System.Runtime.InteropServices;
 using Carbonate.Core.NonDirectional;
 using Carbonate.NonDirectional;
 using NSubstitute;
-using NSubstitute.Core;
 using Shouldly;
 using Silk.NET.SDL;
 using Velaptor;
@@ -19,7 +18,6 @@ using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.NativeInterop.SDL;
 using Velaptor.Services;
-using VelaptorTests.Helpers;
 using Xunit;
 using VGameController = Velaptor.Input.GameController;
 

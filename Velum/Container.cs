@@ -304,7 +304,6 @@ public class Container : Control
         // This means that the width and height will have to be calculated by adding the half thickness of
         // the border as long as the border is set to visible.  This is to prevent half of the border being rendered
         // internally and overlapping any of the edges of controls when rendering
-
         const float halfBorderThickness = BorderThickness / 2f;
         var titleBarOffset = TitleBarVisible ? TitleBarHeight : 0f;
 

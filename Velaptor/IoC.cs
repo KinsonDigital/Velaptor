@@ -144,14 +144,16 @@ internal static class IoC
         SetupReactables();
 
         // SILK dotnet window
-        IoCContainer.Register(() =>
-        {
-            var windowOptions = WindowOptions.Default;
-            windowOptions.ShouldSwapAutomatically = false;
-            windowOptions.API = GraphicsAPI.None;
+        IoCContainer.Register(
+            () =>
+            {
+                var windowOptions = WindowOptions.Default;
+                windowOptions.ShouldSwapAutomatically = false;
+                windowOptions.API = GraphicsAPI.None;
 
-            return Window.Create(windowOptions);
-        }, Lifestyle.Singleton);
+                return Window.Create(windowOptions);
+            },
+            Lifestyle.Singleton);
         IoCContainer.Register<ITelemetryClient, TelemetryClient>(Lifestyle.Singleton);
         IoCContainer.Register<ICamera2D, Camera2D>(Lifestyle.Singleton);
         IoCContainer.Register<ISceneManager, SceneManager>(Lifestyle.Singleton);
@@ -159,10 +161,8 @@ internal static class IoC
         IoCContainer.Register<IComparer<RenderItem<FontGlyphBatchItem>>, RenderItemComparer<FontGlyphBatchItem>>(Lifestyle.Singleton);
         IoCContainer.Register<IComparer<RenderItem<ShapeBatchItem>>, RenderItemComparer<ShapeBatchItem>>(Lifestyle.Singleton);
         IoCContainer.Register<IComparer<RenderItem<LineBatchItem>>, RenderItemComparer<LineBatchItem>>(Lifestyle.Singleton);
-
         IoCContainer.Register<IBatchingManager, BatchingManager>(Lifestyle.Singleton);
         IoCContainer.Register<IFrameMetricsTracker>(() => new FrameMetricsTracker(), Lifestyle.Singleton);
-
         IoCContainer.RegisterSingleton(() => new HttpClient { Timeout = TimeSpan.FromSeconds(5) });
         IoCContainer.Register<IDebugService, DebugService>(Lifestyle.Singleton);
 

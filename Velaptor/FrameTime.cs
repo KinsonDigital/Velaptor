@@ -10,7 +10,7 @@ using System.Diagnostics.CodeAnalysis;
 /// <summary>
 /// Holds timing information for a loop iteration.
 /// </summary>
-[ExcludeFromCodeCoverage(Justification = "Not worth covering.")]
+[ExcludeFromCodeCoverage(Justification = "Not worth testing.")]
 public readonly record struct FrameTime
 {
     /// <summary>

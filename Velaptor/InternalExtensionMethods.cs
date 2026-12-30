@@ -46,15 +46,19 @@ internal static class InternalExtensionMethods
     /// <summary>
     /// Builds a name that represents a location of where an execution took place.
     /// </summary>
-    /// <param name="unused">The object to enable this extension method to be executed anywhere.</param>
+    /// <param name="_">The object to enable this extension method to be executed anywhere.</param>
     /// <param name="postFixValue">The value to add to the end of the name.</param>
     /// <param name="memberName">The name of the member invoked this method.</param>
     /// <returns>The formatted member name of where this was invoked.</returns>
     /// <exception cref="Exception">Occurs if the stack frame is null.</exception>
-    [SuppressMessage("ReSharper", "UnusedParameter.Global", Justification = "Helper method.")]
     [ExcludeFromCodeCoverage]
     public static string GetExecutionMemberName(
-        this object unused,
+#pragma warning disable SA1313 // Parameter names should begin with lower-case letter
+#pragma warning disable SA1114 // Parameter list should follow declaration
+        this object _,
+#pragma warning restore SA1114 // Parameter list should follow declaration
+#pragma warning restore SA1313 // Parameter names should begin with lower-case letter
+
         string postFixValue = "",
         [CallerMemberName] string memberName = "")
     {
@@ -418,7 +422,7 @@ internal static class InternalExtensionMethods
     }
 
     /// <summary>
-    /// Returns the index of the first occurence of an item that matches the given <paramref name="predicate"/> result.
+    /// Returns the index of the first occurrence of an item that matches the given <paramref name="predicate"/> result.
     /// </summary>
     /// <param name="items">The items to check.</param>
     /// <param name="predicate">Indicates whether if the item index should be returned.</param>

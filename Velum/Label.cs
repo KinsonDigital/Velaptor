@@ -34,8 +34,7 @@ public sealed class Label : Control
             SubscriptionIds.OverDropDownItemId,
             nameof(SubscriptionIds.OverDropDownItemId),
             (data) => this.mouseClickDisabled = data.IsExpanded,
-            () => this.subscription?.Dispose()
-        );
+            () => this.subscription?.Dispose());
 
         this.shapeRenderer = RendererFactory.CreateShapeRenderer();
         this.textRenderer = RendererFactory.CreateTextRenderer();
@@ -109,19 +108,7 @@ public sealed class Label : Control
 
     public override bool Enabled
     {
-        get => base.Enabled;
-        set
-        {
-            if (value)
-            {
-
-            }
-            else
-            {
-            }
-
-            base.Enabled = value;
-        }
+        get => base.Enabled; set => base.Enabled = value;
     }
 
     public override void Load()

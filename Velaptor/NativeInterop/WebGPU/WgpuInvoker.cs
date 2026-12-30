@@ -2,20 +2,27 @@
 // Copyright (c) KinsonDigital. All rights reserved.
 // </copyright>
 
+/*
+ * RESOURCES:
+ * https://webgpu.org/
+ * https://wgpu.rs/
+ * https://github.com/gfx-rs/wgpu
+ */
+
 namespace Velaptor.NativeInterop.WebGpu;
 
 using System;
 using System.Diagnostics.CodeAnalysis;
 using Handles;
-using Structures;
 using Silk.NET.Core;
 using Silk.NET.Core.Native;
 using Silk.NET.WebGPU;
 using Silk.NET.Windowing;
+using Structures;
 using WebGpuBuffer = Silk.NET.WebGPU.Buffer;
 
 /// <summary>
-/// Invokes WebGPU calls.
+/// Invokes WebGPU functions.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "Cannot test it due to direct interaction with the Silk.NET library.")]
 [SuppressMessage("csharpsquid|Unsafe code blocks should not be used", "S6640", Justification = "Intentional")]
@@ -146,7 +153,8 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         {
             var wgslDesc = new ShaderModuleWGSLDescriptor
             {
-                Chain = new ChainedStruct { SType = SType.ShaderModuleWgslDescriptor }, Code = (byte*)wgslPtr,
+                Chain = new ChainedStruct { SType = SType.ShaderModuleWgslDescriptor },
+                Code = (byte*)wgslPtr,
             };
             var moduleDesc = new ShaderModuleDescriptor { NextInChain = (ChainedStruct*)&wgslDesc, };
             var moduleHandle = (nint)this.wgpu.DeviceCreateShaderModule((Device*)device.DangerousGetHandle(), in moduleDesc);
@@ -311,7 +319,9 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                 {
                     var desc = new PipelineLayoutDescriptor
                     {
-                        Label = (byte*)labelPtr, BindGroupLayoutCount = (uint)bindGroupLayouts.Length, BindGroupLayouts = pLayouts,
+                        Label = (byte*)labelPtr,
+                        BindGroupLayoutCount = (uint)bindGroupLayouts.Length,
+                        BindGroupLayouts = pLayouts,
                     };
                     var handle = (nint)this.wgpu.DeviceCreatePipelineLayout((Device*)device.DangerousGetHandle(), in desc);
                     return new SafePipelineLayoutHandle(this, handle);
@@ -362,7 +372,9 @@ internal sealed class WgpuInvoker : IWgpuInvoker
 
                     var colorTarget = new ColorTargetState
                     {
-                        Format = fragTargets[0].Format, WriteMask = fragTargets[0].WriteMask, Blend = pBlend,
+                        Format = fragTargets[0].Format,
+                        WriteMask = fragTargets[0].WriteMask,
+                        Blend = pBlend,
                     };
 
                     var fragState = new FragmentState
@@ -594,7 +606,10 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var desc = new BufferDescriptor
                 {
-                    Label = (byte*)labelPtr, Size = size, Usage = usage, MappedAtCreation = false,
+                    Label = (byte*)labelPtr,
+                    Size = size,
+                    Usage = usage,
+                    MappedAtCreation = false,
                 };
                 var handle = (nint)this.wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
                 return new SafeVertexBufferHandle(this, handle);
@@ -619,7 +634,10 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var desc = new BufferDescriptor
                 {
-                    Label = (byte*)labelPtr, Size = size, Usage = usage, MappedAtCreation = false,
+                    Label = (byte*)labelPtr,
+                    Size = size,
+                    Usage = usage,
+                    MappedAtCreation = false,
                 };
                 var handle = (nint)this.wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
                 return new SafeIndexBufferHandle(this, handle);
@@ -884,7 +902,13 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     }
 
     /// <inheritdoc/>
-    public void QueueWriteTexture(SafeQueueHandle queue, SafeTextureHandle textureHandle, uint width, uint height, uint alignedBytesPerRow, byte[] data)
+    public void QueueWriteTexture(
+        SafeQueueHandle queue,
+        SafeTextureHandle textureHandle,
+        uint width,
+        uint height,
+        uint alignedBytesPerRow,
+        byte[] data)
     {
         unsafe
         {
@@ -892,8 +916,12 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var destination = new ImageCopyTexture
                 {
-                    Texture = (Texture*)textureHandle.DangerousGetHandle(), MipLevel = 0, Origin = new Origin3D { X = 0, Y = 0, Z = 0 }, Aspect = TextureAspect.All,
+                    Texture = (Texture*)textureHandle.DangerousGetHandle(),
+                    MipLevel = 0,
+                    Origin = new Origin3D { X = 0, Y = 0, Z = 0 },
+                    Aspect = TextureAspect.All,
                 };
+
                 var dataLayout = new TextureDataLayout { Offset = 0, BytesPerRow = alignedBytesPerRow, RowsPerImage = height, };
                 var copySize = new Extent3D { Width = width, Height = height, DepthOrArrayLayers = 1, };
                 this.wgpu.QueueWriteTexture((Queue*)queue.DangerousGetHandle(), &destination, pData, (nuint)data.Length, &dataLayout, in copySize);
