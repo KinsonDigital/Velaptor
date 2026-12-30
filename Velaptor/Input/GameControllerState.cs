@@ -2,83 +2,163 @@
 // Copyright (c) KinsonDigital. All rights reserved.
 // </copyright>
 
-#pragma warning disable SA1642 // This warning shows it should be described as a class but it is a struct
 namespace Velaptor.Input;
 
 using System;
-using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 
 /// <summary>
 /// Represents the state of a game controller device.
 /// </summary>
 public record struct GameControllerState
 {
-    private static readonly int Capacity = Enum.GetNames<ControllerButton>().Length;
-
     /// <summary>
-    /// Gets the state of the buttons.
+    /// The raw button state, where bit <c>n</c> is the down state of the
+    /// <see cref="ControllerButton"/> whose value is <c>n</c>.
     /// </summary>
-    internal Dictionary<ControllerButton, bool> ButtonStates { get; private set; } = new (Capacity);
+    /// <remarks>
+    /// Only the engine writes this value, through <see cref="SetButton"/>.  Prefer
+    /// <see cref="IsButtonDown"/> and <see cref="GetDownButtons"/> for reading it.
+    /// </remarks>
+    internal uint ButtonMask;
 
     /// <summary>
-    /// Gets the state of the left thumbstick.
+    /// The state of the left thumbstick.
     /// </summary>
-    internal GameCtrlThumbstickState LeftGameCtrlThumbstick = default;
+    internal GameCtrlThumbStickState LeftGameCtrlThumbStick = default;
 
     /// <summary>
-    /// Gets the state of the right thumbstick.
+    /// The state of the right thumbstick.
     /// </summary>
-    internal GameCtrlThumbstickState RightGameCtrlThumbstick = default;
+    internal GameCtrlThumbStickState RightGameCtrlThumbStick = default;
 
     /// <summary>
-    /// Gets the state of the left trigger.
+    /// The state of the left trigger.
     /// </summary>
     internal GameCtrlTriggerState LeftGameCtrlTrigger = default;
 
     /// <summary>
-    /// Gets the state of the right trigger.
+    /// The state of the right trigger.
     /// </summary>
     internal GameCtrlTriggerState RightGameCtrlTrigger = default;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="GameControllerState"/> struct.
+    /// Creates a new instance of <see cref="GameControllerState"/> with no buttons down.
     /// </summary>
     public GameControllerState()
     {
-        InitButtonStates();
+        /*
+         * DESCRIPTION:
+         * Button state is one 'uint'. Each 'ControllerButton'
+         * value maps to the bit at its own index, so all 21 buttons fit in bits 0 through 20
+         * with no lookup, hashing, or growth. No output buffer exists. 'GetDownButtons' returns
+         * a 'DownButtonsView', which reads the buttons straight out of the mask while the
+         * caller loops. Nothing is allocated, there is no count to track, and no unused slot can ever
+         * be mistaken for a button that is being held down.
+         */
     }
 
     /// <summary>
-    /// Returns a list of all the buttons that are currently in the down position.
+    /// Gets the friendly name of the controller device.
     /// </summary>
-    /// <returns>The list of buttons.</returns>
-    public Span<ControllerButton> GetDownButtons()
-    {
-        InitButtonStates();
+    public string Name { get; internal set; } = string.Empty;
 
-        var results = new List<ControllerButton>();
-        foreach ((ControllerButton key, var state) in ButtonStates)
-        {
-            if (state)
-            {
-                results.Add(key);
-            }
-        }
+    /// <summary>
+    /// Gets the SDL instance id of the controller device, or <c>-1</c> if the device does not exist.
+    /// </summary>
+    public int InstanceId { get; internal set; } = -1;
 
-        return results.ToArray().AsSpan();
-    }
+    /// <summary>
+    /// Gets the SDL game-controller GUID string that identifies a physical
+    /// controller model.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public Guid Guid { get; internal set; }
+
+    /// <summary>
+    /// Gets the intensity of the heavy rumble motor.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public float HeavyRumbleIntensity { get; internal set; }
+
+    /// <summary>
+    /// Gets the intensity of the light rumble motor.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public float LightRumbleIntensity { get; internal set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the controller is enabled.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public bool Enabled { get; internal set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the controller is physically connected.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public bool IsConnected { get; internal set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the controller supports rumble.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public bool HasRumble { get; internal set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the controller has motion sensors.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public bool HasSensors { get; internal set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the controller's motion sensors are enabled.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public bool SensorsEnabled { get; internal set; }
+
+    /// <summary>
+    /// Gets the sensor data of the controller.
+    /// </summary>
+    [ExcludeFromCodeCoverage(Justification = "No worth testing.")]
+    public GameControllerSensor Sensor { get; internal set; }
+
+    /// <summary>
+    /// Gets a view of the buttons that are currently in the down position.
+    /// </summary>
+    /// <returns>The buttons that are down.</returns>
+    /// <remarks>
+    /// <para>
+    ///     The result is walked with <c>foreach</c>:
+    ///     <code>
+    ///         foreach (var button in state.GetDownButtons())
+    ///         {
+    ///             /* ... */
+    ///         }
+    ///     </code>
+    /// </para>
+    /// <para>
+    ///     Because <see cref="DownButtonsView"/> is a <see langword="ref"/> struct, it can only live on the
+    ///     stack: it cannot be stored in a field, boxed, used with LINQ, or kept past the current method.
+    ///     Use <see cref="IsButtonDown"/> when a single button needs to be checked.
+    /// </para>
+    /// </remarks>
+    public readonly DownButtonsView GetDownButtons() => new(this.ButtonMask);
 
     /// <summary>
     /// Returns a value indicating if the given <paramref name="button"/> is in the down position.
     /// </summary>
     /// <param name="button">The button to check.</param>
     /// <returns>The down state of the button.</returns>
-    public bool IsButtonDown(ControllerButton button)
-    {
-        InitButtonStates();
+    public readonly bool IsButtonDown(ControllerButton button) => (this.ButtonMask & (1u << (int)button)) != 0u;
 
-        return ButtonStates.TryGetValue(button, out var value) && value;
-    }
+    /// <summary>
+    /// Returns a value indicating if the given <paramref name="button"/> is in the up position.
+    /// </summary>
+    /// <param name="button">The button to check.</param>
+    /// <returns>The up state of the button.</returns>
+    public readonly bool IsButtonUp(ControllerButton button) => !IsButtonDown(button);
 
     /// <summary>
     /// Gets the direction/angle of the given <paramref name="thumbstick"/> in degrees.
@@ -96,28 +176,36 @@ public record struct GameControllerState
     ///         </list>
     ///     </para>
     /// <para>
-    ///     A value of <c>-1</c> represents that the stick at its resting state in the center.
+    ///     A value of <c>-1</c> represents that the stick is at its resting state in the center.
     /// </para>
     /// </remarks>
-    public float GetThumbstickDirection(Thumbsticks thumbstick)
+    public readonly float GetThumbStickDirection(ThumbSticks thumbstick)
     {
-        const float deadZone = 0.01f;
+        const float DeadZone = 0.01f;
 
-        var thumbDirection = thumbstick == Thumbsticks.Left
-            ? this.LeftGameCtrlThumbstick.Direction
-            : this.RightGameCtrlThumbstick.Direction;
+        if (!thumbstick.IsValid())
+        {
+            throw new InvalidEnumArgumentException(
+                nameof(thumbstick),
+                (int)thumbstick,
+                typeof(ThumbSticks));
+        }
 
-        var thumbX = thumbstick == Thumbsticks.Left
-            ? this.LeftGameCtrlThumbstick.X
-            : this.RightGameCtrlThumbstick.X;
+        var thumbDirectionRadians = thumbstick == ThumbSticks.Left
+            ? this.LeftGameCtrlThumbStick.Direction
+            : this.RightGameCtrlThumbStick.Direction;
 
-        var thumbY = thumbstick == Thumbsticks.Left
-            ? this.LeftGameCtrlThumbstick.Y
-            : this.RightGameCtrlThumbstick.Y;
+        var thumbX = thumbstick == ThumbSticks.Left
+            ? this.LeftGameCtrlThumbStick.X
+            : this.RightGameCtrlThumbStick.X;
 
-        var angleDegrees = (thumbDirection + (float)Math.PI) * 180f / (float)Math.PI;
+        var thumbY = thumbstick == ThumbSticks.Left
+            ? this.LeftGameCtrlThumbStick.Y
+            : this.RightGameCtrlThumbStick.Y;
 
-        if (Math.Abs(thumbX) < deadZone && Math.Abs(thumbY) < deadZone)
+        var angleDegrees = (thumbDirectionRadians + (float)Math.PI) * 180f / (float)Math.PI;
+
+        if (Math.Abs(thumbX) < DeadZone && Math.Abs(thumbY) < DeadZone)
         {
             return -1f;
         }
@@ -132,13 +220,27 @@ public record struct GameControllerState
     /// </summary>
     /// <param name="trigger">The <paramref name="trigger"/> to check.</param>
     /// <returns>The position of the <paramref name="trigger"/>.</returns>
-    public float GetTriggerPosition(Triggers trigger)
+    public readonly float GetTriggerPosition(Triggers trigger)
     {
         var triggerPos = trigger == Triggers.Left
             ? this.LeftGameCtrlTrigger.Position
             : this.RightGameCtrlTrigger.Position;
 
-        return triggerPos.MapValue(-1f, 1f, 0f, 100f);
+        return Enabled ? triggerPos.MapValue(0f, 1f, 0f, 100f) : 0f;
+    }
+
+    /// <summary>
+    /// Gets the raw position of the <paramref name="trigger"/> from the device as a value between <c>0</c> and <c>32767</c>.
+    /// </summary>
+    /// <param name="trigger">The <paramref name="trigger"/> to check.</param>
+    /// <returns>The position of the <paramref name="trigger"/>.</returns>
+    public readonly float GetRawTriggerPosition(Triggers trigger)
+    {
+        var triggerPos = trigger == Triggers.Left
+            ? this.LeftGameCtrlTrigger.PositionRaw
+            : this.RightGameCtrlTrigger.PositionRaw;
+
+        return Enabled ? triggerPos : 0f;
     }
 
     /// <summary>
@@ -147,44 +249,112 @@ public record struct GameControllerState
     /// <param name="thumbstick">The <paramref name="thumbstick"/> to check.</param>
     /// <remarks>
     ///     The value <c>-1</c> represents the stick pushed to the left of center. <c>1</c> represents
-    ///     the stick pushed to the right of center. <c>0</c> represents the stick in the center and in the center.
+    ///     the stick pushed to the right of center. <c>0</c> represents the stick in the center.
     /// </remarks>
     /// <returns>The position of the <paramref name="thumbstick"/>.</returns>
-    public float GetThumbstickX(Thumbsticks thumbstick)
+    public readonly float GetThumbStickX(ThumbSticks thumbstick) => thumbstick switch
     {
-        switch (thumbstick)
-        {
-            case Thumbsticks.Left:
-                return this.LeftGameCtrlThumbstick.X;
-            case Thumbsticks.Right:
-            default:
-                return this.RightGameCtrlThumbstick.X;
-        }
-    }
+        ThumbSticks.Left => Enabled ? this.LeftGameCtrlThumbStick.X : 0f,
+        ThumbSticks.Right => Enabled ? this.RightGameCtrlThumbStick.X : 0f,
+        _ => throw new InvalidEnumArgumentException(
+                            nameof(thumbstick),
+                            (int)thumbstick,
+                            typeof(ThumbSticks)),
+    };
+
+    /// <summary>
+    /// Gets the raw X position of the <paramref name="thumbstick"/> from the device as a value between <c>-32768</c> and <c>32767</c>.
+    /// </summary>
+    /// <param name="thumbstick">The <paramref name="thumbstick"/> to check.</param>
+    /// <remarks>
+    ///     The value <c>-32768</c> represents the stick pushed to the left of center. <c>32767</c> represents
+    ///     the stick pushed to the right of center. <c>0</c> represents the stick in the center.
+    /// </remarks>
+    /// <returns>The position of the <paramref name="thumbstick"/>.</returns>
+    public readonly float GetRawThumbStickX(ThumbSticks thumbstick) => thumbstick switch
+    {
+        ThumbSticks.Left => Enabled ? this.LeftGameCtrlThumbStick.XRaw : 0f,
+        ThumbSticks.Right => Enabled ? this.RightGameCtrlThumbStick.XRaw : 0f,
+        _ => throw new InvalidEnumArgumentException(
+                            nameof(thumbstick),
+                            (int)thumbstick,
+                            typeof(ThumbSticks)),
+    };
 
     /// <summary>
     /// Gets the Y position of the <paramref name="thumbstick"/> as a value between <c>-1</c> and <c>1</c>.
     /// </summary>
     /// <param name="thumbstick">The <paramref name="thumbstick"/> to check.</param>
     /// <remarks>
-    ///     The value <c>-1</c> represents the stick pushed to the up from the center. <c>1</c> represents
-    ///     the stick pushed to the down from the center. <c>0</c> represents the stick in the center and in the center.
+    ///     The value <c>-1</c> represents the stick pushed up from the center. <c>1</c> represents
+    ///     the stick pushed down from the center. <c>0</c> represents the stick in the center.
     /// </remarks>
     /// <returns>The position of the <paramref name="thumbstick"/>.</returns>
-    public float GetThumbstickY(Thumbsticks thumbstick)
+    public readonly float GetThumbStickY(ThumbSticks thumbstick) => thumbstick switch
     {
-        switch (thumbstick)
-        {
-            case Thumbsticks.Left:
-                return this.LeftGameCtrlThumbstick.Y;
-            case Thumbsticks.Right:
-            default:
-                return this.RightGameCtrlThumbstick.Y;
-        }
-    }
+        ThumbSticks.Left => Enabled ? this.LeftGameCtrlThumbStick.Y : 0f,
+        ThumbSticks.Right => Enabled ? this.RightGameCtrlThumbStick.Y : 0f,
+        _ => throw new InvalidEnumArgumentException(
+                            nameof(thumbstick),
+                            (int)thumbstick,
+                            typeof(ThumbSticks)),
+    };
 
     /// <summary>
-    /// Initializes the button states if they are null.
+    /// Gets the raw Y position of the <paramref name="thumbstick"/> from the device as a value between <c>-32768</c> and <c>32767</c>.
     /// </summary>
-    private void InitButtonStates() => ButtonStates ??= new (Capacity);
+    /// <param name="thumbstick">The <paramref name="thumbstick"/> to check.</param>
+    /// <remarks>
+    ///     The value <c>-32768</c> represents the stick pushed up from the center. <c>32767</c> represents
+    ///     the stick pushed down from the center. <c>0</c> represents the stick in the center.
+    /// </remarks>
+    /// <returns>The position of the <paramref name="thumbstick"/>.</returns>
+    public readonly float GetRawThumbStickY(ThumbSticks thumbstick) => thumbstick switch
+    {
+        ThumbSticks.Left => Enabled ? this.LeftGameCtrlThumbStick.YRaw : 0f,
+        ThumbSticks.Right => Enabled ? this.RightGameCtrlThumbStick.YRaw : 0f,
+        _ => throw new InvalidEnumArgumentException(
+                            nameof(thumbstick),
+                            (int)thumbstick,
+                            typeof(ThumbSticks)),
+    };
+
+    /// <summary>
+    /// Gets the position of the <paramref name="thumbstick"/> as a value between <c>0</c> and <c>1</c>.
+    /// </summary>
+    /// <param name="thumbstick">The <paramref name="thumbstick"/> to check.</param>
+    /// <returns>
+    ///     The position represents the distance from the center pushed to the maximum value
+    ///     no matter what direction the thumbstick is pushed.
+    /// </returns>
+    public readonly float GetThumbStickPosition(ThumbSticks thumbstick) => thumbstick switch
+    {
+        ThumbSticks.Left => Enabled ? this.LeftGameCtrlThumbStick.Position : 0f,
+        ThumbSticks.Right => Enabled ? this.RightGameCtrlThumbStick.Position : 0f,
+        _ => throw new InvalidEnumArgumentException(
+                            nameof(thumbstick),
+                            (int)thumbstick,
+                            typeof(ThumbSticks)),
+    };
+
+    /// <summary>
+    /// Sets the down state of the given <paramref name="button"/>.
+    /// </summary>
+    /// <param name="button">The button to set the state of.</param>
+    /// <param name="isDown">
+    ///     <c>true</c> to put the button in the down position; <c>false</c> to put it in the up position.
+    /// </param>
+    internal void SetButton(ControllerButton button, bool isDown)
+    {
+        var bit = 1u << (int)button;
+
+        if (isDown)
+        {
+            this.ButtonMask |= bit;
+        }
+        else
+        {
+            this.ButtonMask &= ~bit;
+        }
+    }
 }
