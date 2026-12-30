@@ -185,7 +185,7 @@ public class ShapeScene : SceneBase
     /// <inheritdoc cref="VelUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetState();
+        this.currentKeyState = this.keyboard.GetPrimaryState();
 
         var isShiftDown = this.currentKeyState.IsKeyDown(KeyCode.LeftShift) || this.currentKeyState.IsKeyDown(KeyCode.RightShift);
 

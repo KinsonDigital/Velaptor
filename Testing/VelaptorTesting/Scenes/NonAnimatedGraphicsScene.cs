@@ -94,7 +94,7 @@ public class NonAnimatedGraphicsScene : SceneBase
     /// <inheritdoc cref="VelUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         if (currentKeyState.IsKeyUp(KeyCode.Right) && this.prevKeyState.IsKeyDown(KeyCode.Right))
         {

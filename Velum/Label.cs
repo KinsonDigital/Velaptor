@@ -139,7 +139,7 @@ public sealed class Label : Control
 
         var screenPos = Position.ToWorld(Width, Height);
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         this.background = new RectShape
         {

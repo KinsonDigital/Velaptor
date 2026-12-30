@@ -103,7 +103,7 @@ public sealed class Option : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         var screenPos = Position.ToWorld(BoxWidthHeight, BoxWidthHeight);
 

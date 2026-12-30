@@ -52,7 +52,7 @@ public class KeyboardTests
         var sut = CreateSystemUnderTest();
 
         // Act
-        var state = sut.GetState();
+        var state = sut.GetPrimaryState();
         var actual = state.KeyStates;
 
         // Assert

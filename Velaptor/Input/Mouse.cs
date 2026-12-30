@@ -5,7 +5,7 @@
 namespace Velaptor.Input;
 
 using System;
-using System.Collections.Generic;
+using System.Collections.Frozen;
 using System.ComponentModel;
 using System.Drawing;
 using Carbonate;
@@ -48,19 +48,23 @@ internal sealed class Mouse : IAppInput<MouseState>
 
     // TODO: Implement this
     /// <inheritdoc/>
-    public IReadOnlyCollection<string> ConnectedDevices { get; }
+    public FrozenSet<(int Id, string Name)> DeviceIdsAndNames { get; }
+
+    public string GetDeviceName(int id) => throw new NotImplementedException();
 
     /// <summary>
     /// Gets the current state of the mouse.
     /// </summary>
     /// <returns>The state of the mouse.</returns>
-    public MouseState GetState() =>
-        new (new Point(this.xPos, this.yPos),
+    public MouseState GetPrimaryState() =>
+        new(new Point(this.xPos, this.yPos),
             this.leftMouseButton.isDown,
             this.rightMouseButton.isDown,
             this.middleMouseButton.isDown,
             this.mouseScrollDirection,
             this.scrollWheelValue);
+
+    public MouseState GetState(int id) => throw new NotImplementedException();
 
     /// <summary>
     /// Updates the state of the mouse.

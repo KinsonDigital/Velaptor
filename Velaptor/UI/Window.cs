@@ -302,7 +302,7 @@ public abstract class Window : IWindow
     /// </summary>
     private void ProcessInput()
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         var currentKeysUp = !currentKeyState.AnyCtrlKeysDown() || !currentKeyState.AnyAltKeysDown() ||
                             !currentKeyState.AnyShiftKeysDown() || currentKeyState.IsKeyUp(KeyCode.S);

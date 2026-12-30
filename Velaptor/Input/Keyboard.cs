@@ -6,7 +6,7 @@
 namespace Velaptor.Input;
 
 using System;
-using System.Collections.Generic;
+using System.Collections.Frozen;
 using Services;
 
 /// <summary>
@@ -30,16 +30,18 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
     // TODO: Implement this
     /// <inheritdoc/>
     public int TotalDevices { get; }
-    
+
     // TODO: Implement this
     /// <inheritdoc/>
-    public IReadOnlyCollection<string> ConnectedDevices { get; }
+    public FrozenSet<(int Id, string Name)> DeviceIdsAndNames { get; }
+
+    public string GetDeviceName(int id) => throw new NotImplementedException();
 
     /// <summary>
     /// Gets the current state of the keyboard.
     /// </summary>
     /// <returns>The state of the keyboard.</returns>
-    public KeyboardState GetState()
+    public KeyboardState GetPrimaryState()
     {
         var keyboardState = new KeyboardState();
 
@@ -52,4 +54,6 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
 
         return keyboardState;
     }
+
+    public KeyboardState GetState(int id) => throw new NotImplementedException();
 }

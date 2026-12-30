@@ -91,7 +91,7 @@ public class LayeredLineRenderingScene : SceneBase
     /// <inheritdoc cref="IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetState();
+        this.currentKeyState = this.keyboard.GetPrimaryState();
 
         UpdateWhiteLineLayer();
         UpdateLineStateText();

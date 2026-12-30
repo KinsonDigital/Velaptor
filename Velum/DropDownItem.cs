@@ -60,7 +60,7 @@ public sealed class DropDownItem : Control
 
     public override void Update()
     {
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         var screenPos = Position.ToWorld(Width, Height);
 
@@ -73,7 +73,7 @@ public sealed class DropDownItem : Control
             IsSolid = true
         };
 
-        var mousePos = this.mouse.GetState().GetPosition().ToVector2();
+        var mousePos = this.mouse.GetPrimaryState().GetPosition().ToVector2();
         var isMouseOver = this.background.Contains(mousePos);
 
         if (isMouseOver)

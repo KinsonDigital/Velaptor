@@ -125,7 +125,7 @@ public class LayeredTextureRenderingScene : SceneBase
     public override void Update(FrameTime frameTime)
     {
         this.lblBoxState.Position = new Vector2(WindowPadding, WindowCenter.Y - this.lblBoxState.HalfHeight);
-        this.currentKeyState = this.keyboard.GetState();
+        this.currentKeyState = this.keyboard.GetPrimaryState();
 
         UpdateWhiteTextureLayer();
         UpdateTextureStateText();

@@ -153,7 +153,7 @@ public sealed class DropDown : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         var screenPos = Position.ToWorld(Width, Height);
 

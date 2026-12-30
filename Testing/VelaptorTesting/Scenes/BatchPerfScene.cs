@@ -78,7 +78,7 @@ public class BatchPerfScene : SceneBase
 
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         var removeAmount = currentKeyState.AnyShiftKeysDown() ? 5 : 1;
 

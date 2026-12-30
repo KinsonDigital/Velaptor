@@ -196,7 +196,7 @@ public class AnimatedGraphicsScene : SceneBase
 
     private void ProcessInput()
     {
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         if (currentKeyState.IsKeyUp(KeyCode.Right) && this.prevKeyState.IsKeyDown(KeyCode.Right))
         {

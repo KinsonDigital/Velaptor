@@ -252,7 +252,7 @@ public class Container : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
         var mousePos = currentMouseState.GetPosition().ToVector2();
 
         var isMouseOver = this.titleBar.Contains(mousePos);

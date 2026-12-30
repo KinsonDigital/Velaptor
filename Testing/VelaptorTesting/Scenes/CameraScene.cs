@@ -94,7 +94,7 @@ public class CameraScene : SceneBase
         var camZoomVelocityOut = (float)frameTime.ElapsedTime.TotalSeconds * CamZoomSpeed;
         var camAngleVelocity = (float)frameTime.ElapsedTime.TotalSeconds * CameraAngleSpeed;
 
-        var currentKeyState = this.keyboard.GetState();
+        var currentKeyState = this.keyboard.GetPrimaryState();
 
         var isShiftDown = currentKeyState.IsKeyDown(KeyCode.LeftShift) ||
             currentKeyState.IsKeyDown(KeyCode.RightShift);

@@ -94,5 +94,5 @@ public class MouseBenchmarks
     public void GetScrollDirection() => this.mouseState.GetScrollDirection();
 
     [Benchmark(Description = $"{nameof(Mouse.GetState)}", OperationsPerInvoke = 1_000_000_000)]
-    public void GetState() => this.mouse.GetState();
+    public void GetState() => this.mouse.GetPrimaryState();
 }

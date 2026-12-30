@@ -52,7 +52,7 @@ public class MouseScene : SceneBase
     /// <inheritdoc cref="IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        var currentMouseState = this.mouse.GetState();
+        var currentMouseState = this.mouse.GetPrimaryState();
 
         this.mouseText.Clear();
         this.mouseText.Append("Mouse State");

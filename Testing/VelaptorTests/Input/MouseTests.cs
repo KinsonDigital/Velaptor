@@ -80,7 +80,7 @@ public class MouseTests
         reactor?.OnReceive(mouseStateData);
 
         // Act
-        var actual = sut.GetState();
+        var actual = sut.GetPrimaryState();
 
         // Assert
         actual.GetPosition().X.ShouldBe(11);
@@ -110,7 +110,7 @@ public class MouseTests
         reactor?.OnReceive(mouseStateData);
 
         // Act
-        var actual = sut.GetState();
+        var actual = sut.GetPrimaryState();
 
         // Assert
         actual.GetButtonState(mouseButton).ShouldBeTrue();
@@ -135,7 +135,7 @@ public class MouseTests
         reactor?.OnReceive(mouseStateData);
 
         // Act
-        var actual = sut.GetState();
+        var actual = sut.GetPrimaryState();
 
         // Assert
         actual.GetScrollDirection().ShouldBe(MouseScrollDirection.ScrollDown);
