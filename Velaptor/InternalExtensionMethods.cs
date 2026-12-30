@@ -14,16 +14,15 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using Graphics;
 using Input;
-using WebGpu.Batching;
 using SimpleInjector;
 using SimpleInjector.Diagnostics;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using Velaptor.NativeInterop.SDL;
+using Velaptor.NativeInterop.WebGpu;
+using WebGpu.Batching;
 using NETColor = System.Drawing.Color;
 using NETPoint = System.Drawing.Point;
-using Velaptor.NativeInterop.WebGpu;
-using Velaptor.NativeInterop.SDL;
-
 
 /// <summary>
 /// Provides extensions to various things to help make better code.
@@ -568,4 +567,39 @@ internal static class InternalExtensionMethods
             circle.GradientType,
             circle.GradientStart,
             circle.GradientStop);
+
+    /// <summary>
+    /// Returns a value indicating if the given <paramref name="value"/> a valid value.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <typeparam name="T">The enumeration to check.</typeparam>
+    /// <returns>True if valid; false otherwise.</returns>
+    public static bool IsValid<T>(this T value)
+        where T : struct, Enum
+    {
+        var longValue = ToUInt64(value);
+
+        return (longValue & ~EnumCache<T>.AllEnumsMask) == 0;
+    }
+
+    /// <summary>
+    /// Converts the enum of type <typeparamref name="T"/> to an 64 bit unsigned integer.
+    /// </summary>
+    /// <typeparam name="T">The enum type.</typeparam>
+    /// <param name="value">The enum to convert.</param>
+    /// <returns>The integer value.</returns>
+    /// <exception cref="NotSupportedException">
+    /// Thrown when the enum is not 1, 2, 4, or 8 bytes in size.
+    /// </exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ulong ToUInt64<T>(this T value)
+        where T : struct, Enum => Unsafe.SizeOf<T>() switch
+        {
+            // Unsafe.As avoids boxing by treating the enum as its underlying 64-bit integer
+            1 => Unsafe.As<T, byte>(ref value),
+            2 => Unsafe.As<T, ushort>(ref value),
+            4 => Unsafe.As<T, uint>(ref value),
+            8 => Unsafe.As<T, ulong>(ref value),
+            _ => throw new NotSupportedException("Enum size not supported."),
+        };
 }

@@ -451,6 +451,22 @@ public class InternalExtensionMethodsTests
         // Assert
         actual.ShouldBe(expected);
     }
+
+    [Theory]
+    [InlineData(ThumbSticks.Left, true)]
+    [InlineData(ThumbSticks.Right, true)]
+    [InlineData((ThumbSticks)int.MaxValue, false)]
+    public void IsValid_WithValidValues_ReturnsTrue(ThumbSticks thumbSticks, bool expected)
+    {
+        // Arrange
+        var sut = thumbSticks;
+
+        // Act
+        var actual = sut.IsValid();
+
+        // Assert
+        actual.ShouldBe(expected);
+    }
     #endregion
 
     /// <summary>
