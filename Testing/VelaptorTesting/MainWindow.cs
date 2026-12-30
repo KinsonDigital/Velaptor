@@ -8,12 +8,12 @@ using System;
 using System.Drawing;
 using System.Numerics;
 using Scenes;
-using Velum;
 using Velaptor;
 using Velaptor.Batching;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.UI;
+using Velum;
 
 /// <summary>
 /// The main window to the testing application.
@@ -53,93 +53,93 @@ public class MainWindow : Window
         this.btnNextScene.Width = 50;
         this.btnNextScene.Click += NextScene_OnClick;
 
-        // var textRenderingScene = new TextRenderingScene
-        // {
-        //     Name = nameof(TextRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var layeredTextRenderingScene = new LayeredTextRenderingScene
-        // {
-        //     Name = nameof(LayeredTextRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var cameraScene = new CameraScene
-        // {
-        //     Name = nameof(CameraScene).SplitByUpperCase(),
-        // };
-        //
-        // var keyboardScene = new KeyboardScene
-        // {
-        //     Name = nameof(KeyboardScene).SplitByUpperCase(),
-        // };
-        //
-        // var mouseScene = new MouseScene
-        // {
-        //     Name = nameof(MouseScene).SplitByUpperCase(),
-        // };
+        var textRenderingScene = new TextRenderingScene
+        {
+            Name = nameof(TextRenderingScene).SplitByUpperCase(),
+        };
+
+        var layeredTextRenderingScene = new LayeredTextRenderingScene
+        {
+            Name = nameof(LayeredTextRenderingScene).SplitByUpperCase(),
+        };
+
+        var cameraScene = new CameraScene
+        {
+            Name = nameof(CameraScene).SplitByUpperCase(),
+        };
+
+        var keyboardScene = new KeyboardScene
+        {
+            Name = nameof(KeyboardScene).SplitByUpperCase(),
+        };
+
+        var mouseScene = new MouseScene
+        {
+            Name = nameof(MouseScene).SplitByUpperCase(),
+        };
 
         var gameCtrlScene = new GameControllerScene { Name = nameof(GameControllerScene).SplitByUpperCase(), };
 
-        // var layeredTextureRenderingScene = new LayeredTextureRenderingScene
-        // {
-        //     Name = nameof(LayeredTextureRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var renderNonAnimatedGraphicsScene = new NonAnimatedGraphicsScene
-        // {
-        //     Name = nameof(NonAnimatedGraphicsScene).SplitByUpperCase(),
-        // };
-        //
-        // var renderAnimatedGraphicsScene = new AnimatedGraphicsScene
-        // {
-        //     Name = nameof(AnimatedGraphicsScene).SplitByUpperCase(),
-        // };
-        //
-        // var shapeScene = new ShapeScene
-        // {
-        //     Name = nameof(ShapeScene).SplitByUpperCase(),
-        // };
-        //
-        // var layeredRectScene = new LayeredRectRenderingScene
-        // {
-        //     Name = nameof(LayeredRectRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var lineScene = new LineRenderingScene
-        // {
-        //     Name = nameof(LineRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var layeredLineScene = new LayeredLineRenderingScene
-        // {
-        //     Name = nameof(LayeredLineRenderingScene).SplitByUpperCase(),
-        // };
-        //
-        // var batchPerfScene = new BatchPerfScene
-        // {
-        //     Name = nameof(BatchPerfScene).SplitByUpperCase(),
-        // };
-        //
-        // var audioScene = new AudioScene
-        // {
-        //     Name = nameof(AudioScene).SplitByUpperCase(),
-        // };
+        var layeredTextureRenderingScene = new LayeredTextureRenderingScene
+        {
+            Name = nameof(LayeredTextureRenderingScene).SplitByUpperCase(),
+        };
 
-        // SceneManager.AddScene(textRenderingScene, true);
-        // SceneManager.AddScene(layeredTextRenderingScene);
-        // SceneManager.AddScene(cameraScene);
-        // SceneManager.AddScene(keyboardScene);
-        // SceneManager.AddScene(mouseScene);
+        var renderNonAnimatedGraphicsScene = new NonAnimatedGraphicsScene
+        {
+            Name = nameof(NonAnimatedGraphicsScene).SplitByUpperCase(),
+        };
+
+        var renderAnimatedGraphicsScene = new AnimatedGraphicsScene
+        {
+            Name = nameof(AnimatedGraphicsScene).SplitByUpperCase(),
+        };
+
+        var shapeScene = new ShapeScene
+        {
+            Name = nameof(ShapeScene).SplitByUpperCase(),
+        };
+
+        var layeredRectScene = new LayeredRectRenderingScene
+        {
+            Name = nameof(LayeredRectRenderingScene).SplitByUpperCase(),
+        };
+
+        var lineScene = new LineRenderingScene
+        {
+            Name = nameof(LineRenderingScene).SplitByUpperCase(),
+        };
+
+        var layeredLineScene = new LayeredLineRenderingScene
+        {
+            Name = nameof(LayeredLineRenderingScene).SplitByUpperCase(),
+        };
+
+        var batchPerfScene = new BatchPerfScene
+        {
+            Name = nameof(BatchPerfScene).SplitByUpperCase(),
+        };
+
+        var audioScene = new AudioScene
+        {
+            Name = nameof(AudioScene).SplitByUpperCase(),
+        };
+
+        SceneManager.AddScene(textRenderingScene, true);
+        SceneManager.AddScene(layeredTextRenderingScene);
+        SceneManager.AddScene(cameraScene);
+        SceneManager.AddScene(keyboardScene);
+        SceneManager.AddScene(mouseScene);
         SceneManager.AddScene(gameCtrlScene);
-        // SceneManager.AddScene(layeredTextureRenderingScene);
-        // SceneManager.AddScene(renderNonAnimatedGraphicsScene);
-        // SceneManager.AddScene(renderAnimatedGraphicsScene);
-        // SceneManager.AddScene(shapeScene);
-        // SceneManager.AddScene(layeredRectScene);
-        // SceneManager.AddScene(lineScene);
-        // SceneManager.AddScene(layeredLineScene);
-        // SceneManager.AddScene(batchPerfScene);
-        // SceneManager.AddScene(audioScene);
+        SceneManager.AddScene(layeredTextureRenderingScene);
+        SceneManager.AddScene(renderNonAnimatedGraphicsScene);
+        SceneManager.AddScene(renderAnimatedGraphicsScene);
+        SceneManager.AddScene(shapeScene);
+        SceneManager.AddScene(layeredRectScene);
+        SceneManager.AddScene(lineScene);
+        SceneManager.AddScene(layeredLineScene);
+        SceneManager.AddScene(batchPerfScene);
+        SceneManager.AddScene(audioScene);
     }
 
     protected override void OnLoad()
