@@ -4,7 +4,10 @@
 
 // ReSharper disable RedundantUsingDirective
 // ReSharper disable UnusedVariable
+#pragma warning disable IDE0079 // Remove unnecessary suppression
 #pragma warning disable SA1200
+#pragma warning disable IDE0005
+
 using BenchmarkDotNet.Configs;
 using BenchmarkDotNet.Running;
 using KeyboardPerf;
