@@ -192,6 +192,7 @@ internal static class IoC
 
         IoCContainer.Register<IWgpuInvoker, WgpuInvoker>(Lifestyle.Singleton);
         IoCContainer.Register<IGlfwInvoker, GlfwInvoker>(Lifestyle.Singleton);
+        IoCContainer.Register<ISdlInvoker, SdlInvoker>(Lifestyle.Singleton);
         IoCContainer.Register<IFreeTypeInvoker, FreeTypeInvoker>(Lifestyle.Singleton);
 
         IoCContainer.Register<GlfwDisplays>(Lifestyle.Singleton);
