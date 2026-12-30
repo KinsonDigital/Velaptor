@@ -328,7 +328,7 @@ internal static class InternalExtensionMethods
     /// </summary>
     /// <param name="value">The value to convert.</param>
     /// <returns>The <see cref="Vector2"/> result.</returns>
-    public static Vector2 ToVector2(this NETPoint value) => new (value.X, value.Y);
+    public static Vector2 ToVector2(this NETPoint value) => new(value.X, value.Y);
 
     /// <summary>
     /// Converts the given <paramref name="value"/> from the type <see cref="Vector2"/> to the type <see cref="NETPoint"/>.
@@ -340,7 +340,7 @@ internal static class InternalExtensionMethods
     ///     integer components of a <see cref="NETPoint"/> could result in a loss of information.
     ///     Regular casting rules apply.
     /// </remarks>
-    public static NETPoint ToPoint(this Vector2 value) => new ((int)value.X, (int)value.Y);
+    public static NETPoint ToPoint(this Vector2 value) => new((int)value.X, (int)value.Y);
 
     /// <summary>
     /// Dequeues the given <paramref name="queue"/> of items until the <paramref name="untilPredicate"/> returns true.
@@ -540,7 +540,7 @@ internal static class InternalExtensionMethods
     /// <param name="rect">The circle shape to convert.</param>
     /// <returns>The batch item.</returns>
     public static ShapeBatchItem ToBatchItem(this RectShape rect) =>
-        new (rect.Position,
+        new(rect.Position,
             rect.Width,
             rect.Height,
             rect.Color,
@@ -557,7 +557,7 @@ internal static class InternalExtensionMethods
     /// <param name="circle">The circle shape to convert.</param>
     /// <returns>The batch item.</returns>
     public static ShapeBatchItem ToBatchItem(this CircleShape circle) =>
-        new (circle.Position,
+        new(circle.Position,
             circle.Diameter,
             circle.Diameter,
             circle.Color,

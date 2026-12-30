@@ -665,12 +665,12 @@ public class FrameTests
     /// </summary>
     /// <returns>The new texture handle.</returns>
     private SafeSurfaceTextureHandle CreateSurfaceTextureHandle(nint unsafeHandle, SurfaceGetCurrentTextureStatus textureStatus)
-        => new (this.mockWgpuInvoker, unsafeHandle, textureStatus);
+        => new(this.mockWgpuInvoker, unsafeHandle, textureStatus);
 
     /// <summary>
     /// Creates a new instance of <see cref="Frame"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
     private Frame CreateSystemUnderTest()
-        => new (this.mockDevice, this.mockSurface);
+        => new(this.mockDevice, this.mockSurface);
 }

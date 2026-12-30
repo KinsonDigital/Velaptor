@@ -176,5 +176,5 @@ public class MouseTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private Mouse CreateSystemUnderTest()
-        => new (this.mockReactableFactory);
+        => new(this.mockReactableFactory);
 }

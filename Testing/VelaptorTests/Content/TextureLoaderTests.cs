@@ -346,7 +346,7 @@ public class TextureLoaderTests
     /// Creates a new instance of <see cref="TextureLoader"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private TextureLoader CreateSystemUnderTest() => new (
+    private TextureLoader CreateSystemUnderTest() => new(
         this.mockTextureFactory,
         this.mockReactableFactory,
         this.mockImageService,

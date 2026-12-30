@@ -33,7 +33,7 @@ internal sealed class RenderMediator : IRenderMediator
     private readonly IComparer<RenderItem<LineBatchItem>> lineItemComparer;
 
     // The total amount of layers supported
-    private readonly Memory<int> allLayers = new (new int[1000]);
+    private readonly Memory<int> allLayers = new(new int[1000]);
 
     // Holds all the layers used for the current frame for quick lookups to stay performant
     // during the layer processing and sorting phase

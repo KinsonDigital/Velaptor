@@ -25,7 +25,7 @@ internal sealed class AudioLoader : IAudioLoader
 {
     private const string OggFileExtension = ".ogg";
     private const string Mp3FileExtension = ".mp3";
-    private readonly ConcurrentDictionary<string, IAudio> audioCache = new ();
+    private readonly ConcurrentDictionary<string, IAudio> audioCache = new();
     private readonly IPushReactable<DisposeAudioData> disposeReactable;
     private readonly IDisposable unsubscriber;
     private readonly IAudioFactory audioFactory;

@@ -32,13 +32,13 @@ public class FontTests
     private const string FontName = "test-font";
     private const string FontExtension = ".ttf";
     private readonly string fontFilePath;
-    private readonly nint facePtr = new (5678);
+    private readonly nint facePtr = new(5678);
     private readonly IFreeTypeService mockFreeTypeService;
     private readonly IFontStatsService mockFontStatsService;
     private readonly ITexture mockTexture;
     private readonly string sampleTestDataDirPath = $"{Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)}"
         .ToCrossPlatPath() + "/SampleTestData";
-    private readonly Dictionary<char, GlyphMetrics> glyphMetrics = new ();
+    private readonly Dictionary<char, GlyphMetrics> glyphMetrics = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="FontTests"/> class.
@@ -207,10 +207,10 @@ public class FontTests
         const FontStyle boldItalic = FontStyle.Bold | FontStyle.Italic;
         var contentFontStats = new FontStats[]
         {
-            new () { Style = FontStyle.Regular, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
-            new () { Style = FontStyle.Bold, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
-            new () { Style = FontStyle.Italic, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
-            new () { Style = boldItalic, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
+            new() { Style = FontStyle.Regular, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
+            new() { Style = FontStyle.Bold, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
+            new() { Style = FontStyle.Italic, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
+            new() { Style = boldItalic, Source = FontSource.AppContent, FamilyName = familyName, FontFilePath = this.fontFilePath },
         };
 
         this.mockFreeTypeService.GetFamilyName(this.facePtr, this.fontFilePath).Returns(familyName);
@@ -289,7 +289,7 @@ public class FontTests
     {
         // Arrange
         this.mockFontStatsService.GetContentStatsForFontFamily(Arg.Any<string>())
-            .Returns([new () { Style = FontStyle.Bold }]);
+            .Returns([new() { Style = FontStyle.Bold }]);
 
         var sut = CreateSystemUnderTest();
 
@@ -320,7 +320,7 @@ public class FontTests
     {
         // Arrange
         this.mockFontStatsService.GetContentStatsForFontFamily(Arg.Any<string>())
-            .Returns([new () { Style = FontStyle.Italic, FontFilePath = this.fontFilePath }]);
+            .Returns([new() { Style = FontStyle.Italic, FontFilePath = this.fontFilePath }]);
 
         var sut = CreateSystemUnderTest();
 
@@ -337,7 +337,7 @@ public class FontTests
     {
         // Arrange
         this.mockFontStatsService.GetContentStatsForFontFamily(Arg.Any<string>())
-            .Returns([new () { Style = FontStyle.Regular, FontFilePath = this.fontFilePath }]);
+            .Returns([new() { Style = FontStyle.Regular, FontFilePath = this.fontFilePath }]);
 
         var sut = CreateSystemUnderTest();
 
@@ -356,7 +356,7 @@ public class FontTests
         this.mockFreeTypeService.GetFontScaledLineSpacing(this.facePtr, 12)
             .Returns(123u);
         this.mockFontStatsService.GetContentStatsForFontFamily(Arg.Any<string>())
-            .Returns([new () { Style = FontStyle.Regular, FontFilePath = this.fontFilePath }]);
+            .Returns([new() { Style = FontStyle.Regular, FontFilePath = this.fontFilePath }]);
 
         var sut = CreateSystemUnderTest();
 
@@ -584,7 +584,7 @@ public class FontTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private Font CreateSystemUnderTest(uint size = 12)
-        => new (
+        => new(
             this.mockTexture,
             this.mockFreeTypeService,
             this.mockFontStatsService,

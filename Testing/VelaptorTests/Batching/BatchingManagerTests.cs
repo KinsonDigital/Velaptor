@@ -744,5 +744,5 @@ public class BatchingManagerTests : TestsBase
     /// Creates a new instance of <see cref="BatchingManager"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private BatchingManager CreateSystemUnderTest() => new (this.mockReactableFactory);
+    private BatchingManager CreateSystemUnderTest() => new(this.mockReactableFactory);
 }

@@ -21,7 +21,7 @@ public class MouseScene : SceneBase
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblMouseState;
     private readonly IAppInput<MouseState>? mouse;
-    private readonly StringBuilder mouseText = new ();
+    private readonly StringBuilder mouseText = new();
     private MouseScrollDirection scrollDirection;
 
     /// <summary>

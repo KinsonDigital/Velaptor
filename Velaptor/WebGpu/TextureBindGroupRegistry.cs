@@ -16,7 +16,7 @@ using NativeInterop.WebGpu.Handles;
 [ExcludeFromCodeCoverage(Justification = "Nothing worth testing.")]
 internal sealed class TextureBindGroupRegistry
 {
-    private readonly Dictionary<uint, SafeBindGroupHandle> bindGroups = new ();
+    private readonly Dictionary<uint, SafeBindGroupHandle> bindGroups = new();
 
     /// <summary>
     /// Associates <paramref name="bindGroup"/> with <paramref name="textureId"/>.

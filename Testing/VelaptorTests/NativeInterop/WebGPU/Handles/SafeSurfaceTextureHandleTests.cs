@@ -121,5 +121,5 @@ public sealed class SafeSurfaceTextureHandleTests
     /// <param name="surfaceTextureStatus">The surface texture status.</param>
     /// <returns>The instance to test.</returns>
     private SafeSurfaceTextureHandle CreateSurfaceTextureHandle(nint texturePointer, SurfaceGetCurrentTextureStatus surfaceTextureStatus)
-        => new (this.mockWgpu, texturePointer, surfaceTextureStatus);
+        => new(this.mockWgpu, texturePointer, surfaceTextureStatus);
 }

@@ -26,7 +26,7 @@ internal sealed class AtlasLoader : IAtlasLoader
 {
     private const string TextureExtension = ".png";
     private const string AtlasDataExtension = ".json";
-    private readonly ConcurrentDictionary<string, (ITexture atlasTexture, AtlasSubTextureData[] subTextureData)> atlasCache = new ();
+    private readonly ConcurrentDictionary<string, (ITexture atlasTexture, AtlasSubTextureData[] subTextureData)> atlasCache = new();
     private readonly IPushReactable<DisposeTextureData> disposeReactable;
     private readonly IDisposable unsubscriber;
     private readonly ITextureFactory textureFactory;

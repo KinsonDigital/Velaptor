@@ -105,7 +105,7 @@ public class AudioLoaderTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<string, string> LoadRootedPathTestData() =>
-        new ()
+        new()
         {
             { OggFilePath, OggFilePath },
             { Mp3FilePath, Mp3FilePath },
@@ -116,7 +116,7 @@ public class AudioLoaderTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<string, string, string> LoadUnrootedPathTestData() =>
-        new ()
+        new()
         {
             { AudioContentName, OggFileExtension, OggFilePath },
             { AudioContentName, Mp3FileExtension, Mp3FilePath },
@@ -455,7 +455,7 @@ public class AudioLoaderTests
     /// Creates a new instance of a <see cref="AudioLoader"/> for testing purposes.
     /// </summary>
     /// <returns>The mocked audio loader instance used for testing.</returns>
-    private AudioLoader CreateSystemUnderTest() => new (
+    private AudioLoader CreateSystemUnderTest() => new(
         this.mockAudioFactory,
         this.mockReactableFactory,
         this.mockAudioPathResolver,

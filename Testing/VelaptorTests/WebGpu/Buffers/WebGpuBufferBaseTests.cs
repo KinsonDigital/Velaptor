@@ -410,5 +410,5 @@ public class WebGpuBufferBaseTests
     }
     #endregion
 
-    private BufferFake CreateSystemUnderTest() => new (this.mockDevice);
+    private BufferFake CreateSystemUnderTest() => new(this.mockDevice);
 }

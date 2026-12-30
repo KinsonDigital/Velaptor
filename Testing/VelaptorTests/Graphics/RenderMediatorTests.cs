@@ -299,14 +299,14 @@ public class RenderMediatorTests : TestsBase
     }
     #endregion
 
-    private static RenderItem<T> CreateRenderItem<T>(T item, int layer) => new () { Layer = layer, Item = item };
+    private static RenderItem<T> CreateRenderItem<T>(T item, int layer) => new() { Layer = layer, Item = item };
 
     /// <summary>
     /// Creates a new instance of <see cref="RenderMediator"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
     private RenderMediator CreateSystemUnderTest()
-        => new (this.mockReactableFactory,
+        => new(this.mockReactableFactory,
             this.mockTextureComparer,
             this.mockFontComparer,
             this.mockShapeComparer,

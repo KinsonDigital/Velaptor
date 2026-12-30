@@ -149,7 +149,7 @@ public static class GameHelpers
     ///     Z = blue.
     ///     W = alpha.
     /// </returns>
-    public static Vector4 ToVector4(this Color clr) => new (clr.R, clr.G, clr.B, clr.A);
+    public static Vector4 ToVector4(this Color clr) => new(clr.R, clr.G, clr.B, clr.A);
 
     // ReSharper disable once GrammarMistakeInComment
 
@@ -304,7 +304,7 @@ public static class GameHelpers
     /// </summary>
     /// <param name="rect">The rect that contains the position.</param>
     /// <returns>The <see cref="RectangleF"/> position as a <see cref="Vector2"/>.</returns>
-    public static Vector2 GetPosition(this RectangleF rect) => new (rect.X, rect.Y);
+    public static Vector2 GetPosition(this RectangleF rect) => new(rect.X, rect.Y);
 
     /// <summary>
     /// Returns the given <paramref name="value"/> with the given <paramref name="size"/> applied.

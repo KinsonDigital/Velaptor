@@ -31,7 +31,7 @@ public class LayeredTextureRenderingScene : SceneBase
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
-    private readonly StringBuilder boxStateText = new (string.Empty);
+    private readonly StringBuilder boxStateText = new(string.Empty);
     private readonly Label lblInstructions;
     private readonly Label lblBoxState;
     private IAtlasData? atlas;

@@ -64,5 +64,5 @@ public class KeyboardTests
     /// Creates a new instance of <see cref="Keyboard"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private Keyboard CreateSystemUnderTest() => new (this.mockKeyDataService);
+    private Keyboard CreateSystemUnderTest() => new(this.mockKeyDataService);
 }

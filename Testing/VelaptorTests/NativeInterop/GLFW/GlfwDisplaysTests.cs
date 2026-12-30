@@ -209,5 +209,5 @@ public unsafe class GlfwDisplaysTests
     /// Creates a new instance of <see cref="GlfwDisplays"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private GlfwDisplays CreateDisplays() => new (this.mockGlfwInvoker, this.mockPlatform);
+    private GlfwDisplays CreateDisplays() => new(this.mockGlfwInvoker, this.mockPlatform);
 }

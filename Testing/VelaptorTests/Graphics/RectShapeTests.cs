@@ -21,7 +21,7 @@ public class RectShapeTests
     /// </summary>
     /// <returns>The data to use during the test.</returns>
     public static TheoryData<Vector2, float, float, Color, bool, float, CornerRadius, ColorGradient, (Color, Color), bool> IsEmptyTestData =>
-        new ()
+        new()
     {
         // Position, Width, Height, Color, IsSolid, Border Thickness, Corner Radius, Gradient Type, (Gradient Start, Gradient Stop), EXPECTED
         { Vector2.Zero, 1f, 1f, Color.Empty, false, 1f, new CornerRadius(0f, 0f, 0f, 0f), ColorGradient.None, (Color.Empty, Color.Empty), true },

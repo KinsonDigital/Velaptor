@@ -607,7 +607,7 @@ public class AtlasLoaderTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private AtlasLoader CreateSystemUnderTest()
-        => new (
+        => new(
             this.mockTextureFactory,
             this.mockAtlasDataFactory,
             this.mockReactableFactory,

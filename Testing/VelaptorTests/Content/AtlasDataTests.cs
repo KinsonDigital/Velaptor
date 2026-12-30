@@ -439,7 +439,7 @@ public class AtlasDataTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private AtlasData CreateSystemUnderTest() =>
-        new (this.mockTexture,
+        new(this.mockTexture,
             this.mockDirectory,
             this.mockPath,
             this.atlasData,

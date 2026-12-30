@@ -132,5 +132,5 @@ public class GraphicsShaderTests
     /// Creates a new instance of <see cref="GraphicsShader"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private GraphicsShader CreateSystemUnderTest() => new (this.mockResourceLoader, this.mockPath);
+    private GraphicsShader CreateSystemUnderTest() => new(this.mockResourceLoader, this.mockPath);
 }

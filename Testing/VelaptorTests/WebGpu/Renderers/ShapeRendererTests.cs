@@ -1300,7 +1300,7 @@ public class ShapeRendererTests : TestsBase
     /// </summary>
     /// <returns>The instance to test.</returns>
     private ShapeRenderer CreateSystemUnderTest()
-        => new (
+        => new(
             this.mockWgpuInvoker,
             this.mockGraphicsDevice,
             this.mockGraphicsSurface,

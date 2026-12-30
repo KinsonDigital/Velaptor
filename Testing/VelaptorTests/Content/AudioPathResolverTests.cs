@@ -153,5 +153,5 @@ public class AudioPathResolverTests
     /// Creates a new instance of <see cref="AudioPathResolver"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private AudioPathResolver CreateSystemUnderTest() => new (this.mockAppService, this.mockFile, this.mockPath, this.mockPlatform);
+    private AudioPathResolver CreateSystemUnderTest() => new(this.mockAppService, this.mockFile, this.mockPath, this.mockPlatform);
 }

@@ -308,5 +308,5 @@ public class ContentPathResolverTests
     /// Creates a new instance of <see cref="ContentPathResolverFake"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private ContentPathResolverFake CreateSystemUnderTest() => new (this.mockAppService, this.mockPath);
+    private ContentPathResolverFake CreateSystemUnderTest() => new(this.mockAppService, this.mockPath);
 }

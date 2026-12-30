@@ -16,13 +16,13 @@ using HardwareInfo = global::Hardware.Info.HardwareInfo;
 [ExcludeFromCodeCoverage(Justification = "Not worth testing due to library calls.")]
 internal sealed class GpuService : IGpuService
 {
-    private readonly HardwareInfo hw = new ();
+    private readonly HardwareInfo hw = new();
     private readonly IPlatform platform;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="GpuService"/> class.
     /// </summary>
-    /// <param name="platform">Provides information about the current platform.</param>///
+    /// <param name="platform">Provides information about the current platform.</param>
     public GpuService(IPlatform platform)
     {
         ArgumentNullException.ThrowIfNull(platform);

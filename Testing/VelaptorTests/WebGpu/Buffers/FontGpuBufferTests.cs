@@ -363,5 +363,5 @@ public class FontGpuBufferTests
     /// Creates a new instance of <see cref="FontGpuBuffer"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private FontGpuBuffer CreateSystemUnderTest() => new (this.mockDevice, this.mockReactableFactory);
+    private FontGpuBuffer CreateSystemUnderTest() => new(this.mockDevice, this.mockReactableFactory);
 }

@@ -30,7 +30,7 @@ public class TextureBatchItemTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<RectangleF, RectangleF, float, float, Color, RenderEffects, uint, string, bool> IsEmptyData =>
-        new ()
+        new()
         {
             // DestRect, Size, Angle, TintColor, Effects, TextureId, TEST NAME, Expected result
             { new RectangleF(4, 5, 6, 7), RectangleF.Empty, 0f, 0f, Color.Empty, RenderEffects.None, 0, "srcRect", false },

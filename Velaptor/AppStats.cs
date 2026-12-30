@@ -19,9 +19,9 @@ using System.Text;
 public static class AppStats
 {
     private const string DefaultTag = "[DEFAULT]";
-    private static readonly Queue<(uint frame, char glyph, uint textureId, float renderSize, RectangleF srcRect)> GlyphTextures = new ();
-    private static readonly List<(string textureType, string name, uint textureId)> LoadedTextures = new ();
-    private static readonly List<(string fontFileName, string fontSize)> LoadedFonts = new ();
+    private static readonly Queue<(uint frame, char glyph, uint textureId, float renderSize, RectangleF srcRect)> GlyphTextures = new();
+    private static readonly List<(string textureType, string name, uint textureId)> LoadedTextures = new();
+    private static readonly List<(string fontFileName, string fontSize)> LoadedFonts = new();
 
     /// <summary>
     /// Gets all the rendered textures for the last two frames in <c>string</c> format.

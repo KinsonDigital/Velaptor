@@ -23,7 +23,7 @@ public class SystemDisplayTests
     /// </summary>
     /// <returns>The horizontal DPI data and expected results.</returns>
     public static TheoryData<OSPlatform, int> GetHorizontalDPIData =>
-        new ()
+        new()
         {
             { OSPlatform.Windows, 672 },
             { OSPlatform.Linux, 672 },
@@ -36,7 +36,7 @@ public class SystemDisplayTests
     /// </summary>
     /// <returns>The vertical DPI data and expected results.</returns>
     public static TheoryData<OSPlatform, int> GetVerticalDPIData =>
-        new ()
+        new()
         {
             { OSPlatform.Windows, 768 },
             { OSPlatform.Linux, 768 },

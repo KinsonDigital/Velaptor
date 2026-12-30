@@ -49,10 +49,10 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private readonly IPushReactable<ViewPortSizeData> viewPortReactable;
     private readonly IPushReactable<WindowSizeData> pushWinSizeReactable;
     private readonly IPullReactable<WindowSizeData> pullWinSizeReactable;
-    private readonly Dictionary<string, CachedValue<string>> cachedStringProps = new ();
-    private readonly Dictionary<string, CachedValue<int>> cachedIntProps = new ();
-    private readonly Dictionary<string, CachedValue<uint>> cachedUIntProps = new ();
-    private readonly Dictionary<string, CachedValue<bool>> cachedBoolProps = new ();
+    private readonly Dictionary<string, CachedValue<string>> cachedStringProps = new();
+    private readonly Dictionary<string, CachedValue<int>> cachedIntProps = new();
+    private readonly Dictionary<string, CachedValue<uint>> cachedUIntProps = new();
+    private readonly Dictionary<string, CachedValue<bool>> cachedBoolProps = new();
     private readonly IDisposable pullWinSizeUnsubscriber;
     private readonly IFrameMetricsTracker frameMetricsTracker;
     private CachedValue<StateOfWindow>? cachedWindowState;

@@ -331,5 +331,5 @@ public class GraphicsSurfaceTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private GraphicsSurface CreateSystemUnderTest()
-        => new (this.mockGraphicsDevice, this.mockWindow);
+        => new(this.mockGraphicsDevice, this.mockWindow);
 }

@@ -1802,7 +1802,7 @@ public class TextureRendererTests : TestsBase
     /// </summary>
     /// <returns>The instance to test.</returns>
     private TextureRenderer CreateSystemUnderTest()
-        => new (
+        => new(
             this.mockWgpuInvoker,
             this.mockTexturePipeline,
             this.mockBuffer,

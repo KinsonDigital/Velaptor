@@ -22,7 +22,7 @@ public class Container : Control
     private readonly Color titleBarMouseOverClr = Color.FromArgb(255, 55, 91, 142);
     private readonly Color borderClr = Color.FromArgb(255, 45, 74, 117);
     private readonly IDisposable subscription;
-    private Layout layout = new ();
+    private Layout layout = new();
     private RectShape area;
     private RectShape titleBar;
     private Vector2 logicalPosition;

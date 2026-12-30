@@ -358,5 +358,5 @@ public class ImageServiceTests : IDisposable
     /// Creates a new instance of <see cref="ImageService"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private ImageService CreateSystemUnderTest() => new (this.mockFile);
+    private ImageService CreateSystemUnderTest() => new(this.mockFile);
 }

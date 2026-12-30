@@ -704,7 +704,7 @@ public class WindowTests : TestsBase
     /// of testing the abstract <see cref="Window"/> class.
     /// </summary>
     /// <returns>The instance used for testing.</returns>
-    private WindowFake CreateSystemUnderTest() => new (
+    private WindowFake CreateSystemUnderTest() => new(
         this.mockWindow,
         this.mockBatcher,
         this.mockContentManager,

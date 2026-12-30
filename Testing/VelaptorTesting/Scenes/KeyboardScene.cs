@@ -23,7 +23,7 @@ public class KeyboardScene : SceneBase
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblInstructions;
     private readonly Label lblDownKeys;
-    private readonly StringBuilder downKeyText = new (Instructions);
+    private readonly StringBuilder downKeyText = new(Instructions);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KeyboardScene"/> class.

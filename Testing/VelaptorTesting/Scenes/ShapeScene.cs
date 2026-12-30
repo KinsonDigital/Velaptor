@@ -38,7 +38,7 @@ public class ShapeScene : SceneBase
     private const float MaxRectHeight = 500;
     private const string DefaultRegularFont = "TimesNewRoman-Regular.ttf";
     private readonly IAppInput<KeyboardState> keyboard;
-    private readonly Dictionary<string, Color> clrList = new ()
+    private readonly Dictionary<string, Color> clrList = new()
     {
         { nameof(Color.Red), Color.IndianRed },
         { nameof(Color.Green), Color.SeaGreen },

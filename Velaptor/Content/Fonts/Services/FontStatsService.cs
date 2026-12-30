@@ -14,7 +14,7 @@ using NativeInterop.Services;
 internal sealed class FontStatsService : IFontStatsService
 {
     private const string FontFileExtension = ".ttf";
-    private readonly Dictionary<string, FontStats> contentFontStatsCache = new ();
+    private readonly Dictionary<string, FontStats> contentFontStatsCache = new();
     private readonly IFreeTypeService freeTypeService;
     private readonly IContentPathResolver contentPathResolver;
     private readonly IDirectory directory;

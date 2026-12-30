@@ -46,9 +46,9 @@ using WgpuFrame = WebGpu.Frame;
 [ExcludeFromCodeCoverage(Justification = $"Cannot test due to direct interaction with the '{nameof(SimpleInjector)}' library.")]
 internal static class IoC
 {
-    private static readonly FileSystem FileSystem = new ();
+    private static readonly FileSystem FileSystem = new();
     private static readonly IFileStreamFactory FileStream = FileSystem.FileStream;
-    private static readonly Container IoCContainer = new ();
+    private static readonly Container IoCContainer = new();
     private static bool isInitialized;
 
     /// <summary>
