@@ -5,6 +5,7 @@
     <DataCollectors>
       <DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0" assemblyQualifiedName="Microsoft.VisualStudio.Coverage.DynamicCoverageDataCollector, Microsoft.VisualStudio.TraceCollector, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
         <Configuration>
+          <IncludeTestAssembly>False</IncludeTestAssembly>
           <CodeCoverage>
             <!--
 Additional paths to search for .pdb (symbol) files. Symbols must be found for modules to be instrumented.
@@ -34,11 +35,10 @@ Included items must then not match any entries in the exclude list to remain inc
               </Include>
               <Exclude>
                 <ModulePath>.*CPPUnitTestFramework.*</ModulePath>
-                <ModulePath>.*xunit.*.dll</ModulePath>
-                <ModulePath>.*VelaptorTests.dll</ModulePath>
-                <ModulePath>.*VelaptorTesting.dll</ModulePath>
-                <ModulePath>.*VelaptorTesting.exe</ModulePath>
-                <ModulePath>.*VelaptorPlayground.dll</ModulePath>
+                <ModulePath>.*xunit.*\.dll</ModulePath>
+                <ModulePath>.*VelaptorTests\.dll</ModulePath>
+                <ModulePath>.*VelaptorTesting\.dll</ModulePath>
+                <ModulePath>.*VelaptorTesting\.exe</ModulePath>
               </Exclude>
             </ModulePaths>
 
@@ -70,12 +70,12 @@ Included items must then not match any entries in the exclude list to remain inc
             <!-- Match the path of the source files in which each method is defined: -->
             <Sources>
               <Exclude>
-                <Source>.*\\atlmfc\\.*</Source>
-                <Source>.*\\vctools\\.*</Source>
-                <Source>.*\\public\\sdk\\.*</Source>
-                <Source>.*\\microsoft sdks\\.*</Source>
-                <Source>.*\\vc\\include\\.*</Source>
-                <Source>.*\\ParticleMaker\Properties\\.*</Source>
+                <Source>.*[/\\]atlmfc[/\\].*</Source>
+                <Source>.*[/\\]vctools[/\\].*</Source>
+                <Source>.*[/\\]public\\sdk[/\\].*</Source>
+                <Source>.*[/\\]microsoft sdks[/\\].*</Source>
+                <Source>.*[/\\]vc\\include[/\\].*</Source>
+                <Source>.*[/\\]ParticleMaker\Properties[/\\].*</Source>
               </Exclude>
             </Sources>
 
