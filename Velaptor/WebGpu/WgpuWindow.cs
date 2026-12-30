@@ -48,6 +48,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private readonly IPushReactable<KeyboardKeyStateData> keyboardReactable;
     private readonly IPushReactable<ViewPortSizeData> viewPortReactable;
     private readonly IPushReactable<WindowSizeData> pushWinSizeReactable;
+    private readonly IPullReactable<WindowSizeData> pullWinSizeReactable;
     private readonly Dictionary<string, CachedValue<string>> cachedStringProps = new ();
     private readonly Dictionary<string, CachedValue<int>> cachedIntProps = new ();
     private readonly Dictionary<string, CachedValue<uint>> cachedUIntProps = new ();
@@ -116,14 +117,14 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.keyboardReactable = reactableFactory.CreateKeyboardReactable();
         this.viewPortReactable = reactableFactory.CreateViewPortReactable();
         this.pushWinSizeReactable = reactableFactory.CreatePushWindowSizeReactable();
-        var pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
+        this.pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
 
         this.mouseStateData = default;
 
         SetupWidthHeightPropCaches(width <= 0u ? 1u : width, height <= 0u ? 1u : height);
         SetupOtherPropCaches();
 
-        this.pullWinSizeUnsubscriber = pullWinSizeReactable.CreateOneWayRespond(
+        this.pullWinSizeUnsubscriber = this.pullWinSizeReactable.CreateOneWayRespond(
             PullNotifications.GetWindowSizeId,
             () => new WindowSizeData { Width = Width, Height = Height },
             () => this.pullWinSizeUnsubscriber?.Dispose());
@@ -385,6 +386,11 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // Capture any exceptions and log them
         try
         {
+            // NOTE: This needs to be disposed here before the window closes, or we get a UAF (Use After Free) crash.
+
+            // TODO: During keyboard and mouse refactoring, make sure that this is not called before the
+            // unsubscription of the 'this.inputContext' events
+            this.nativeInputFactory.Dispose();
             Uninitialize?.Invoke();
         }
         catch (Exception e)
@@ -398,6 +404,8 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // GPU resources are never released and the process crashes when the device and
         // native WebGPU library are disposed.
         this.pushReactable.Push(PushNotifications.SystemShuttingDownId);
+        this.pushReactable.Unsubscribe(PushNotifications.SystemShuttingDownId);
+        this.pushReactable.Unsubscribe(PushNotifications.Update);
 
         Cleanup();
     }
@@ -552,6 +560,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.keyboardReactable.UnsubscribeAll();
         this.viewPortReactable.UnsubscribeAll();
         this.pushWinSizeReactable.UnsubscribeAll();
+        this.pullWinSizeReactable.UnsubscribeAll();
 
         this.cachedStringProps.Clear();
         this.cachedIntProps.Clear();
