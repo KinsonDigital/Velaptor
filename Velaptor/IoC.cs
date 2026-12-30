@@ -23,6 +23,7 @@ using Hardware.Services;
 using Input;
 using NativeInterop.FreeType;
 using NativeInterop.GLFW;
+using NativeInterop.SDL;
 using NativeInterop.Services;
 using NativeInterop.WebGpu;
 using ReactableData;
@@ -87,8 +88,6 @@ internal static class IoC
             return;
         }
 
-        var wgpu = IoCContainer.GetInstance<IWgpuInvoker>();
-
         // Get all the registered types that are capable of being disposed
         var disposableRegistrations = IoCContainer.GetDisposableRegistrations();
 
@@ -97,8 +96,26 @@ internal static class IoC
             IoCContainer.DisposeOfType(regType);
         }
 
-        // NOTE: It is very important to dispose of wgpu last
-        wgpu.Wgpu.Dispose();
+        /* IMPORTANT NOTE ON WGPU DISPOSAL:
+         * WGPU must be disposed of LAST, which is why it is handled here instead of
+         * in the loop above.  WGPU is the native WebGPU rendering library, and nearly every
+         * other service in the container depends on it.  As the loop tears things down -
+         * the graphics device, GPU buffers, pipelines, and their safe handles - each one
+         * calls back into WGPU to release the GPU objects it created.  If WGPU were shut
+         * down before them, those release calls would go to a native library that is
+         * already gone, crashing the process on exit with an error that C# cannot catch
+         * or handle.  The loop above cannot guarantee this ordering because it disposes
+         * registrations in the order they were registered, not in dependency order, so
+         * 'IWgpuInvoker' is deliberately left out of 'GetDisposableRegistrations()'
+         * (see InternalExtensionMethods.cs) and only ever disposed by this line.  Any new
+         * disposable service that talks to WGPU will still be torn down before this point,
+         * as long as it stays registered and this call stays after the loop.  Do not move
+         * this call above the loop or add 'IWgpuInvoker' back to the loop's list.  Calling
+         * 'Dispose()' on the invoker twice is safe - 'WgpuInvoker' guards against it - but
+         * getting the order wrong is not.
+         */
+        var wgpu = IoCContainer.GetInstance<IWgpuInvoker>();
+        wgpu.Dispose();
     }
 
     /// <summary>

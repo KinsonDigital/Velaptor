@@ -4,22 +4,18 @@
 
 namespace Velaptor.NativeInterop.WebGpu;
 
+using System;
 using Handles;
-using Structures;
 using Silk.NET.Core;
 using Silk.NET.WebGPU;
 using Silk.NET.Windowing;
+using Structures;
 
 /// <summary>
 /// Invokes WebGPU functions.
 /// </summary>
-internal interface IWgpuInvoker
+internal interface IWgpuInvoker : IDisposable
 {
-    /// <summary>
-    /// Gets the WebGPU API instance.
-    /// </summary>
-    WebGPU Wgpu { get; }
-
     /// <summary>
     /// Creates a WebGPU instance.
     /// </summary>

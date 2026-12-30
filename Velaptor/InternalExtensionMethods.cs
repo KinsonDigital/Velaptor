@@ -21,6 +21,9 @@ using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using NETColor = System.Drawing.Color;
 using NETPoint = System.Drawing.Point;
+using Velaptor.NativeInterop.WebGpu;
+using Velaptor.NativeInterop.SDL;
+
 
 /// <summary>
 /// Provides extensions to various things to help make better code.
@@ -213,12 +216,20 @@ internal static class InternalExtensionMethods
     /// <param name="container">The container that holds the registrations.</param>
     /// <returns>The list of disposable registration types.</returns>
     [ExcludeFromCodeCoverage(Justification = $"Cannot test due to interaction with '{nameof(IoC)}' container.")]
-    public static ImmutableArray<Type> GetDisposableRegistrations(this Container container) =>
-    [
-        ..container.GetCurrentRegistrations()
-            .Where(r => typeof(IDisposable).IsAssignableFrom(r.ServiceType))
-            .Select(r => r.ServiceType)
-    ];
+    public static ImmutableArray<Type> GetDisposableRegistrations(this Container container)
+    {
+        // Do not include 'IWgpuInvoker' and 'ISdlInvoker' in the disposable list.
+        // This is because WGPU needs to be disposed of last, and SDL
+        // should not be created, just to be disposed in 'IoC.DisposeOfRegisteredTypes()'.
+        // If a game never uses the game controller class, sdl is not used. So this prevents
+        // us from creating it just to immediately disposing of it.
+        var registrations = container.GetCurrentRegistrations()
+            .Where(r => typeof(IDisposable).IsAssignableFrom(r.ServiceType) &&
+                r.ServiceType != typeof(IWgpuInvoker))
+            .Select(r => r.ServiceType).ToImmutableArray();
+
+        return registrations;
+    }
 
     /// <summary>
     /// Disposes of the given <paramref name="type"/> in the <see cref="SimpleInjector"/>/<see cref="Container"/>.
