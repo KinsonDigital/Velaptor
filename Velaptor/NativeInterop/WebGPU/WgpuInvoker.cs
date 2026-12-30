@@ -118,15 +118,14 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     /// <summary>
     /// Creates a WebGPU surface from a window.
     /// </summary>
-    /// <param name="wgpu">A WebGPU instance.</param>
     /// <param name="window">The window representation.</param>
     /// <param name="instance">The handle to the instance.</param>
     /// <returns>A newly created Surface.</returns>
-    public nint CreateWebGpuSurface(WebGPU wgpu, IWindow window, SafeInstanceHandle instance)
+    public nint CreateWebGpuSurface(IWindow window, SafeInstanceHandle instance)
     {
         unsafe
         {
-            return (nint)window.CreateWebGPUSurface(wgpu, (Instance*)instance.DangerousGetHandle());
+            return (nint)window.CreateWebGPUSurface(this.wgpu, (Instance*)instance.DangerousGetHandle());
         }
     }
 

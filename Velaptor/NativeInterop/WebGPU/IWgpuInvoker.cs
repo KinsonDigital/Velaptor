@@ -76,11 +76,10 @@ internal interface IWgpuInvoker : IDisposable
     /// <summary>
     /// Creates a WebGPU surface from a window.
     /// </summary>
-    /// <param name="wgpu">A WebGPU instance.</param>
     /// <param name="window">The window representation.</param>
     /// <param name="instance">The handle to the instance.</param>
     /// <returns>A newly created Surface.</returns>
-    nint CreateWebGpuSurface(WebGPU wgpu, IWindow window, SafeInstanceHandle instance);
+    nint CreateWebGpuSurface(IWindow window, SafeInstanceHandle instance);
 
     /// <summary>
     /// Releases a queue.
