@@ -47,7 +47,7 @@ internal sealed class FontLoader : IFontLoader
     private readonly string[] defaultFontNames =
     [
         DefaultRegularFontName, DefaultBoldFontName,
-        DefaultItalicFontName, DefaultBoldItalicFontName
+        DefaultItalicFontName, DefaultBoldItalicFontName,
     ];
     private int isDisposed;
 

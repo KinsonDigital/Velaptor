@@ -20,7 +20,7 @@ public sealed class Platform : IPlatform
         OSPlatform.Windows,
         OSPlatform.OSX,
         OSPlatform.Linux,
-        OSPlatform.FreeBSD
+        OSPlatform.FreeBSD,
     ];
 
     /// <inheritdoc/>

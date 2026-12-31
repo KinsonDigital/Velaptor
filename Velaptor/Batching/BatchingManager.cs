@@ -310,7 +310,7 @@ internal sealed class BatchingManager : IBatchingManager
             BatchType.Font => (uint)(this.fontBatchSize + (this.fontBatchSize * BatchIncreasePercentage)),
             BatchType.Rect => (uint)(this.shapeBatchSize + (this.shapeBatchSize * BatchIncreasePercentage)),
             BatchType.Line => (uint)(this.lineBatchSize + (this.lineBatchSize * BatchIncreasePercentage)),
-            _ => throw new InvalidEnumArgumentException(nameof(batchType), (int)batchType, typeof(BatchType))
+            _ => throw new InvalidEnumArgumentException(nameof(batchType), (int)batchType, typeof(BatchType)),
         };
 
     /// <summary>
@@ -329,7 +329,7 @@ internal sealed class BatchingManager : IBatchingManager
             BatchType.Font => newBatchSize - this.fontBatchSize,
             BatchType.Rect => newBatchSize - this.shapeBatchSize,
             BatchType.Line => newBatchSize - this.lineBatchSize,
-            _ => throw new InvalidEnumArgumentException(nameof(batchType), (int)batchType, typeof(BatchType))
+            _ => throw new InvalidEnumArgumentException(nameof(batchType), (int)batchType, typeof(BatchType)),
         };
 
 // ReSharper disable SwitchStatementHandlesSomeKnownEnumValuesWithDefault

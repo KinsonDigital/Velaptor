@@ -178,7 +178,7 @@ internal sealed class GraphicsShapePipeline : IGraphicsShapePipeline
                                 new VertexAttribute { Format = VertexFormat.Float32, Offset = 48, ShaderLocation = 5 },
                                 new VertexAttribute { Format = VertexFormat.Float32, Offset = 52, ShaderLocation = 6 },
                                 new VertexAttribute { Format = VertexFormat.Float32, Offset = 56, ShaderLocation = 7 },
-                                new VertexAttribute { Format = VertexFormat.Float32, Offset = 60, ShaderLocation = 8 }
+                                new VertexAttribute { Format = VertexFormat.Float32, Offset = 60, ShaderLocation = 8 },
                             ],
                         },
                     ],

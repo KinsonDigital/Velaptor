@@ -119,7 +119,7 @@ internal sealed class GraphicsLinePipeline : IGraphicsLinePipeline
                             Attributes =
                             [
                                 new VertexAttribute { Format = VertexFormat.Float32x2, Offset = 0, ShaderLocation = 0 },
-                                new VertexAttribute { Format = VertexFormat.Float32x4, Offset = 8, ShaderLocation = 1 }
+                                new VertexAttribute { Format = VertexFormat.Float32x4, Offset = 8, ShaderLocation = 1 },
                             ],
                         },
                     ],

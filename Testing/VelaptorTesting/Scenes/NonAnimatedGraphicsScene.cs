@@ -102,7 +102,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.FlipHorizontally => RenderEffects.None,
                 RenderEffects.FlipBothDirections => RenderEffects.FlipVertically,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -112,7 +112,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.None => RenderEffects.FlipHorizontally,
                 RenderEffects.FlipVertically => RenderEffects.FlipBothDirections,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -122,7 +122,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.None => RenderEffects.FlipVertically,
                 RenderEffects.FlipHorizontally => RenderEffects.FlipBothDirections,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -132,7 +132,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.FlipVertically => RenderEffects.None,
                 RenderEffects.FlipBothDirections => RenderEffects.FlipHorizontally,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 

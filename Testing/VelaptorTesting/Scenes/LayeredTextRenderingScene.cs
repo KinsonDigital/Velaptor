@@ -199,7 +199,7 @@ public class LayeredTextRenderingScene : SceneBase
                 RenderLayer.One => RenderLayer.Three,
                 RenderLayer.Three => RenderLayer.Five,
                 RenderLayer.Five => RenderLayer.One,
-                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer))
+                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer)),
             };
         }
     }

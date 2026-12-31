@@ -135,7 +135,7 @@ public static class AppStats
             _ => throw new ArgumentOutOfRangeException(
                 nameof(textureType),
                 textureType,
-                "Unknown texture type.  Only accept 'Texture' and 'Texture Atlas'")
+                "Unknown texture type.  Only accept 'Texture' and 'Texture Atlas'"),
         };
 
         LoadedTextures.Add((type, name, textureId));

@@ -689,7 +689,7 @@ public enum ControllerButton
     /// </summary>
     /// <remarks>
     /// This is usually the XBox or PlayStation logo button on XBox and PlayStation controllers.
-    /// NOTE: Some controllers have the guide button, button it is not a logo. 
+    /// NOTE: Some controllers have the guide button, button it is not a logo.
     /// </remarks>
     Guide = 0x5,
 

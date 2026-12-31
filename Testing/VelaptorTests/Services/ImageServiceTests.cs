@@ -122,7 +122,7 @@ public class ImageServiceTests : IDisposable
                 pixelClr = x switch
                 {
                     >= 0 and <= 3 when y is >= 0 and <= 3 => NETColor.FromArgb(255, 128, 128, 128),
-                    _ => pixelClr
+                    _ => pixelClr,
                 };
 
                 switch (x)

@@ -857,7 +857,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            BottomLeft = e.NewValue
+            BottomLeft = e.NewValue,
         };
     }
 
@@ -868,7 +868,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            BottomRight = e.NewValue
+            BottomRight = e.NewValue,
         };
     }
 
@@ -879,7 +879,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            TopRight = e.NewValue
+            TopRight = e.NewValue,
         };
     }
 
@@ -890,7 +890,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            TopLeft = e.NewValue
+            TopLeft = e.NewValue,
         };
     }
 }

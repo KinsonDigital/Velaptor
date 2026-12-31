@@ -68,7 +68,7 @@ public class FontLoaderTests
         GlyphMetrics[] glyphMetricData1 =
         [
             GenerateMetricData(0),
-            GenerateMetricData(10)
+            GenerateMetricData(10),
         ];
 
         // Mock for full file paths with metadata
