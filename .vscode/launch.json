@@ -19,7 +19,7 @@
 			"name": "VelaptorTesting",
 			"type": "coreclr",
 			"request": "launch",
-			"preLaunchTask": "build",
+			"preLaunchTask": "build-debug",
 			"program": "${workspaceFolder}/Testing/VelaptorTesting/bin/Debug/net9.0/VelaptorTesting.dll",
 			"cwd": "${workspaceFolder}/Testing/VelaptorTesting",
 			"console": "internalConsole",
