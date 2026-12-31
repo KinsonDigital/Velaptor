@@ -53,3 +53,53 @@ DefaultJob : .NET 8.0.0 (8.0.23.53103), X64 RyuJIT AVX2
 | KeyboardState.IsRightCtrlKeyDown        |   2.210 ns | 0.0478 ns | 0.0447 ns |      - |         - |
 | KeyboardState.IsRightShiftKeyDown       |   2.188 ns | 0.0384 ns | 0.0341 ns |      - |         - |
 | Keyboard.GetState                       | 591.791 ns | 9.5462 ns | 8.9295 ns | 0.2193 |    2752 B |
+
+---
+
+BenchmarkDotNet v0.15.8, Linux Fedora Linux 45 (KDE Plasma Desktop Edition)
+Intel Core Ultra 9 185H 2.50GHz, 1 CPU, 22 logical and 16 physical cores
+.NET SDK 11.0.101
+  [Host]     : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+  DefaultJob : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
+
+## **Velaptor Stats (Test 4)**
+**Velaptor Version:** v1.0.0-preview.49  
+**Description**: Keyboard input changes
+
+| Method                                  | Mean      | Error     | StdDev    | Median    | Allocated |
+|---------------------------------------- |----------:|----------:|----------:|----------:|----------:|
+| KeyboardState.IsKeyDown                 | 0.0000 ns | 0.0000 ns | 0.0000 ns | 0.0000 ns |         - |
+| KeyboardState.IsKeyUp                   | 0.0020 ns | 0.0045 ns | 0.0037 ns | 0.0003 ns |         - |
+| KeyboardState.SetKeyState               | 0.0000 ns | 0.0000 ns | 0.0000 ns | 0.0000 ns |         - |
+| KeyboardState.KeyToChar                 | 3.4402 ns | 0.0922 ns | 0.1166 ns | 3.4821 ns |         - |
+| KeyboardState.GetDownKeys               | 1.4023 ns | 0.0216 ns | 0.0202 ns | 1.3946 ns |         - |
+| KeyboardState.AnyAltKeysDown            | 0.0219 ns | 0.0048 ns | 0.0043 ns | 0.0204 ns |         - |
+| KeyboardState.AnyCtrlKeysDown           | 0.0193 ns | 0.0027 ns | 0.0022 ns | 0.0198 ns |         - |
+| KeyboardState.AnyShiftKeysDown          | 0.0345 ns | 0.0166 ns | 0.0147 ns | 0.0274 ns |         - |
+| KeyboardState.AnyNumPadNumberKeysDown   | 7.2440 ns | 0.0674 ns | 0.0526 ns | 7.2592 ns |         - |
+| KeyboardState.AnyStandardNumberKeysDown | 7.2725 ns | 0.0637 ns | 0.0565 ns | 7.2564 ns |         - |
+| KeyboardState.IsLeftAltKeyDown          | 0.0000 ns | 0.0000 ns | 0.0000 ns | 0.0000 ns |         - |
+| KeyboardState.IsLeftCtrlKeyDown         | 0.0005 ns | 0.0011 ns | 0.0010 ns | 0.0000 ns |         - |
+| KeyboardState.IsLeftShiftKeyDown        | 0.0047 ns | 0.0037 ns | 0.0034 ns | 0.0040 ns |         - |
+| KeyboardState.IsRightAltKeyDown         | 0.0010 ns | 0.0025 ns | 0.0021 ns | 0.0000 ns |         - |
+| KeyboardState.IsRightCtrlKeyDown        | 0.0076 ns | 0.0117 ns | 0.0104 ns | 0.0034 ns |         - |
+| KeyboardState.IsRightShiftKeyDown       | 0.0008 ns | 0.0017 ns | 0.0014 ns | 0.0000 ns |         - |
+| Keyboard.GetState                       |        NA |        NA |        NA |        NA |        NA |
+
+Benchmarks with issues:
+  KeyboardBenchmarks.Keyboard.GetState: DefaultJob
+
+// * Warnings *
+ZeroMeasurement
+  KeyboardBenchmarks.KeyboardState.IsKeyDown: Default           -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsKeyUp: Default             -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.SetKeyState: Default         -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.AnyAltKeysDown: Default      -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.AnyCtrlKeysDown: Default     -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.AnyShiftKeysDown: Default    -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsLeftAltKeyDown: Default    -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsLeftCtrlKeyDown: Default   -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsLeftShiftKeyDown: Default  -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsRightAltKeyDown: Default   -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsRightCtrlKeyDown: Default  -> The method duration is indistinguishable from the empty method duration
+  KeyboardBenchmarks.KeyboardState.IsRightShiftKeyDown: Default -> The method duration is indistinguishable from the empty method duration
