@@ -13,9 +13,9 @@ using System.Threading;
 using Carbonate;
 using Carbonate.OneWay;
 using Factories;
-using Velaptor.Factories;
 using ReactableData;
 using Services;
+using Velaptor.Factories;
 
 /// <summary>
 /// Loads textures.

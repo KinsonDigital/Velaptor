@@ -6,7 +6,6 @@ namespace VelaptorTesting.Scenes;
 
 using System;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Factories;
@@ -14,6 +13,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>

@@ -5,9 +5,9 @@
 namespace Velaptor.NativeInterop.FreeType;
 
 using System;
-using System.Numerics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using ExtensionMethods;
 using FreeTypeSharp;

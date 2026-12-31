@@ -6,9 +6,9 @@ namespace Velaptor.WebGpu.Buffers;
 
 using System;
 using System.Linq;
-using ExtensionMethods;
 using Batching;
 using Carbonate;
+using ExtensionMethods;
 using Factories;
 
 /// <summary>

@@ -7,8 +7,8 @@ namespace Velaptor.WebGpu;
 using System;
 using System.IO.Abstractions;
 using System.Linq;
-using Services;
 using NativeInterop.WebGpu.Handles;
+using Services;
 
 /// <inheritdoc/>
 internal sealed class GraphicsShader : IGraphicsShader

@@ -7,11 +7,11 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Numerics;
 using System.Text;
-using Velum;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Used to test that the mouse works correctly.

@@ -5,10 +5,10 @@
 namespace Velaptor.WebGpu.Buffers;
 
 using System;
-using Graphics;
 using Batching;
 using Carbonate;
 using Factories;
+using Graphics;
 
 /// <summary>
 /// Manages GPU vertex and index buffers for rendering rounded rectangles.

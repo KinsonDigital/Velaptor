@@ -6,11 +6,11 @@ namespace VelaptorTesting.Scenes;
 
 using System.Numerics;
 using System.Text;
-using Velum;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>

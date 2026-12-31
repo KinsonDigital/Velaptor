@@ -17,9 +17,9 @@ using Exceptions;
 using ExtensionMethods;
 using Factories;
 using Graphics;
+using ReactableData;
 using Velaptor.Factories;
 using Velaptor.Services;
-using ReactableData;
 
 /// <summary>
 /// Loads font content for rendering text.

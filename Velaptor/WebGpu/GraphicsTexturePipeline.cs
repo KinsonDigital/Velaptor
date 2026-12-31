@@ -5,9 +5,9 @@
 namespace Velaptor.WebGpu;
 
 using System;
+using NativeInterop.WebGpu.Handles;
 using NativeInterop.WebGpu.Structures;
 using Silk.NET.WebGPU;
-using NativeInterop.WebGpu.Handles;
 
 /// <inheritdoc/>
 internal sealed class GraphicsTexturePipeline : IGraphicsTexturePipeline

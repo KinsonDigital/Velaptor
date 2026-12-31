@@ -17,9 +17,9 @@ using Exceptions;
 using ExtensionMethods;
 using Factories;
 using Graphics;
+using ReactableData;
 using Services;
 using Velaptor.Factories;
-using ReactableData;
 
 /// <inheritdoc cref="IAtlasLoader"/>
 internal sealed class AtlasLoader : IAtlasLoader

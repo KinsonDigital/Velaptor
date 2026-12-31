@@ -10,9 +10,9 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using Content.Exceptions;
 using Content.Fonts;
+using FreeType;
 using FreeTypeSharp;
 using Graphics;
-using FreeType;
 using Velaptor.Services;
 
 /// <summary>

@@ -5,8 +5,8 @@
 namespace Velaptor;
 
 using System;
-using System.Drawing;
 using System.Diagnostics.CodeAnalysis;
+using System.Drawing;
 using System.Numerics;
 using Carbonate;
 using Factories;

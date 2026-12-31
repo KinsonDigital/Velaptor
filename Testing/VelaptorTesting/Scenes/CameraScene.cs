@@ -7,7 +7,6 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Content.Fonts;
@@ -16,6 +15,7 @@ using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
 using VelaptorTesting;
+using Velum;
 
 /// <summary>
 /// Tests the Camera system.
