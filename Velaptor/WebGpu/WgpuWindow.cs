@@ -361,11 +361,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // Capture any exceptions and log them
         try
         {
-            // NOTE: This needs to be disposed here before the window closes, or we get a UAF (Use After Free) crash.
-
-            // TODO: During keyboard and mouse refactoring, make sure that this is not called before the
-            // unsubscription of the 'this.inputContext' events
-            this.nativeInputFactory.Dispose();
             Uninitialize?.Invoke();
         }
         catch (Exception e)
@@ -382,6 +377,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.pushReactable.Unsubscribe(PushNotifications.SystemShuttingDownId);
         this.pushReactable.Unsubscribe(PushNotifications.Update);
 
+        this.nativeInputFactory.Dispose();
 
         Cleanup();
     }

@@ -112,7 +112,7 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
         this.currentState.SetKeyState((KeyCode)key, false);
 
     /// <summary>
-    /// Unsubscribes from the primary keyboard's key events and clears the key states.
+    /// Unsubscribes from the primary keyboard events, and clears the state.
     /// </summary>
     private void Shutdown()
     {

@@ -2,6 +2,7 @@
 // Copyright (c) KinsonDigital. All rights reserved.
 // </copyright>
 
+#pragma warning disable SA1649 // File name should match first type name
 namespace Velaptor.Input;
 
 /// <summary>

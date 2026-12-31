@@ -292,7 +292,8 @@ internal static class IoC
                 IoCContainer.GetInstance<IFreeTypeService>(),
                 IoCContainer.GetInstance<IPathResolverFactory>().CreateFontPathResolver(),
                 IoCContainer.GetInstance<IDirectory>(),
-                IoCContainer.GetInstance<IPath>()), Lifestyle.Singleton);
+                IoCContainer.GetInstance<IPath>()),
+            Lifestyle.Singleton);
 
         IoCContainer.Register<ITaskService, TaskService>(Lifestyle.Singleton);
     }
@@ -305,12 +306,14 @@ internal static class IoC
         IoCContainer.Register<IImageLoader, ImageLoader>(Lifestyle.Singleton);
         IoCContainer.Register<AtlasTexturePathResolver>(Lifestyle.Singleton);
         IoCContainer.Register<IContentLoaderFactory, ContentLoaderFactory>(Lifestyle.Singleton);
-        IoCContainer.Register<IContentManager>(() =>
-        {
-            var contentLoaderFactory = IoCContainer.GetInstance<IContentLoaderFactory>();
+        IoCContainer.Register<IContentManager>(
+            () =>
+            {
+                var contentLoaderFactory = IoCContainer.GetInstance<IContentLoaderFactory>();
 
-            return new ContentManager(contentLoaderFactory);
-        }, Lifestyle.Singleton);
+                return new ContentManager(contentLoaderFactory);
+            },
+            Lifestyle.Singleton);
     }
 
     /// <summary>

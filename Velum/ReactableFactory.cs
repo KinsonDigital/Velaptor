@@ -14,7 +14,7 @@ internal static class ReactableFactory
         {
             return disableMouseClickReactable;
         }
-        
+
         disableMouseClickReactable = new PushReactable<DisableMouseSubscriptionData>();
 
         return disableMouseClickReactable;

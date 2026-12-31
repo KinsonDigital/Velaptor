@@ -874,7 +874,7 @@ public class WgpuWindowTests
     /// Mocks the input context with a single keyboard and mouse.
     /// </summary>
     /// <returns>The mocked input, keyboard, and mouse objects.</returns>
-    private (IInputContext inputContext, IKeyboard keyboard, IMouse mouse) MockInputContext()
+    private (IInputContext InputContext, IKeyboard Keyboard, IMouse Mouse) MockInputContext()
     {
         var mockInputContext = Substitute.For<IInputContext>();
 
