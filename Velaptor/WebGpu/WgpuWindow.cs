@@ -45,7 +45,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private readonly ILoggingService loggingService;
     private readonly IPushReactable pushReactable;
     private readonly IPushReactable<MouseStateData> mouseReactable;
-    private readonly IPushReactable<KeyboardKeyStateData> keyboardReactable;
     private readonly IPushReactable<ViewPortSizeData> viewPortReactable;
     private readonly IPushReactable<WindowSizeData> pushWinSizeReactable;
     private readonly IPullReactable<WindowSizeData> pullWinSizeReactable;
@@ -114,7 +113,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // 'UnsubscribeAll()' method for the reactable in the 'Cleanup()' method.
         this.pushReactable = reactableFactory.CreateNoDataPushReactable();
         this.mouseReactable = reactableFactory.CreateMouseReactable();
-        this.keyboardReactable = reactableFactory.CreateKeyboardReactable();
+
         this.viewPortReactable = reactableFactory.CreateViewPortReactable();
         this.pushWinSizeReactable = reactableFactory.CreatePushWindowSizeReactable();
         this.pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
@@ -308,15 +307,8 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private void Init(uint width, uint height)
     {
         this.silkWindow.Size = new Vector2D<int>((int)width, (int)height);
+
         this.inputContext = this.nativeInputFactory.CreateInput();
-
-        if (this.inputContext.Keyboards.Count <= 0)
-        {
-            throw new NoKeyboardException("Input Exception: No connected keyboards are available.");
-        }
-
-        this.inputContext.Keyboards[0].KeyDown += KeyboardInput_KeyDown;
-        this.inputContext.Keyboards[0].KeyUp += KeyboardInput_KeyUp;
 
         if (this.inputContext.Mice.Count <= 0)
         {
@@ -462,26 +454,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
     }
 
     /// <summary>
-    /// Invoked when a keyboard key transitions to the down position.
-    /// </summary>
-    private void KeyboardInput_KeyDown(IKeyboard keyboard, Key key, int arg3)
-    {
-        var keyStateData = new KeyboardKeyStateData { Key = (KeyCode)key, IsDown = true };
-
-        this.keyboardReactable.Push(PushNotifications.KeyboardStateChangedId, keyStateData);
-    }
-
-    /// <summary>
-    /// Invoked when a keyboard key transitions to the up position.
-    /// </summary>
-    private void KeyboardInput_KeyUp(IKeyboard keyboard, Key key, int arg3)
-    {
-        var keyStateData = new KeyboardKeyStateData { Key = (KeyCode)key, IsDown = false };
-
-        this.keyboardReactable.Push(PushNotifications.KeyboardStateChangedId, keyStateData);
-    }
-
-    /// <summary>
     /// Invoked when a mouse button transitions to the down position.
     /// </summary>
     private void MouseInput_MouseDown(IMouse mouse, SilkMouseButton button)
@@ -537,7 +509,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
     {
         this.pushReactable.UnsubscribeAll();
         this.mouseReactable.UnsubscribeAll();
-        this.keyboardReactable.UnsubscribeAll();
         this.viewPortReactable.UnsubscribeAll();
         this.pushWinSizeReactable.UnsubscribeAll();
         this.pullWinSizeReactable.UnsubscribeAll();
@@ -548,8 +519,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
 
         if (this.inputContext is not null)
         {
-            this.inputContext.Keyboards[0].KeyDown -= KeyboardInput_KeyDown;
-            this.inputContext.Keyboards[0].KeyUp -= KeyboardInput_KeyUp;
             this.inputContext.Mice[0].MouseDown -= MouseInput_MouseDown;
             this.inputContext.Mice[0].MouseUp -= MouseInput_MouseUp;
             this.inputContext.Mice[0].MouseMove -= MouseMove_MouseMove;

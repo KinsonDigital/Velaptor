@@ -41,9 +41,6 @@ internal class ReactableFactory : IReactableFactory
     public IPushReactable<MouseStateData> CreateMouseReactable() => IoC.Container.GetInstance<IPushReactable<MouseStateData>>();
 
     /// <inheritdoc/>
-    public IPushReactable<KeyboardKeyStateData> CreateKeyboardReactable() => IoC.Container.GetInstance<IPushReactable<KeyboardKeyStateData>>();
-
-    /// <inheritdoc/>
     public IPushReactable<DisposeTextureData> CreateDisposeTextureReactable() => IoC.Container.GetInstance<IPushReactable<DisposeTextureData>>();
 
     /// <inheritdoc/>

@@ -36,13 +36,6 @@ public class PushNotificationsTests
     }
 
     [Fact]
-    public void KeyboardStateChangedId_WhenGettingValue_ReturnsCorrectResult()
-    {
-        // Arrange & Act & Assert
-        PushNotifications.KeyboardStateChangedId.ToString().ShouldBe("a18686c8-10c9-4ba9-afaf-ceea77c130e2");
-    }
-
-    [Fact]
     public void TextureDisposedId_WhenGettingValue_ReturnsCorrectResult()
     {
         // Arrange & Act & Assert

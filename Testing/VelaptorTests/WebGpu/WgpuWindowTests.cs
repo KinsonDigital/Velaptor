@@ -49,7 +49,6 @@ public class WgpuWindowTests
     private readonly IFrameMetricsTracker mockMetricsTracker;
     private readonly IPushReactable mockPushReactable;
     private readonly IPushReactable<MouseStateData> mockMouseReactable;
-    private readonly IPushReactable<KeyboardKeyStateData> mockKeyboardReactable;
     private readonly IPushReactable<ViewPortSizeData> mockViewPortReactable;
     private readonly IPushReactable<WindowSizeData> mockPushWinSizeReactable;
 
@@ -68,7 +67,6 @@ public class WgpuWindowTests
 
         this.mockPushReactable = Substitute.For<IPushReactable>();
         this.mockMouseReactable = Substitute.For<IPushReactable<MouseStateData>>();
-        this.mockKeyboardReactable = Substitute.For<IPushReactable<KeyboardKeyStateData>>();
         this.mockViewPortReactable = Substitute.For<IPushReactable<ViewPortSizeData>>();
         this.mockPushWinSizeReactable = Substitute.For<IPushReactable<WindowSizeData>>();
         var mockPullWinSizeReactable = Substitute.For<IPullReactable<WindowSizeData>>();
@@ -76,7 +74,6 @@ public class WgpuWindowTests
         this.mockReactableFactory = Substitute.For<IReactableFactory>();
         this.mockReactableFactory.CreateNoDataPushReactable().Returns(this.mockPushReactable);
         this.mockReactableFactory.CreateMouseReactable().Returns(this.mockMouseReactable);
-        this.mockReactableFactory.CreateKeyboardReactable().Returns(this.mockKeyboardReactable);
         this.mockReactableFactory.CreateViewPortReactable().Returns(this.mockViewPortReactable);
         this.mockReactableFactory.CreatePushWindowSizeReactable().Returns(this.mockPushWinSizeReactable);
         this.mockReactableFactory.CreatePullWindowSizeReactable().Returns(mockPullWinSizeReactable);
@@ -690,27 +687,6 @@ public class WgpuWindowTests
 
     #region Internal Tests
     [Fact]
-    public void InternalLoad_WhenNoKeyboardsAvailable_ThrowsException()
-    {
-        // Arrange
-        var mockInputContext = Substitute.For<IInputContext>();
-        var keyboards = new List<IKeyboard>([]);
-
-        mockInputContext.Keyboards.Returns(keyboards);
-        this.mockNativeInputFactory.CreateInput().Returns(mockInputContext);
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-
-        // Act
-        var act = () => this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Assert
-        act.ShouldThrow<NoKeyboardException>()
-            .Message.ShouldBe("Input Exception: No connected keyboards are available.");
-    }
-
-    [Fact]
     public void InternalLoad_WhenNoMiceAreAvailable_ThrowsException()
     {
         // Arrange
@@ -762,9 +738,6 @@ public class WgpuWindowTests
         this.mockSilkWindow.Load += Raise.Event<Action>();
 
         // Assert
-        mockInputContext.Keyboards.ShouldHaveSingleItem();
-        mockKeyboard.Received(1).KeyDown += Arg.Any<Action<IKeyboard, Key, int>>();
-        mockKeyboard.Received(1).KeyUp += Arg.Any<Action<IKeyboard, Key, int>>();
         mockMouse.Received(1).MouseDown += Arg.Any<Action<IMouse, SilkMouseButton>>();
         mockMouse.Received(1).MouseUp += Arg.Any<Action<IMouse, SilkMouseButton>>();
         mockMouse.Received(1).MouseMove += Arg.Any<Action<IMouse, Vector2>>();
@@ -930,42 +903,6 @@ public class WgpuWindowTests
         this.mockPushReactable.DidNotReceive().Push(PushNotifications.SubmitRenderPassId);
         this.mockMetricsTracker.DidNotReceive().RecordFrame(Arg.Any<double>());
         sut.Fps.ShouldBe(0f);
-    }
-
-    [Fact]
-    public void InternalKeyDown_WhenInvoked_ProcessesKeyboardKeyDown()
-    {
-        // Arrange
-        var expectedKeyState = new KeyboardKeyStateData { Key = KeyCode.A, IsDown = true };
-        (IInputContext _, IKeyboard mockKeyboard, IMouse _) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(mockKeyboard, Key.A, 0);
-
-        // Assert
-        this.mockKeyboardReactable.Received(1).Push(PushNotifications.KeyboardStateChangedId, expectedKeyState);
-    }
-
-    [Fact]
-    public void InternalKeyUp_WhenInvoked_ProcessesKeyboardKeyUp()
-    {
-        // Arrange
-        var expectedKeyState = new KeyboardKeyStateData { Key = KeyCode.B, IsDown = false };
-        (IInputContext _, IKeyboard mockKeyboard, IMouse _) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockKeyboard.KeyUp += Raise.Event<Action<IKeyboard, Key, int>>(mockKeyboard, Key.B, 0);
-
-        // Assert
-        this.mockKeyboardReactable.Received(1).Push(PushNotifications.KeyboardStateChangedId, expectedKeyState);
     }
 
     [Fact]

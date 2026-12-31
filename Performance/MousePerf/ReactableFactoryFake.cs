@@ -43,9 +43,6 @@ internal sealed class ReactableFactoryFake : IReactableFactory
     public IPushReactable<MouseStateData> CreateMouseReactable() => new PushReactableFake();
 
     /// <inheritdoc/>
-    public IPushReactable<KeyboardKeyStateData> CreateKeyboardReactable() => throw new NotImplementedException();
-
-    /// <inheritdoc/>
     public IPushReactable<DisposeTextureData> CreateDisposeTextureReactable() => throw new NotImplementedException();
 
     /// <inheritdoc/>

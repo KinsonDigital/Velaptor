@@ -59,12 +59,6 @@ internal interface IReactableFactory
     IPushReactable<MouseStateData> CreateMouseReactable();
 
     /// <summary>
-    /// Creates a keyboard reactable.
-    /// </summary>
-    /// <returns>The reactable.</returns>
-    IPushReactable<KeyboardKeyStateData> CreateKeyboardReactable();
-
-    /// <summary>
     /// Creates a dispose texture reactable.
     /// </summary>
     /// <returns>The reactable.</returns>

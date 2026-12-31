@@ -32,11 +32,6 @@ internal static class PushNotifications
     public static Guid MouseStateChangedId { get; } = new("b63c2dcd-3ce4-475e-b574-8951413ff381");
 
     /// <summary>
-    /// Gets the unique <see cref="Guid"/> for the push notifications for when the keyboard state has changed.
-    /// </summary>
-    public static Guid KeyboardStateChangedId { get; } = new("a18686c8-10c9-4ba9-afaf-ceea77c130e2");
-
-    /// <summary>
     /// Gets the unique <see cref="Guid"/> for push notifications for when a texture is disposed.
     /// </summary>
     public static Guid TextureDisposedId { get; } = new("953d4a76-6c3e-49b2-a609-e73b2add942a");

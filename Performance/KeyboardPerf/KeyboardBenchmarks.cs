@@ -15,7 +15,6 @@ namespace KeyboardPerf;
 
 using BenchmarkDotNet.Attributes;
 using Velaptor.Input;
-using Velaptor.Services;
 
 /// <summary>
 /// Measures performance of the <see cref="KeyboardState"/> class.
@@ -33,7 +32,6 @@ public class KeyboardBenchmarks
     {
         this.keyboardState = new KeyboardState();
         SetupKeyboardState();
-        SetupKeyboard();
     }
 
     [Benchmark(Description = $"{nameof(KeyboardState)}.{nameof(KeyboardState.IsKeyDown)}")]
@@ -153,15 +151,5 @@ public class KeyboardBenchmarks
             KeyCode key = keys[i];
             this.keyboardState.SetKeyState(key, i == midIndex);
         }
-    }
-
-    /// <summary>
-    /// Sets up the keyboard object for analysis.
-    /// </summary>
-    private void SetupKeyboard()
-    {
-        var reactable = new PushReactableFake();
-        var keyboardDataStore = new KeyboardDataService(reactable);
-        this.keyboard = new Keyboard(keyboardDataStore);
     }
 }
