@@ -1,12 +1,11 @@
-## **Stats**:
+## **Velaptor Stats (Baseline)**
+**Velaptor Version:** v1.0.0-preview.30  
+**Description**: Baseline before changes for v1.0.0-preview.31
+
 BenchmarkDotNet v0.13.11, Windows 11 (10.0.22631.2861/23H2/2023Update/SunValley3)
 12th Gen Intel Core i9-12900HK, 1 CPU, 20 logical and 14 physical cores
 .NET SDK 8.0.100
 DefaultJob : .NET 8.0.0 (8.0.23.53103), X64 RyuJIT AVX2
-
-## **Velaptor Stats (Baseline)**
-**Velaptor Version:** v1.0.0-preview.30  
-**Description**: Baseline before changes for v1.0.0-preview.31
 
 | Method                                  | Mean     | Error     | StdDev    | Median   | Gen0   | Gen1   | Allocated |
 |---------------------------------------- |---------:|----------:|----------:|---------:|-------:|-------:|----------:|
@@ -56,15 +55,15 @@ DefaultJob : .NET 8.0.0 (8.0.23.53103), X64 RyuJIT AVX2
 
 ---
 
+## **Velaptor Stats (Test 4)**
+**Velaptor Version:** v1.0.0-preview.49  
+**Description**: Keyboard input changes
+
 BenchmarkDotNet v0.15.8, Linux Fedora Linux 45 (KDE Plasma Desktop Edition)
 Intel Core Ultra 9 185H 2.50GHz, 1 CPU, 22 logical and 16 physical cores
 .NET SDK 11.0.101
   [Host]     : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
   DefaultJob : .NET 9.0.23 (9.0.23, 9.0.2326.52216), X64 RyuJIT x86-64-v3
-
-## **Velaptor Stats (Test 4)**
-**Velaptor Version:** v1.0.0-preview.49  
-**Description**: Keyboard input changes
 
 | Method                                  | Mean      | Error     | StdDev    | Median    | Allocated |
 |---------------------------------------- |----------:|----------:|----------:|----------:|----------:|
