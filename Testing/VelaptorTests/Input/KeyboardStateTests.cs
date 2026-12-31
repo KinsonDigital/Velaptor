@@ -98,7 +98,7 @@ public class KeyboardStateTests
             // ReSharper restore MultipleSpaces
         };
 
-    public static TheoryData<KeyCode, bool> NumpadNumberKeyCodeData =>
+    public static TheoryData<KeyCode, bool> NumPadNumberKeyCodeData =>
         new()
         {
             // ReSharper disable MultipleSpaces
@@ -381,15 +381,15 @@ public class KeyboardStateTests
     }
 
     [Theory]
-    [MemberData(nameof(NumpadNumberKeyCodeData))]
-    public void AnyNumpadNumberKeysDown_WhenInvokedWithNumberKeyDown_ReturnsTrue(KeyCode key, bool expected)
+    [MemberData(nameof(NumPadNumberKeyCodeData))]
+    public void AnyNumPadNumberKeysDown_WhenInvokedWithNumberKeyDown_ReturnsTrue(KeyCode key, bool expected)
     {
         // Arrange
         var state = new KeyboardState();
         state.SetKeyState(key, expected);
 
         // Act
-        var actual = state.AnyNumpadNumberKeysDown();
+        var actual = state.AnyNumPadNumberKeysDown();
 
         // Assert
         actual.ShouldBe(expected);

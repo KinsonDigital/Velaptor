@@ -140,18 +140,17 @@ public record struct KeyboardState
     }
 
     /// <summary>
-    /// Returns a value indicating whether any of the numpad number keys
+    /// Returns a value indicating whether any of the num pad number keys
     /// are in the down position.
     /// </summary>
-    /// <returns><c>true</c> if any of the numpad number keys are in the down position.</returns>
     [SuppressMessage(
         "csharpsquid|Loops should be simplified with LINQ expressions",
         "S3267",
         Justification = "Left as foreach for perf.")]
-    public bool AnyNumpadNumberKeysDown()
+    public readonly bool AnyNumPadNumberKeysDown()
     {
-        // Check all the numpad number keys
-        foreach (var key in KeyboardKeyGroups.GetNumpadNumberKeys())
+        // Check all of the num pad number keys
+        foreach (var key in KeyboardKeyGroups.GetNumPadNumberKeys())
         {
             if (IsKeyDown(key))
             {

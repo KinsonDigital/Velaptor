@@ -22,7 +22,7 @@ internal readonly record struct KeyboardKeyGroups
     private static KeyCode[]? noShiftLetterCharacters;
     private static KeyCode[]? noShiftSymbolCharacters;
     private static KeyCode[]? noShiftStandardNumberCharacters;
-    private static KeyCode[]? noShiftNumpadNumberCharacters;
+    private static KeyCode[]? noShiftNumPadNumberCharacters;
 
     /// <summary>
     /// Gets a list of the cursor movement keys.
@@ -135,7 +135,7 @@ internal readonly record struct KeyboardKeyGroups
     /// the keyboard when no shift modifier keys are in the down position.
     /// </summary>
     [ExcludeFromCodeCoverage(Justification = "Not worth testing")]
-    public static FrozenDictionary<KeyCode, char> NoShiftNumpadNumberCharacters { get; } = new Dictionary<KeyCode, char>
+    public static FrozenDictionary<KeyCode, char> NoShiftNumPadNumberCharacters { get; } = new Dictionary<KeyCode, char>
     {
         { KeyCode.KeyPad0, '0' }, { KeyCode.KeyPad1, '1' }, { KeyCode.KeyPad2, '2' }, { KeyCode.KeyPad3, '3' }, { KeyCode.KeyPad4, '4' },
         { KeyCode.KeyPad5, '5' }, { KeyCode.KeyPad6, '6' }, { KeyCode.KeyPad7, '7' }, { KeyCode.KeyPad8, '8' }, { KeyCode.KeyPad9, '9' },
@@ -162,13 +162,13 @@ internal readonly record struct KeyboardKeyGroups
     }
 
     /// <summary>
-    /// Gets a list of all the keys that produce a numpad number character when no shift modifier keys are in the down position.
+    /// Gets a list of all the keys that produce a num pad number character when no shift modifier keys are in the down position.
     /// </summary>
-    /// <returns>The keys that produce a numpad number character.</returns>
-    public static KeyCode[] GetNumpadNumberKeys()
+    /// <returns>The keys that produce a num pad number character.</returns>
+    public static KeyCode[] GetNumPadNumberKeys()
     {
-        noShiftNumpadNumberCharacters ??= NoShiftNumpadNumberCharacters.Keys.ToArray();
-        return noShiftNumpadNumberCharacters;
+        noShiftNumPadNumberCharacters ??= [.. NoShiftNumPadNumberCharacters.Keys];
+        return noShiftNumPadNumberCharacters;
     }
 
     /// <summary>
