@@ -29,13 +29,6 @@ public class PushNotificationsTests
     }
 
     [Fact]
-    public void MouseStateChangedId_WhenGettingValue_ReturnsCorrectResult()
-    {
-        // Arrange & Act & Assert
-        PushNotifications.MouseStateChangedId.ToString().ShouldBe("b63c2dcd-3ce4-475e-b574-8951413ff381");
-    }
-
-    [Fact]
     public void TextureDisposedId_WhenGettingValue_ReturnsCorrectResult()
     {
         // Arrange & Act & Assert

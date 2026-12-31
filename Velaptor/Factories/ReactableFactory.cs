@@ -38,9 +38,6 @@ internal class ReactableFactory : IReactableFactory
     public IPushReactable<ViewPortSizeData> CreateViewPortReactable() => IoC.Container.GetInstance<IPushReactable<ViewPortSizeData>>();
 
     /// <inheritdoc/>
-    public IPushReactable<MouseStateData> CreateMouseReactable() => IoC.Container.GetInstance<IPushReactable<MouseStateData>>();
-
-    /// <inheritdoc/>
     public IPushReactable<DisposeTextureData> CreateDisposeTextureReactable() => IoC.Container.GetInstance<IPushReactable<DisposeTextureData>>();
 
     /// <inheritdoc/>

@@ -44,7 +44,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private readonly IPlatform platform;
     private readonly ILoggingService loggingService;
     private readonly IPushReactable pushReactable;
-    private readonly IPushReactable<MouseStateData> mouseReactable;
     private readonly IPushReactable<ViewPortSizeData> viewPortReactable;
     private readonly IPushReactable<WindowSizeData> pushWinSizeReactable;
     private readonly IPullReactable<WindowSizeData> pullWinSizeReactable;
@@ -57,7 +56,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private CachedValue<StateOfWindow>? cachedWindowState;
     private CachedValue<VelaptorWindowBorder>? cachedTypeOfBorder;
     private CachedValue<Vector2>? cachedPosition;
-    private MouseStateData mouseStateData;
     private IInputContext? inputContext;
 
     /// <summary>
@@ -112,13 +110,9 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // NOTE: Make sure if any new reactables are added here, to call the
         // 'UnsubscribeAll()' method for the reactable in the 'Cleanup()' method.
         this.pushReactable = reactableFactory.CreateNoDataPushReactable();
-        this.mouseReactable = reactableFactory.CreateMouseReactable();
-
         this.viewPortReactable = reactableFactory.CreateViewPortReactable();
         this.pushWinSizeReactable = reactableFactory.CreatePushWindowSizeReactable();
         this.pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
-
-        this.mouseStateData = default;
 
         SetupWidthHeightPropCaches(width <= 0u ? 1u : width, height <= 0u ? 1u : height);
         SetupOtherPropCaches();
@@ -307,18 +301,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private void Init(uint width, uint height)
     {
         this.silkWindow.Size = new Vector2D<int>((int)width, (int)height);
-
         this.inputContext = this.nativeInputFactory.CreateInput();
-
-        if (this.inputContext.Mice.Count <= 0)
-        {
-            throw new NoMouseException("Input Exception: No connected mice are available.");
-        }
-
-        this.inputContext.Mice[0].MouseDown += MouseInput_MouseDown;
-        this.inputContext.Mice[0].MouseUp += MouseInput_MouseUp;
-        this.inputContext.Mice[0].MouseMove += MouseMove_MouseMove;
-        this.inputContext.Mice[0].Scroll += MouseInput_MouseScroll;
 
         // Manually invoke the resize to update the rest of the system, such as the viewport.
         Window_Resize(new Vector2D<int>((int)width, (int)height));
@@ -399,6 +382,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.pushReactable.Unsubscribe(PushNotifications.SystemShuttingDownId);
         this.pushReactable.Unsubscribe(PushNotifications.Update);
 
+
         Cleanup();
     }
 
@@ -431,10 +415,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
         var frameTime = new FrameTime { ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0), };
 
         Update?.Invoke(frameTime);
-
-        this.mouseStateData = this.mouseStateData with { ScrollDirection = MouseScrollDirection.None, ScrollWheelValue = 0, };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
 
     /// <summary>
@@ -454,61 +434,11 @@ internal sealed class WgpuWindow : VelaptorIWindow
     }
 
     /// <summary>
-    /// Invoked when a mouse button transitions to the down position.
-    /// </summary>
-    private void MouseInput_MouseDown(IMouse mouse, SilkMouseButton button)
-    {
-        this.mouseStateData = this.mouseStateData with { Button = (VelaptorMouseButton)button, ButtonIsDown = true, };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when a mouse button transitions to the up position.
-    /// </summary>
-    private void MouseInput_MouseUp(IMouse mouse, SilkMouseButton button)
-    {
-        this.mouseStateData = this.mouseStateData with { Button = (VelaptorMouseButton)button, ButtonIsDown = false, };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when the mouse scroll wheel is used.
-    /// </summary>
-    private void MouseInput_MouseScroll(IMouse mouse, ScrollWheel wheelData)
-    {
-        this.mouseStateData = this.mouseStateData with
-        {
-            ScrollWheelValue = (int)wheelData.Y,
-            ScrollDirection = wheelData.Y switch
-            {
-                > 0 => MouseScrollDirection.ScrollUp,
-                < 0 => MouseScrollDirection.ScrollDown,
-                _ => MouseScrollDirection.None,
-            },
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when the mouse moves over the window.
-    /// </summary>
-    private void MouseMove_MouseMove(IMouse mouse, Vector2 position)
-    {
-        this.mouseStateData = this.mouseStateData with { X = (int)position.X, Y = (int)position.Y, };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
     /// Cleans up internal setup.
     /// </summary>
     private void Cleanup()
     {
         this.pushReactable.UnsubscribeAll();
-        this.mouseReactable.UnsubscribeAll();
         this.viewPortReactable.UnsubscribeAll();
         this.pushWinSizeReactable.UnsubscribeAll();
         this.pullWinSizeReactable.UnsubscribeAll();
@@ -516,14 +446,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.cachedStringProps.Clear();
         this.cachedIntProps.Clear();
         this.cachedBoolProps.Clear();
-
-        if (this.inputContext is not null)
-        {
-            this.inputContext.Mice[0].MouseDown -= MouseInput_MouseDown;
-            this.inputContext.Mice[0].MouseUp -= MouseInput_MouseUp;
-            this.inputContext.Mice[0].MouseMove -= MouseMove_MouseMove;
-            this.inputContext.Mice[0].Scroll -= MouseInput_MouseScroll;
-        }
 
         this.silkWindow.Load -= Window_Load;
         this.silkWindow.Update -= Window_Update;
@@ -596,15 +518,12 @@ internal sealed class WgpuWindow : VelaptorIWindow
                                             this.inputContext.Mice[0].Cursor.CursorMode == CursorMode.Normal,
                 setterWhenNotCaching: value =>
                 {
-                    if (this.inputContext is null)
+                    if (this.inputContext is null || this.inputContext.Mice.Count <= 0)
                     {
                         return;
                     }
 
-                    foreach (var mouse in this.inputContext.Mice)
-                    {
-                        mouse.Cursor.CursorMode = value ? CursorMode.Normal : CursorMode.Hidden;
-                    }
+                    this.inputContext.Mice[0].Cursor.CursorMode = value ? CursorMode.Normal : CursorMode.Hidden;
                 }));
 
         this.cachedWindowState = new CachedValue<StateOfWindow>(

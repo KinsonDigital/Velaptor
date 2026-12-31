@@ -53,12 +53,6 @@ internal interface IReactableFactory
     IPushReactable<ViewPortSizeData> CreateViewPortReactable();
 
     /// <summary>
-    /// Creates a mouse reactable.
-    /// </summary>
-    /// <returns>The reactable.</returns>
-    IPushReactable<MouseStateData> CreateMouseReactable();
-
-    /// <summary>
     /// Creates a dispose texture reactable.
     /// </summary>
     /// <returns>The reactable.</returns>
