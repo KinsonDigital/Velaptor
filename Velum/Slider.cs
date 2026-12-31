@@ -2,12 +2,12 @@ namespace Velum;
 
 using System.Drawing;
 using System.Numerics;
+using Carbonate;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
-using Carbonate;
 
 public sealed class Slider : Control
 {
@@ -15,7 +15,7 @@ public sealed class Slider : Control
     private const int HandleHalfWidth = HandleWidth / 2;
     private readonly IDisposable subscription;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Label label;
     private readonly Color sliderAreaClr = Color.FromArgb(255, 35, 48, 70);
     private readonly Color sliderHandleEnabledClr = Color.FromArgb(255, 45, 74, 117);
@@ -136,7 +136,7 @@ public sealed class Slider : Control
             IsSolid = true,
         };
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
         var mousePos = currentMouseState.GetPosition().ToVector2();
         var mousePosVector = new Vector2(mousePos.X, mousePos.Y);
         var mouseIsDown = !this.mouseClickDisabled && currentMouseState.IsButtonDown(MouseButton.LeftButton);

@@ -30,7 +30,7 @@ public class WindowFake : Window
         IBatcher batcher,
         IContentManager contentManager,
         ITextRenderer textRenderer,
-        IAppInput<KeyboardState> keyboard)
+        IKeyboard keyboard)
         : base(window, batcher, contentManager, textRenderer, keyboard)
     {
     }

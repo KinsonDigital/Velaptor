@@ -27,7 +27,7 @@ public class LayeredRectRenderingScene : SceneBase
     private const int RectHeight = 200;
     private const RenderLayer BlueLayer = RenderLayer.Two;
     private const RenderLayer OrangeLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly BackgroundManager backgroundManager;
     private RectShape orangeRect;
     private RectShape whiteRect;
@@ -108,7 +108,7 @@ public class LayeredRectRenderingScene : SceneBase
     /// <inheritdoc cref="Velaptor.IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetPrimaryState();
+        this.currentKeyState = this.keyboard.GetState();
 
         UpdateWhiteRectLayer();
         UpdateRectStateText();

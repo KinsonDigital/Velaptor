@@ -26,7 +26,7 @@ public class LayeredLineRenderingScene : SceneBase
     private const float LineMoveSpeed = 200f;
     private const RenderLayer BlueLayer = RenderLayer.Two;
     private const RenderLayer OrangeLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState>? keyboard;
+    private readonly IKeyboard? keyboard;
     private readonly BackgroundManager backgroundManager;
     private readonly IShapeRenderer shapeRenderer;
     private Line whiteLine;
@@ -91,7 +91,7 @@ public class LayeredLineRenderingScene : SceneBase
     /// <inheritdoc cref="IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetPrimaryState();
+        this.currentKeyState = this.keyboard.GetState();
 
         UpdateWhiteLineLayer();
         UpdateLineStateText();

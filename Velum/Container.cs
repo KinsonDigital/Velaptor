@@ -15,7 +15,7 @@ public class Container : Control
     private const int TitleBarHalfHeight = TitleBarHeight / 2;
     private const float BorderThickness = 3f;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Label titleBarText;
     private Color titleBarClr = Color.FromArgb(255, 45, 74, 117);
     private readonly Color titleBarMouseNotOverClr = Color.FromArgb(255, 45, 74, 117);
@@ -252,7 +252,7 @@ public class Container : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
         var mousePos = currentMouseState.GetPosition().ToVector2();
 
         var isMouseOver = this.titleBar.Contains(mousePos);

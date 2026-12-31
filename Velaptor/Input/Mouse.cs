@@ -11,12 +11,11 @@ using System.Numerics;
 using Carbonate;
 using Factories;
 using Silk.NET.Input;
+using ISilkMouse = Silk.NET.Input.IMouse;
 using SilkMouseBtn = Silk.NET.Input.MouseButton;
 
-/// <summary>
-/// Gets or sets the state of the mouse.
-/// </summary>
-internal sealed class Mouse : IAppInput<MouseState>
+/// <inheritdoc/>
+internal sealed class Mouse : IMouse
 {
     private readonly INativeInputFactory inputFactory;
     private readonly IDisposable initUnsubscriber;
@@ -28,7 +27,7 @@ internal sealed class Mouse : IAppInput<MouseState>
     private int yPos;
     private int scrollWheelValue;
     private MouseScrollDirection mouseScrollDirection = MouseScrollDirection.None;
-    private IMouse? mouse;
+    private ISilkMouse? mouse;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Mouse"/> class.
@@ -56,40 +55,12 @@ internal sealed class Mouse : IAppInput<MouseState>
     }
 
     /// <inheritdoc/>
-    public int TotalDevices => this.mouse is null ? 0 : 1;
-
-    /// <inheritdoc/>
-    public FrozenSet<(int Id, string Name)> DeviceIdsAndNames { get; internal set; } = [];
-
-    /// <inheritdoc/>
-    public string GetDeviceName(int id) => id == 0 && this.mouse is not null
-        ? this.mouse.Name
-        : string.Empty;
-
-    /// <inheritdoc/>
-    public MouseState GetPrimaryState() =>
-        new(new Point(this.xPos, this.yPos),
+    public MouseState GetState() => new(new Point(this.xPos, this.yPos),
             this.leftMouseButtonDown,
             this.rightMouseButtonDown,
             this.middleMouseButtonDown,
             this.mouseScrollDirection,
             this.scrollWheelValue);
-
-    /// <inheritdoc/>
-    public MouseState GetState(int id)
-    {
-        if (id != 0)
-        {
-            return default;
-        }
-
-        return new(new Point(this.xPos, this.yPos),
-            this.leftMouseButtonDown,
-            this.rightMouseButtonDown,
-            this.middleMouseButtonDown,
-            this.mouseScrollDirection,
-            this.scrollWheelValue);
-    }
 
     /// <summary>
     /// Subscribes to the primary mouse's key events.
@@ -108,14 +79,12 @@ internal sealed class Mouse : IAppInput<MouseState>
         this.mouse.MouseUp += MouseInput_MouseUp;
         this.mouse.MouseMove += MouseMove_MouseMove;
         this.mouse.Scroll += MouseInput_MouseScroll;
-
-        DeviceIdsAndNames = new (int, string)[] { (0, this.mouse.Name) }.ToFrozenSet();
     }
 
     /// <summary>
     /// Invoked when a mouse button transitions to the down position.
     /// </summary>
-    private void MouseInput_MouseDown(IMouse mouse, SilkMouseBtn button)
+    private void MouseInput_MouseDown(ISilkMouse mouse, SilkMouseBtn button)
     {
         if (button == SilkMouseBtn.Left)
         {
@@ -136,7 +105,7 @@ internal sealed class Mouse : IAppInput<MouseState>
     /// <summary>
     /// Invoked when a mouse button transitions to the up position.
     /// </summary>
-    private void MouseInput_MouseUp(IMouse mouse, SilkMouseBtn button)
+    private void MouseInput_MouseUp(ISilkMouse mouse, SilkMouseBtn button)
     {
         if (button == SilkMouseBtn.Left)
         {
@@ -157,7 +126,7 @@ internal sealed class Mouse : IAppInput<MouseState>
     /// <summary>
     /// Invoked when the mouse moves over the window.
     /// </summary>
-    private void MouseMove_MouseMove(IMouse mouse, Vector2 vector)
+    private void MouseMove_MouseMove(ISilkMouse mouse, Vector2 vector)
     {
         this.xPos = (int)vector.X;
         this.yPos = (int)vector.Y;
@@ -166,7 +135,7 @@ internal sealed class Mouse : IAppInput<MouseState>
     /// <summary>
     /// Invoked when the mouse scroll wheel is used.
     /// </summary>
-    private void MouseInput_MouseScroll(IMouse mouse, ScrollWheel wheel)
+    private void MouseInput_MouseScroll(ISilkMouse mouse, ScrollWheel wheel)
     {
         this.scrollWheelValue = (int)wheel.Y;
         this.mouseScrollDirection = wheel.Y switch
@@ -192,8 +161,6 @@ internal sealed class Mouse : IAppInput<MouseState>
         this.mouse.MouseMove -= MouseMove_MouseMove;
         this.mouse.Scroll -= MouseInput_MouseScroll;
         this.mouse = null;
-        DeviceIdsAndNames = [];
-
         this.leftMouseButtonDown = false;
         this.middleMouseButtonDown = false;
         this.rightMouseButtonDown = false;

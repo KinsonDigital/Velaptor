@@ -21,7 +21,7 @@ using Velum;
 public class MainWindow : Window
 {
     private const int WindowPadding = 10;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly IBatcher batcher;
     private readonly Button btnPrevScene;
     private readonly Button btnNextScene;
@@ -166,7 +166,7 @@ public class MainWindow : Window
     {
         Title = $"Scene: {SceneManager.CurrentScene?.Name ?? "No Scene Loaded"}";
 
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         if (currentKeyState.IsKeyUp(KeyCode.PageDown) && this.prevKeyState.IsKeyDown(KeyCode.PageDown))
         {

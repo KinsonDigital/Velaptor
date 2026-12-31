@@ -37,7 +37,7 @@ public class ShapeScene : SceneBase
     private const float MaxRectWidth = 500;
     private const float MaxRectHeight = 500;
     private const string DefaultRegularFont = "TimesNewRoman-Regular.ttf";
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly Dictionary<string, Color> clrList = new()
     {
         { nameof(Color.Red), Color.IndianRed },
@@ -185,7 +185,7 @@ public class ShapeScene : SceneBase
     /// <inheritdoc cref="VelUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetPrimaryState();
+        this.currentKeyState = this.keyboard.GetState();
 
         var isShiftDown = this.currentKeyState.IsKeyDown(KeyCode.LeftShift) || this.currentKeyState.IsKeyDown(KeyCode.RightShift);
 

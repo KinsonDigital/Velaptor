@@ -32,7 +32,7 @@ public class WindowTests : TestsBase
     private readonly IContentManager mockContentManager;
     private readonly ITextRenderer mockTextRenderer;
     private readonly IFont mockFont;
-    private readonly IAppInput<KeyboardState> mockKeyboard;
+    private readonly IKeyboard mockKeyboard;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="WindowTests"/> class.
@@ -48,7 +48,7 @@ public class WindowTests : TestsBase
         this.mockContentManager.LoadFont(Arg.Any<string>(), Arg.Any<uint>()).Returns(this.mockFont);
 
         this.mockTextRenderer = Substitute.For<ITextRenderer>();
-        this.mockKeyboard = Substitute.For<IAppInput<KeyboardState>>();
+        this.mockKeyboard = Substitute.For<IKeyboard>();
 
         this.mockWindow = Substitute.For<IWindow>();
         this.mockWindow.SceneManager.Returns(this.mockSceneManager);
@@ -546,7 +546,7 @@ public class WindowTests : TestsBase
         firstKeyState.SetKeyState(KeyCode.LeftAlt, true);
         firstKeyState.SetKeyState(KeyCode.LeftShift, true);
         firstKeyState.SetKeyState(KeyCode.S, true);
-        this.mockKeyboard.GetPrimaryState().Returns(firstKeyState);
+        this.mockKeyboard.GetState().Returns(firstKeyState);
 
         var sut = CreateSystemUnderTest();
         sut.FpsDisplayColor = Color.FromArgb(11, 22, 33, 44);
@@ -559,7 +559,7 @@ public class WindowTests : TestsBase
         secondKeyState.SetKeyState(KeyCode.LeftAlt, false);
         secondKeyState.SetKeyState(KeyCode.LeftShift, false);
         secondKeyState.SetKeyState(KeyCode.S, false);
-        this.mockKeyboard.GetPrimaryState().Returns(secondKeyState);
+        this.mockKeyboard.GetState().Returns(secondKeyState);
 
         this.mockWindow.Update(frameTime);
 
@@ -635,7 +635,7 @@ public class WindowTests : TestsBase
         firstKeyState.SetKeyState(KeyCode.LeftAlt, true);
         firstKeyState.SetKeyState(KeyCode.LeftShift, true);
         firstKeyState.SetKeyState(KeyCode.S, true);
-        this.mockKeyboard.GetPrimaryState().Returns(firstKeyState);
+        this.mockKeyboard.GetState().Returns(firstKeyState);
 
         var sut = CreateSystemUnderTest();
         sut.FpsDisplayColor = Color.FromArgb(11, 22, 33, 44);
@@ -648,7 +648,7 @@ public class WindowTests : TestsBase
         secondKeyState.SetKeyState(KeyCode.LeftAlt, false);
         secondKeyState.SetKeyState(KeyCode.LeftShift, false);
         secondKeyState.SetKeyState(KeyCode.S, false);
-        this.mockKeyboard.GetPrimaryState().Returns(secondKeyState);
+        this.mockKeyboard.GetState().Returns(secondKeyState);
 
         this.mockWindow.Update(frameTime);
 

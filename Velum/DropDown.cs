@@ -25,7 +25,7 @@ public sealed class DropDown : Control
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly List<DropDownItem> listItems = [];
     private readonly Color listAreaBackgroundClr = Color.FromArgb(255, 17, 17, 17);
     private readonly Color hoverListItemClr = Color.FromArgb(255, 57, 124, 204);
@@ -153,7 +153,7 @@ public sealed class DropDown : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
 
         var screenPos = Position.ToWorld(Width, Height);
 

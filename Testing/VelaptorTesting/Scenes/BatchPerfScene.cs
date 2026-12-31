@@ -19,7 +19,7 @@ using Velum;
 public class BatchPerfScene : SceneBase
 {
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly Random random = new();
     private readonly List<Line> lines = new();
     private readonly Label lblTotal;
@@ -78,7 +78,7 @@ public class BatchPerfScene : SceneBase
 
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         var removeAmount = currentKeyState.AnyShiftKeysDown() ? 5 : 1;
 

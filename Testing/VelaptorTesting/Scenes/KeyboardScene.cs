@@ -19,7 +19,7 @@ using VelUpdatable = Velaptor.IUpdatable;
 public class KeyboardScene : SceneBase
 {
     private const string Instructions = "Hit a key on the keyboard to see if it is correct.";
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblInstructions;
     private readonly Label lblDownKeys;
@@ -76,7 +76,7 @@ public class KeyboardScene : SceneBase
     /// <inheritdoc cref="VelUpdatable.Update"/>.
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         if (currentKeyState.GetDownKeys().Length > 0)
         {

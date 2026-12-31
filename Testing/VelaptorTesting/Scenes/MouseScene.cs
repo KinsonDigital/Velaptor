@@ -20,7 +20,7 @@ public class MouseScene : SceneBase
 {
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblMouseState;
-    private readonly IAppInput<MouseState>? mouse;
+    private readonly IMouse? mouse;
     private readonly StringBuilder mouseText = new();
     private MouseScrollDirection scrollDirection;
 
@@ -52,7 +52,7 @@ public class MouseScene : SceneBase
     /// <inheritdoc cref="IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
 
         this.mouseText.Clear();
         this.mouseText.Append("Mouse State");

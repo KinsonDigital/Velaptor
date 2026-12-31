@@ -25,8 +25,8 @@ public class LineRenderingScene : SceneBase
     private const float LineMoveSpeed = 200f;
     private readonly BackgroundManager backgroundManager;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState>? mouse;
-    private readonly IAppInput<KeyboardState>? keyboard;
+    private readonly IMouse? mouse;
+    private readonly IKeyboard? keyboard;
     private Line line;
     private MouseState currentMouseState;
     private KeyboardState currentKeyState;
@@ -73,8 +73,8 @@ public class LineRenderingScene : SceneBase
     /// <inheritdoc cref="Velaptor.IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetPrimaryState();
-        this.currentMouseState = this.mouse.GetPrimaryState();
+        this.currentKeyState = this.keyboard.GetState();
+        this.currentMouseState = this.mouse.GetState();
 
         if (!this.mouseEnteredAtLeastOnce)
         {

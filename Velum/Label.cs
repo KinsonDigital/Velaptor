@@ -15,7 +15,7 @@ public sealed class Label : Control
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly IDisposable subscription;
     private RectShape background;
     private MouseState prevMouseState;
@@ -147,7 +147,7 @@ public sealed class Label : Control
 
         var screenPos = Position.ToWorld(Width, Height);
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
 
         this.background = new RectShape
         {

@@ -26,7 +26,7 @@ public class CameraScene : SceneBase
     private const float CamZoomSpeed = 1.0f;
     private const float CameraAngleSpeed = 40f;
     private const int WindowPadding = 15;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
@@ -94,7 +94,7 @@ public class CameraScene : SceneBase
         var camZoomVelocityOut = (float)frameTime.ElapsedTime.TotalSeconds * CamZoomSpeed;
         var camAngleVelocity = (float)frameTime.ElapsedTime.TotalSeconds * CameraAngleSpeed;
 
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         var isShiftDown = currentKeyState.IsKeyDown(KeyCode.LeftShift) ||
             currentKeyState.IsKeyDown(KeyCode.RightShift);

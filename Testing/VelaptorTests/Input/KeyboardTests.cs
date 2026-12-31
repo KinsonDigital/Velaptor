@@ -15,6 +15,7 @@ using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Xunit;
+using ISilkKeyboard = Silk.NET.Input.IKeyboard;
 
 /// <summary>
 /// Tests the <see cref="Keyboard"/> class.
@@ -25,7 +26,7 @@ public class KeyboardTests
     private readonly INativeInputFactory mockInputFactory;
     private readonly IReactableFactory mockReactableFactory;
     private readonly IInputContext mockInputContext;
-    private readonly IKeyboard mockKeyboard;
+    private readonly ISilkKeyboard mockKeyboard;
     private readonly IPushReactable eventsReactable;
     private readonly IDisposable initUnsubscriber;
     private readonly IDisposable shutDownUnsubscriber;
@@ -81,11 +82,11 @@ public class KeyboardTests
         this.mockReactableFactory = Substitute.For<IReactableFactory>();
         this.mockReactableFactory.CreateNoDataPushReactable().Returns(this.eventsReactable);
 
-        this.mockKeyboard = Substitute.For<IKeyboard>();
+        this.mockKeyboard = Substitute.For<ISilkKeyboard>();
         this.mockKeyboard.Name.Returns(DEVICENAME);
 
         this.mockInputContext = Substitute.For<IInputContext>();
-        this.mockInputContext.Keyboards.Returns(new List<IKeyboard> { this.mockKeyboard });
+        this.mockInputContext.Keyboards.Returns(new List<ISilkKeyboard> { this.mockKeyboard });
 
         this.mockInputFactory = Substitute.For<INativeInputFactory>();
         this.mockInputFactory.CreateInput().Returns(this.mockInputContext);
@@ -135,102 +136,10 @@ public class KeyboardTests
     #endregion
 
     #region Prop Tests
-    [Fact]
-    public void TotalDevices_BeforeInitialization_ReturnsZero()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
 
-        // Act
-        var actual = sut.TotalDevices;
-
-        // Assert
-        actual.ShouldBe(0);
-    }
-
-    [Fact]
-    public void TotalDevices_AfterInitialization_ReturnsOne()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-
-        // Act
-        this.initSubscription.OnReceive();
-
-        // Assert
-        sut.TotalDevices.ShouldBe(1);
-    }
-
-    [Fact]
-    public void DeviceIdsAndNames_BeforeInitialization_ReturnsEmpty()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-
-        // Act
-        var actual = sut.DeviceIdsAndNames;
-
-        // Assert
-        actual.ShouldBeEmpty();
-    }
-
-    [Fact]
-    public void DeviceIdsAndNames_AfterInitialization_ReturnsCorrectResult()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-
-        // Act
-        this.initSubscription.OnReceive();
-        var actual = sut.DeviceIdsAndNames;
-
-        // Assert
-        actual.ShouldHaveSingleItem().ShouldBe((0, DEVICENAME));
-    }
     #endregion
 
     #region Method Tests
-    [Fact]
-    public void GetDeviceName_WithKeyboardNotInitialized_ReturnsEmptyString()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-
-        // Act
-        var actual = sut.GetDeviceName(0);
-
-        // Assert
-        actual.ShouldBeEmpty();
-    }
-
-    [Fact]
-    public void GetDeviceName_WhenDeviceExists_ReturnsDeviceName()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-        this.initSubscription.OnReceive();
-
-        // Act
-        var actual = sut.GetDeviceName(0);
-
-        // Assert
-        actual.ShouldBe(DEVICENAME);
-    }
-
-    [Fact]
-    public void GetDeviceName_WhenDeviceDoesNotExist_ReturnsEmptyString()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-        this.initSubscription.OnReceive();
-
-        // Act
-        var actual = sut.GetDeviceName(123);
-
-        // Assert
-        actual.ShouldBeEmpty();
-    }
-
     [Fact]
     public void KeyDown_WhenInvoked_SetsKeyToDownPosition()
     {
@@ -239,11 +148,10 @@ public class KeyboardTests
         this.initSubscription.OnReceive();
 
         // Act
-        this.mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
+        this.mockKeyboard.KeyDown += Raise.Event<Action<ISilkKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
 
         // Assert
-        sut.GetPrimaryState().IsKeyDown(KeyCode.A).ShouldBeTrue();
-        sut.GetState(0).IsKeyDown(KeyCode.A).ShouldBeTrue();
+        sut.GetState().IsKeyDown(KeyCode.A).ShouldBeTrue();
     }
 
     [Fact]
@@ -252,45 +160,28 @@ public class KeyboardTests
         // Arrange
         var sut = CreateSystemUnderTest();
         this.initSubscription.OnReceive();
-        this.mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
+        this.mockKeyboard.KeyDown += Raise.Event<Action<ISilkKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
 
         // Act
-        this.mockKeyboard.KeyUp += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
+        this.mockKeyboard.KeyUp += Raise.Event<Action<ISilkKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
 
         // Assert
-        sut.GetPrimaryState().IsKeyUp(KeyCode.A).ShouldBeTrue();
+        sut.GetState().IsKeyUp(KeyCode.A).ShouldBeTrue();
     }
 
     [Fact]
-    public void GetPrimaryState_WhenKeyStateChanges_ReturnsSnapshot()
+    public void GetState_WhenInvoked_ReturnsCorrectState()
     {
         // Arrange
         var sut = CreateSystemUnderTest();
         this.initSubscription.OnReceive();
-        this.mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
-        var previousState = sut.GetPrimaryState();
+        this.mockKeyboard.KeyDown += Raise.Event<Action<ISilkKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
 
         // Act
-        this.mockKeyboard.KeyUp += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
+        var actual = sut.GetState();
 
         // Assert
-        previousState.IsKeyDown(KeyCode.A).ShouldBeTrue();
-        sut.GetPrimaryState().IsKeyUp(KeyCode.A).ShouldBeTrue();
-    }
-
-    [Fact]
-    public void GetState_WithInvalidDeviceId_ReturnsDefaultState()
-    {
-        // Arrange
-        var sut = CreateSystemUnderTest();
-        this.initSubscription.OnReceive();
-        this.mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
-
-        // Act
-        var actual = sut.GetState(-123456);
-
-        // Assert
-        actual.IsKeyUp(KeyCode.A).ShouldBeTrue();
+        actual.IsKeyDown(KeyCode.A).ShouldBeTrue();
     }
     #endregion
 
@@ -306,8 +197,8 @@ public class KeyboardTests
 
         // Assert
         this.mockInputFactory.Received(1).CreateInput();
-        this.mockKeyboard.Received(1).KeyDown += Arg.Any<Action<IKeyboard, Key, int>>();
-        this.mockKeyboard.Received(1).KeyUp += Arg.Any<Action<IKeyboard, Key, int>>();
+        this.mockKeyboard.Received(1).KeyDown += Arg.Any<Action<ISilkKeyboard, Key, int>>();
+        this.mockKeyboard.Received(1).KeyUp += Arg.Any<Action<ISilkKeyboard, Key, int>>();
     }
 
     [Fact]
@@ -322,9 +213,8 @@ public class KeyboardTests
 
         // Assert
         this.mockInputFactory.Received(1).CreateInput();
-        this.mockKeyboard.Received(1).KeyDown += Arg.Any<Action<IKeyboard, Key, int>>();
-        this.mockKeyboard.Received(1).KeyUp += Arg.Any<Action<IKeyboard, Key, int>>();
-        sut.TotalDevices.ShouldBe(1);
+        this.mockKeyboard.Received(1).KeyDown += Arg.Any<Action<ISilkKeyboard, Key, int>>();
+        this.mockKeyboard.Received(1).KeyUp += Arg.Any<Action<ISilkKeyboard, Key, int>>();
     }
 
     [Fact]
@@ -333,18 +223,14 @@ public class KeyboardTests
         // Arrange
         var sut = CreateSystemUnderTest();
         this.initSubscription.OnReceive();
-        this.mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
+        this.mockKeyboard.KeyDown += Raise.Event<Action<ISilkKeyboard, Key, int>>(this.mockKeyboard, Key.A, 0);
 
         // Act
         this.shutDownSubscription.OnReceive();
 
         // Assert
-        this.mockKeyboard.Received(1).KeyDown -= Arg.Any<Action<IKeyboard, Key, int>>();
-        this.mockKeyboard.Received(1).KeyUp -= Arg.Any<Action<IKeyboard, Key, int>>();
-        sut.TotalDevices.ShouldBe(0);
-        sut.DeviceIdsAndNames.ShouldBeEmpty();
-        sut.GetDeviceName(0).ShouldBeEmpty();
-        sut.GetPrimaryState().IsKeyUp(KeyCode.A).ShouldBeTrue();
+        this.mockKeyboard.Received(1).KeyDown -= Arg.Any<Action<ISilkKeyboard, Key, int>>();
+        this.mockKeyboard.Received(1).KeyUp -= Arg.Any<Action<ISilkKeyboard, Key, int>>();
     }
 
     [Fact]
@@ -358,7 +244,6 @@ public class KeyboardTests
 
         // Assert
         Should.NotThrow(act);
-        sut.TotalDevices.ShouldBe(0);
     }
     #endregion
 

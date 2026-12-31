@@ -15,7 +15,7 @@ public sealed class DropDownItem : Control
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private IFont? font;
     private RectShape background;
     private MouseState prevMouseState;
@@ -60,7 +60,7 @@ public sealed class DropDownItem : Control
 
     public override void Update()
     {
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
 
         var screenPos = Position.ToWorld(Width, Height);
 
@@ -70,10 +70,10 @@ public sealed class DropDownItem : Control
             Color = BackgroundColor,
             Width = Width,
             Height = Height,
-            IsSolid = true
+            IsSolid = true,
         };
 
-        var mousePos = this.mouse.GetPrimaryState().GetPosition().ToVector2();
+        var mousePos = this.mouse.GetState().GetPosition().ToVector2();
         var isMouseOver = this.background.Contains(mousePos);
 
         if (isMouseOver)

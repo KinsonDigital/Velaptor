@@ -23,7 +23,7 @@ using VelUpdatable = Velaptor.IUpdatable;
 public class NonAnimatedGraphicsScene : SceneBase
 {
     private const int WindowPadding = 100;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
@@ -94,7 +94,7 @@ public class NonAnimatedGraphicsScene : SceneBase
     /// <inheritdoc cref="VelUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         if (currentKeyState.IsKeyUp(KeyCode.Right) && this.prevKeyState.IsKeyDown(KeyCode.Right))
         {

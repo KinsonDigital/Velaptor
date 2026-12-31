@@ -83,7 +83,7 @@ public class KeyboardBenchmarks
     public void IsRightShiftKeyDown() => this.keyboardState.IsRightShiftKeyDown();
 
     [Benchmark(Description = $"{nameof(Keyboard)}.{nameof(Keyboard.GetState)}")]
-    public void GetState() => this.keyboard.GetPrimaryState();
+    public void GetState() => this.keyboard.GetState();
 
     /// <summary>
     /// Sets up the keyboard state object for analysis.

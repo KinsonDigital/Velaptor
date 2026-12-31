@@ -25,7 +25,7 @@ public class AnimatedGraphicsScene : SceneBase
     private readonly ITextureRenderer textureRenderer;
     private readonly BackgroundManager backgroundManager;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly Container conMain;
     private IAtlasData? mainAtlas;
     private AtlasSubTextureData[]? frames;
@@ -196,7 +196,7 @@ public class AnimatedGraphicsScene : SceneBase
 
     private void ProcessInput()
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         if (currentKeyState.IsKeyUp(KeyCode.Right) && this.prevKeyState.IsKeyDown(KeyCode.Right))
         {

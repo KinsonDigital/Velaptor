@@ -18,8 +18,6 @@ using Silk.NET.Maths;
 using Silk.NET.Windowing;
 using Velaptor;
 using Velaptor.Factories;
-using Velaptor.Input;
-using Velaptor.Input.Exceptions;
 using Velaptor.NativeInterop.GLFW;
 using Velaptor.ReactableData;
 using Velaptor.Scene;
@@ -27,7 +25,7 @@ using Velaptor.Services;
 using Velaptor.Telemetry;
 using Velaptor.WebGpu;
 using Xunit;
-using SilkMouseButton = Silk.NET.Input.MouseButton;
+using ISilkKeyboard = Silk.NET.Input.IKeyboard;
 using SilkWindowBorder = Silk.NET.Windowing.WindowBorder;
 using VelaptorWindowBorder = Velaptor.WindowBorder;
 
@@ -686,7 +684,7 @@ public class WgpuWindowTests
     public void InternalInit_WhenInvoked_InitializesWindow()
     {
         // Arrange
-        (IInputContext mockInputContext, IKeyboard mockKeyboard, IMouse mockMouse) = MockInputContext();
+        (IInputContext mockInputContext, ISilkKeyboard mockKeyboard, IMouse mockMouse) = MockInputContext();
 
         var winResizeInvoked = false;
         var expectedViewPortSize = new ViewPortSizeData { Width = 111, Height = 222 };
@@ -874,14 +872,14 @@ public class WgpuWindowTests
     /// Mocks the input context with a single keyboard and mouse.
     /// </summary>
     /// <returns>The mocked input, keyboard, and mouse objects.</returns>
-    private (IInputContext InputContext, IKeyboard Keyboard, IMouse Mouse) MockInputContext()
+    private (IInputContext InputContext, ISilkKeyboard Keyboard, IMouse Mouse) MockInputContext()
     {
         var mockInputContext = Substitute.For<IInputContext>();
 
-        var mockKeyboard = Substitute.For<IKeyboard>();
+        var mockKeyboard = Substitute.For<ISilkKeyboard>();
         var mockMouse = Substitute.For<IMouse>();
 
-        var keyboards = new List<IKeyboard>([mockKeyboard]);
+        var keyboards = new List<ISilkKeyboard>([mockKeyboard]);
         var mice = new List<IMouse>([mockMouse]);
 
         mockInputContext.Keyboards.Returns(keyboards);

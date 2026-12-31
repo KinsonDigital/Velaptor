@@ -13,7 +13,7 @@ public sealed class Button : Control
 {
     private readonly IDisposable subscription;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Label label;
     private RectShape face;
     private MouseState prevMouseState;
@@ -87,7 +87,7 @@ public sealed class Button : Control
             IsSolid = true,
         };
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
         var mousePos = currentMouseState.GetPosition().ToVector2();
         var mousePosVector = new Vector2(mousePos.X, mousePos.Y);
         var mouseIsOver = this.face.Contains(mousePosVector);

@@ -26,7 +26,7 @@ public abstract class Window : IWindow
 {
     private readonly IWindow nativeWindow;
     private readonly IBatcher batcher;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly IContentManager contentManager;
     private readonly ITextRenderer textRenderer;
     private readonly Dictionary<decimal, (string text, SizeF size)> fpsCache = new();
@@ -45,7 +45,7 @@ public abstract class Window : IWindow
         this.batcher = IoC.Container.GetInstance<IBatcher>();
         this.contentManager = IoC.Container.GetInstance<IContentManager>();
         this.textRenderer = IoC.Container.GetInstance<ITextRenderer>();
-        this.keyboard = IoC.Container.GetInstance<IAppInput<KeyboardState>>();
+        this.keyboard = IoC.Container.GetInstance<IKeyboard>();
 
         // Eagerly create the render coordinator and batch manager so they subscribe
         // to their reactables BEFORE the window fires GLInitializedId.
@@ -75,7 +75,7 @@ public abstract class Window : IWindow
         IBatcher batcher,
         IContentManager contentManager,
         ITextRenderer textRenderer,
-        IAppInput<KeyboardState> keyboard)
+        IKeyboard keyboard)
     {
         ArgumentNullException.ThrowIfNull(window);
         ArgumentNullException.ThrowIfNull(batcher);
@@ -302,7 +302,7 @@ public abstract class Window : IWindow
     /// </summary>
     private void ProcessInput()
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         var currentKeysUp = !currentKeyState.AnyCtrlKeysDown() || !currentKeyState.AnyAltKeysDown() ||
                             !currentKeyState.AnyShiftKeysDown() || currentKeyState.IsKeyUp(KeyCode.S);

@@ -24,7 +24,7 @@ using VelUpdatable = Velaptor.IUpdatable;
 /// </summary>
 public class GameControllerScene : SceneBase
 {
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly IGameController gameController;
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblInstructions;
@@ -560,7 +560,7 @@ public class GameControllerScene : SceneBase
 
     private void ProcessKeyboardInput()
     {
-        var currentKeyState = this.keyboard.GetPrimaryState();
+        var currentKeyState = this.keyboard.GetState();
 
         if (currentKeyState.IsKeyUp(KeyCode.Enter) && this.prevKeyState.IsKeyDown(KeyCode.Enter))
         {

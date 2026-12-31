@@ -25,7 +25,7 @@ public class LayeredTextRenderingScene : SceneBase
     private const float Speed = 100f;
     private const RenderLayer OrangeLayer = RenderLayer.Two;
     private const RenderLayer BlueLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState>? keyboard;
+    private readonly IKeyboard? keyboard;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
     private ITextRenderer? textRenderer;
@@ -108,7 +108,7 @@ public class LayeredTextRenderingScene : SceneBase
     /// <inheritdoc cref="IUpdatable.Update"/>
     public override void Update(FrameTime frameTime)
     {
-        this.currentKeyState = this.keyboard.GetPrimaryState();
+        this.currentKeyState = this.keyboard.GetState();
 
         UpdateWhiteBoxLayer();
         UpdateBoxStateText();

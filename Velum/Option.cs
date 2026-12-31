@@ -19,7 +19,7 @@ public sealed class Option : Control
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Color optionColor = Color.FromArgb(255, 89, 149, 224);
     private readonly IDisposable subscription;
     private readonly string text = "Option";
@@ -103,7 +103,7 @@ public sealed class Option : Control
             return;
         }
 
-        var currentMouseState = this.mouse.GetPrimaryState();
+        var currentMouseState = this.mouse.GetState();
 
         var screenPos = Position.ToWorld(BoxWidthHeight, BoxWidthHeight);
 

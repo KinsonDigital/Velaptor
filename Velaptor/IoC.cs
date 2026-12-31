@@ -174,8 +174,8 @@ internal static class IoC
     /// </summary>
     private static void SetupInput()
     {
-        IoCContainer.Register<IAppInput<KeyboardState>, Keyboard>(Lifestyle.Singleton);
-        IoCContainer.Register<IAppInput<MouseState>, Mouse>(Lifestyle.Singleton);
+        IoCContainer.Register<IKeyboard, Keyboard>(Lifestyle.Singleton);
+        IoCContainer.Register<IMouse, Mouse>(Lifestyle.Singleton);
         IoCContainer.Register<IGameController, GameController>(Lifestyle.Singleton);
     }
 

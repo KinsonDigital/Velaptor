@@ -9,25 +9,18 @@ using System.Collections.Frozen;
 using Carbonate;
 using Silk.NET.Input;
 using Velaptor.Factories;
-
-/*
-    TODO: Types/files to remove
-    1. KeyboardDataService
-    2. IKeyboardDataService
-    3. KeyboardKeyStateData
-    4. PushNotifications.KeyboardStateChangedId
-    5. ReactableFactory.CreateKeyboardReactable
-*/
+using ISilkKeyboard = Silk.NET.Input.IKeyboard;
+using IVKeyboard = IKeyboard;
 
 /// <summary>
-/// Provides functionality for the keyboard.
+/// <inheritdoc/>
 /// </summary>
-internal sealed class Keyboard : IAppInput<KeyboardState>
+internal sealed class Keyboard : IVKeyboard
 {
     private readonly INativeInputFactory inputFactory;
     private readonly IDisposable initUnsubscriber;
     private readonly IDisposable shutDownUnsubscriber;
-    private IKeyboard? keyboard;
+    private ISilkKeyboard? keyboard;
     private KeyboardState currentState;
 
     /// <summary>
@@ -56,29 +49,7 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
     }
 
     /// <inheritdoc/>
-    public int TotalDevices => this.keyboard is null ? 0 : 1;
-
-    /// <inheritdoc/>
-    public FrozenSet<(int Id, string Name)> DeviceIdsAndNames { get; internal set; } = [];
-
-    /// <inheritdoc/>
-    public string GetDeviceName(int id) => id == 0 && this.keyboard is not null
-        ? this.keyboard.Name
-        : string.Empty;
-
-    /// <inheritdoc/>
-    public KeyboardState GetPrimaryState() => this.currentState;
-
-    /// <inheritdoc/>
-    public KeyboardState GetState(int id)
-    {
-        if (id != 0)
-        {
-            return default;
-        }
-
-        return this.currentState;
-    }
+    public KeyboardState GetState() => this.currentState;
 
     /// <summary>
     /// Subscribes to the primary keyboard's key events.
@@ -95,20 +66,18 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
         this.keyboard = inputContext.Keyboards[0];
         this.keyboard.KeyDown += KeyboardInput_KeyDown;
         this.keyboard.KeyUp += KeyboardInput_KeyUp;
-
-        DeviceIdsAndNames = new (int, string)[1] { (0, this.keyboard.Name) }.ToFrozenSet();
     }
 
     /// <summary>
     /// Invoked when a keyboard key transitions to the down position.
     /// </summary>
-    private void KeyboardInput_KeyDown(IKeyboard keyboard, Key key, int arg3) =>
+    private void KeyboardInput_KeyDown(ISilkKeyboard keyboard, Key key, int arg3) =>
         this.currentState.SetKeyState((KeyCode)key, true);
 
     /// <summary>
     /// Invoked when a keyboard key transitions to the up position.
     /// </summary>
-    private void KeyboardInput_KeyUp(IKeyboard keyboard, Key key, int arg3) =>
+    private void KeyboardInput_KeyUp(ISilkKeyboard keyboard, Key key, int arg3) =>
         this.currentState.SetKeyState((KeyCode)key, false);
 
     /// <summary>
@@ -125,6 +94,5 @@ internal sealed class Keyboard : IAppInput<KeyboardState>
         this.keyboard.KeyUp -= KeyboardInput_KeyUp;
         this.keyboard = null;
         this.currentState = default;
-        DeviceIdsAndNames = [];
     }
 }

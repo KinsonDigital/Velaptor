@@ -20,13 +20,13 @@ public static class HardwareFactory
     /// Gets a keyboard object.
     /// </summary>
     /// <returns>The keyboard singleton object.</returns>
-    public static IAppInput<KeyboardState> GetKeyboard() => IoC.Container.GetInstance<IAppInput<KeyboardState>>();
+    public static IKeyboard GetKeyboard() => IoC.Container.GetInstance<IKeyboard>();
 
     /// <summary>
     /// Gets a mouse object.
     /// </summary>
     /// <returns>The keyboard singleton object.</returns>
-    public static IAppInput<MouseState> GetMouse() => IoC.Container.GetInstance<IAppInput<MouseState>>();
+    public static IMouse GetMouse() => IoC.Container.GetInstance<IMouse>();
 
     /// <summary>
     /// Gets a game controller object.
