@@ -1723,7 +1723,7 @@ public class GameControllerTests
             .Select(c => (string)c.GetArguments()[0]!)
             .ToList();
 
-        calls.Count.ShouldBe(753);
+        calls.Count.ShouldBe(766);
         calls.ShouldAllBe(l => l.Contains("platform:Linux"));
 
         // one known Linux mapping
@@ -1734,8 +1734,8 @@ public class GameControllerTests
         calls.ShouldNotContain(l => l.Contains("platform:iOS"));
 
         this.mockLoggingService.Received(1).Warning("A controller mapping item is malformed which cannot be parsed.");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Added: 750");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Updated: 1");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Added: 763");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Updated: 1");
     }
 
     [Fact]
@@ -1764,14 +1764,14 @@ public class GameControllerTests
         // Assert
         this.mockSdlInvoker.Received(1).Init();
         this.mockResourceLoaderService.Received(1).LoadResource("game-controller-db.txt");
-        this.mockSdlInvoker.Received(872).GameControllerAddMapping(Arg.Any<string>());
+        this.mockSdlInvoker.Received(877).GameControllerAddMapping(Arg.Any<string>());
 
         var calls = this.mockSdlInvoker.ReceivedCalls()
             .Where(c => c.GetMethodInfo().Name == nameof(ISdlInvoker.GameControllerAddMapping))
             .Select(c => (string)c.GetArguments()[0]!)
             .ToList();
 
-        calls.Count.ShouldBe(872);
+        calls.Count.ShouldBe(877);
         calls.ShouldAllBe(l => l.Contains("platform:Windows"));
 
         // one known Linux mapping
@@ -1782,8 +1782,8 @@ public class GameControllerTests
         calls.ShouldNotContain(l => l.Contains("platform:iOS"));
 
         this.mockLoggingService.Received(1).Warning("A controller mapping item is malformed which cannot be parsed.");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Added: 871");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Updated: 0");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Added: 876");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Updated: 0");
     }
 
     [Fact]
@@ -1818,7 +1818,7 @@ public class GameControllerTests
             .Select(c => (string)c.GetArguments()[0]!)
             .ToList();
 
-        calls.Count.ShouldBe(328);
+        calls.Count.ShouldBe(337);
         calls.ShouldAllBe(l => l.Contains("platform:Mac OS X"));
 
         // one known Linux mapping
@@ -1829,8 +1829,8 @@ public class GameControllerTests
         calls.ShouldNotContain(l => l.Contains("platform:iOS"));
 
         this.mockLoggingService.Received(1).Warning("A controller mapping item is malformed which cannot be parsed.");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Added: 327");
-        this.mockLoggingService.Received(1).DebugWriteLine($"Total Mappings Updated: 0");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Added: 336");
+        this.mockLoggingService.Received(1).DebugWriteLine($"Total Game Controller Mappings Updated: 0");
     }
 
     [Fact]

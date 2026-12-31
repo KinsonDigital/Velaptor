@@ -680,8 +680,8 @@ internal sealed class GameController : IGameController
             }
         }
 
-        this.loggingService.DebugWriteLine($"Total Mappings Added: {totalMappingsAdded}");
-        this.loggingService.DebugWriteLine($"Total Mappings Updated: {totalMappingsUpdated}");
+        this.loggingService.DebugWriteLine($"Total Game Controller Mappings Added: {totalMappingsAdded}");
+        this.loggingService.DebugWriteLine($"Total Game Controller Mappings Updated: {totalMappingsUpdated}");
     }
 
     /// <summary>
