@@ -165,19 +165,7 @@ internal sealed class GameController : IGameController
     public FrozenSet<(int Id, string Name)> DeviceIdsAndNames { get; private set; } = [];
 
     /// <inheritdoc/>
-    public string GetDeviceName(int id)
-    {
-        var exists = DeviceIdsAndNames.Any(d => d.Id == id);
-
-        if (exists)
-        {
-            var (_, name) = DeviceIdsAndNames.FirstOrDefault(d => d.Id == id);
-
-            return name;
-        }
-
-        return string.Empty;
-    }
+    public string GetDeviceName(int id) => this.devices.TryGetValue(id, out var device) ? device.Name : string.Empty;
 
     /// <inheritdoc/>
     public GameControllerState GetPrimaryState() => GetState(this.primaryDeviceId);
@@ -361,13 +349,9 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleLight(float intensity, uint durationMs)
     {
-        var device = this.devices
-            .Where(d => d.Key == this.primaryDeviceId && d.Value.Enabled)
-            .Select(d => (int?)d.Key).FirstOrDefault();
-
-        if (device is not null)
+        if (this.devices.TryGetValue(this.primaryDeviceId, out var device) && device.Enabled)
         {
-            RumbleLight(device.Value, intensity, durationMs);
+            RumbleLight(this.primaryDeviceId, intensity, durationMs);
         }
     }
 
@@ -377,17 +361,12 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleLight(int id, float intensity, uint durationMs)
     {
-        if (this.devices.Count <= 0 || !this.devices.Any(d => d.Key == id))
+        if (!this.devices.TryGetValue(id, out var device))
         {
             return;
         }
 
-        if (!this.devices[id].Enabled)
-        {
-            return;
-        }
-
-        if (!this.devices[id].HasRumble)
+        if (!device.Enabled || !device.HasRumble)
         {
             return;
         }
@@ -413,13 +392,9 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleHeavy(float intensity, uint durationMs)
     {
-        var device = this.devices
-            .Where(d => d.Key == this.primaryDeviceId && d.Value.Enabled)
-            .Select(d => (int?)d.Key).FirstOrDefault();
-
-        if (device is not null)
+        if (this.devices.TryGetValue(this.primaryDeviceId, out var device) && device.Enabled)
         {
-            RumbleHeavy(device.Value, intensity, durationMs);
+            RumbleHeavy(this.primaryDeviceId, intensity, durationMs);
         }
     }
 
@@ -429,17 +404,12 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleHeavy(int id, float intensity, uint durationMs)
     {
-        if (this.devices.Count <= 0 || !this.devices.Any(d => d.Key == id))
+        if (!this.devices.TryGetValue(id, out var device))
         {
             return;
         }
 
-        if (!this.devices[id].Enabled)
-        {
-            return;
-        }
-
-        if (!this.devices[id].HasRumble)
+        if (!device.Enabled || !device.HasRumble)
         {
             return;
         }
