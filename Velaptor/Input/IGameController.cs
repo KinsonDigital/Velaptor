@@ -87,10 +87,13 @@ public interface IGameController
     void DisableSensors(int id);
 
     /// <summary>
-    /// Turns on the light rumble for the first detected controller, at the given <paramref name="intensity"/>.
+    /// Turns on the light rumble for the primary controller, at the given <paramref name="intensity"/>.
     /// </summary>
     /// <param name="intensity">The intensity from <c>0%</c> to <c>100%</c>.</param>
     /// <remarks>
+    ///     <para>
+    ///         The primary controller is always the first controller connected.
+    ///     </para>
     ///     <para>
     ///         An <paramref name="intensity"/> less than 0 will be used as 0 and greater then 100 will be used as 100.
     ///     </para>
@@ -101,12 +104,15 @@ public interface IGameController
     void RumbleLight(float intensity);
 
     /// <summary>
-    /// Turns on the light rumble for the first detected controller, at the given <paramref name="intensity"/>,
+    /// Turns on the light rumble for the primary controller, at the given <paramref name="intensity"/>,
     /// for the given <paramref name="durationMs"/>.
     /// </summary>
     /// <param name="intensity">The intensity from <c>0%</c> to <c>100%</c>.</param>
     /// <param name="durationMs">The duration in milliseconds.</param>
     /// <remarks>
+    ///     <para>
+    ///         The primary controller is always the first controller connected.
+    ///     </para>
     ///     <para>
     ///         An <paramref name="intensity"/> less than 0 will be used as 0 and greater then 100 will be used as 100.
     ///     </para>
@@ -140,10 +146,13 @@ public interface IGameController
     void RumbleLight(int id, float intensity, uint durationMs);
 
     /// <summary>
-    /// Turns on the heavy rumble for the first detected controller, at the given <paramref name="intensity"/>.
+    /// Turns on the heavy rumble for the primary controller, at the given <paramref name="intensity"/>.
     /// </summary>
     /// <param name="intensity">The intensity from <c>0%</c> to <c>100%</c>.</param>
     /// <remarks>
+    ///     <para>
+    ///         The primary controller is always the first controller connected.
+    ///     </para>
     ///     <para>
     ///         An <paramref name="intensity"/> less than 0 will be used as 0 and greater then 100 will be used as 100.
     ///     </para>
@@ -154,12 +163,15 @@ public interface IGameController
     void RumbleHeavy(float intensity);
 
     /// <summary>
-    /// Turns on the heavy rumble for the first detected controller, at the given <paramref name="intensity"/>,
+    /// Turns on the heavy rumble for the primary controller, at the given <paramref name="intensity"/>,
     /// for the given <paramref name="durationMs"/>.
     /// </summary>
     /// <param name="intensity">The intensity from <c>0%</c> to <c>100%</c>.</param>
     /// <param name="durationMs">The duration in milliseconds.</param>
     /// <remarks>
+    ///     <para>
+    ///         The primary controller is always the first controller connected.
+    ///     </para>
     ///     <para>
     ///         An <paramref name="intensity"/> less than 0 will be used as 0 and greater then 100 will be used as 100.
     ///     </para>

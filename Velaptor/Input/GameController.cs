@@ -361,11 +361,13 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleLight(float intensity, uint durationMs)
     {
-        var firstEnabledDevice = this.devices.Where(d => d.Value.Enabled).Select(d => (int?)d.Key).FirstOrDefault();
+        var device = this.devices
+            .Where(d => d.Key == this.primaryDeviceId && d.Value.Enabled)
+            .Select(d => (int?)d.Key).FirstOrDefault();
 
-        if (firstEnabledDevice is not null)
+        if (device is not null)
         {
-            RumbleLight(firstEnabledDevice.Value, intensity, durationMs);
+            RumbleLight(device.Value, intensity, durationMs);
         }
     }
 
@@ -411,11 +413,13 @@ internal sealed class GameController : IGameController
     /// <inheritdoc/>
     public void RumbleHeavy(float intensity, uint durationMs)
     {
-        var firstEnabledDevice = this.devices.Where(d => d.Value.Enabled).Select(d => (int?)d.Key).FirstOrDefault();
+        var device = this.devices
+            .Where(d => d.Key == this.primaryDeviceId && d.Value.Enabled)
+            .Select(d => (int?)d.Key).FirstOrDefault();
 
-        if (firstEnabledDevice is not null)
+        if (device is not null)
         {
-            RumbleHeavy(firstEnabledDevice.Value, intensity, durationMs);
+            RumbleHeavy(device.Value, intensity, durationMs);
         }
     }
 
