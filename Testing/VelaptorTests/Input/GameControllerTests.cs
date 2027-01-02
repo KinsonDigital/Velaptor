@@ -1643,6 +1643,110 @@ public class GameControllerTests
         this.mockSdlInvoker.Received(1).GameControllerRumble(DEVICEPTR1, 49151, 0, 0);
         this.mockSdlInvoker.Received(1).GameControllerRumble(DEVICEPTR1, 0, 0, 0);
     }
+
+    [Fact]
+    public void StopLightRumble_WithNoIdAndNoDevices_DoesNotAttemptToStopRumble()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+
+        // NOTE: Did not call 'this.updateSubscription.OnReceive()' to make sure no devices exist for the test
+
+        // Act
+        sut.StopLightRumble();
+
+        // Assert
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(Arg.Any<nint>(), Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
+
+    [Fact]
+    public void StopLightRumble_WithNoIdAndNoEnabledDevices_DoesNotAttemptToStopRumble()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+        this.updateSubscription.OnReceive();
+        sut.SetEnableState(DEVICEINSTANCEID1, false);
+        sut.SetEnableState(DEVICEINSTANCEID2, false);
+        this.mockSdlInvoker.ClearReceivedCalls();
+
+        // Act
+        sut.StopLightRumble();
+
+        // Assert
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(Arg.Any<nint>(), Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
+
+    [Fact]
+    public void StopLightRumble_WithNoIdWhenInvoked_StopsLightRumbleOnPrimaryDevice()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+        this.updateSubscription.OnReceive();
+
+        // Start both rumbles so we can test that the heavy value is preserved and the primary device is used
+        sut.RumbleLight(50f);
+        sut.RumbleHeavy(62f);
+        this.mockSdlInvoker.ClearReceivedCalls();
+
+        // Act
+        sut.StopLightRumble();
+
+        // Assert
+        this.mockSdlInvoker.Received(1).GameControllerRumble(DEVICEPTR1, 40631, 0, 0);
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(DEVICEPTR2, Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
+
+    [Fact]
+    public void StopHeavyRumble_WithNoIdAndNoDevices_DoesNotAttemptToStopRumble()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+
+        // NOTE: Did not call 'this.updateSubscription.OnReceive()' to make sure no devices exist for the test
+
+        // Act
+        sut.StopHeavyRumble();
+
+        // Assert
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(Arg.Any<nint>(), Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
+
+    [Fact]
+    public void StopHeavyRumble_WithNoIdAndNoEnabledDevices_DoesNotAttemptToStopRumble()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+        this.updateSubscription.OnReceive();
+        sut.SetEnableState(DEVICEINSTANCEID1, false);
+        sut.SetEnableState(DEVICEINSTANCEID2, false);
+        this.mockSdlInvoker.ClearReceivedCalls();
+
+        // Act
+        sut.StopHeavyRumble();
+
+        // Assert
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(Arg.Any<nint>(), Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
+
+    [Fact]
+    public void StopHeavyRumble_WithNoIdWhenInvoked_StopsHeavyRumbleOnPrimaryDevice()
+    {
+        // Arrange
+        var sut = CreateSystemUnderTest();
+        this.updateSubscription.OnReceive();
+
+        // Start both rumbles so we can test that the light value is preserved and the primary device is used
+        sut.RumbleLight(62f);
+        sut.RumbleHeavy(50f);
+        this.mockSdlInvoker.ClearReceivedCalls();
+
+        // Act
+        sut.StopHeavyRumble();
+
+        // Assert
+        this.mockSdlInvoker.Received(1).GameControllerRumble(DEVICEPTR1, 0, 40631, 0);
+        this.mockSdlInvoker.DidNotReceive().GameControllerRumble(DEVICEPTR2, Arg.Any<ushort>(), Arg.Any<ushort>(), Arg.Any<uint>());
+    }
     #endregion
 
     #region Reactable Tests

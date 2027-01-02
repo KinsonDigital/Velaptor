@@ -205,13 +205,25 @@ public interface IGameController
     void RumbleHeavy(int id, float intensity, uint durationMs);
 
     /// <summary>
-    /// Stops light rumble for a controller that matches the given <paramref name="id"/>.
+    /// Stops the light rumble for the primary controller.
+    /// </summary>
+    /// <remarks>The primary controller is always the first controller connected.</remarks>
+    void StopLightRumble();
+
+    /// <summary>
+    /// Stops the light rumble for a controller that matches the given <paramref name="id"/>.
     /// </summary>
     /// <param name="id">The ID of the controller.</param>
     void StopLightRumble(int id);
 
     /// <summary>
-    /// Stops heavy rumble for a controller that matches the given <paramref name="id"/>.
+    /// Stops the heavy rumble for the primary controller.
+    /// </summary>
+    /// <remarks>The primary controller is always the first controller connected.</remarks>
+    void StopHeavyRumble();
+
+    /// <summary>
+    /// Stops the heavy rumble for a controller that matches the given <paramref name="id"/>.
     /// </summary>
     /// <param name="id">The ID of the controller.</param>
     void StopHeavyRumble(int id);

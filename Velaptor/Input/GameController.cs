@@ -430,6 +430,15 @@ internal sealed class GameController : IGameController
     }
 
     /// <inheritdoc/>
+    public void StopLightRumble()
+    {
+        if (this.devices.TryGetValue(this.primaryDeviceId, out var device) && device.Enabled)
+        {
+            StopLightRumble(this.primaryDeviceId);
+        }
+    }
+
+    /// <inheritdoc/>
     public void StopLightRumble(int id)
     {
         if (this.devices.Count <= 0)
@@ -458,6 +467,15 @@ internal sealed class GameController : IGameController
         var heavyIntensity = ToRumbleRaw(intensities.HeavyRumbleIntensity);
 
         this.sdlInvoker.GameControllerRumble(device.DevicePtr, heavyIntensity, 0, 0);
+    }
+
+    /// <inheritdoc/>
+    public void StopHeavyRumble()
+    {
+        if (this.devices.TryGetValue(this.primaryDeviceId, out var device) && device.Enabled)
+        {
+            StopHeavyRumble(this.primaryDeviceId);
+        }
     }
 
     /// <inheritdoc/>
@@ -1109,6 +1127,9 @@ internal sealed class GameController : IGameController
         }
     }
 
+    /// <summary>
+    /// Processes various controller events such as connecting and removing devices.
+    /// </summary>
     private void ProcessControllerEvents()
     {
         Event ev = default;
