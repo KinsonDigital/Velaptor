@@ -8,7 +8,6 @@ using System;
 using System.ComponentModel;
 using System.Numerics;
 using System.Text;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Factories;
@@ -16,6 +15,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>
@@ -27,11 +27,11 @@ public class LayeredTextureRenderingScene : SceneBase
     private const float Speed = 200f;
     private const RenderLayer OrangeLayer = RenderLayer.Two;
     private const RenderLayer BlueLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
-    private readonly StringBuilder boxStateText = new (string.Empty);
+    private readonly StringBuilder boxStateText = new(string.Empty);
     private readonly Label lblInstructions;
     private readonly Label lblBoxState;
     private IAtlasData? atlas;

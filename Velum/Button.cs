@@ -13,7 +13,7 @@ public sealed class Button : Control
 {
     private readonly IDisposable subscription;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Label label;
     private RectShape face;
     private MouseState prevMouseState;

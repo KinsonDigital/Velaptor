@@ -2,39 +2,47 @@
 // Copyright (c) KinsonDigital. All rights reserved.
 // </copyright>
 
+/*
+ * RESOURCES:
+ * https://webgpu.org/
+ * https://wgpu.rs/
+ * https://github.com/gfx-rs/wgpu
+ */
+
 namespace Velaptor.NativeInterop.WebGpu;
 
+using System;
 using System.Diagnostics.CodeAnalysis;
 using Handles;
-using Structures;
 using Silk.NET.Core;
 using Silk.NET.Core.Native;
 using Silk.NET.WebGPU;
 using Silk.NET.Windowing;
+using Structures;
 using WebGpuBuffer = Silk.NET.WebGPU.Buffer;
 
 /// <summary>
-/// Invokes WebGPU calls.
+/// Invokes WebGPU functions.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "Cannot test it due to direct interaction with the Silk.NET library.")]
 [SuppressMessage("csharpsquid|Unsafe code blocks should not be used", "S6640", Justification = "Intentional")]
 [SuppressMessage("csharpsquid|SafeHandle.DangerousGetHandle should not be called", "S3869", Justification = "Intentional")]
 internal sealed class WgpuInvoker : IWgpuInvoker
 {
+    private readonly WebGPU wgpu;
+    private int isDisposed;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="WgpuInvoker"/> class.
     /// </summary>
-    public WgpuInvoker() => Wgpu = WebGPU.GetApi();
-
-    /// <inheritdoc/>
-    public WebGPU Wgpu { get; }
+    public WgpuInvoker() => this.wgpu = WebGPU.GetApi();
 
     /// <inheritdoc/>
     public SafeInstanceHandle CreateInstance(in InstanceDescriptor descriptor)
     {
         unsafe
         {
-            var pointer = Wgpu.CreateInstance(in descriptor);
+            var pointer = this.wgpu.CreateInstance(in descriptor);
             return new SafeInstanceHandle(this, (nint)pointer);
         }
     }
@@ -44,7 +52,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.InstanceRelease((Instance*)instance);
+            this.wgpu.InstanceRelease((Instance*)instance);
         }
     }
 
@@ -54,7 +62,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         unsafe
         {
             var opts = new RequestAdapterOptions { CompatibleSurface = (Surface*)surface.DangerousGetHandle(), };
-            Wgpu.InstanceRequestAdapter((Instance*)instance.DangerousGetHandle(),
+            this.wgpu.InstanceRequestAdapter((Instance*)instance.DangerousGetHandle(),
                 in opts,
                 new PfnRequestAdapterCallback((status, a, msg, _) => callback(status, (nint)a, (nint)msg, nint.Zero)),
                 null);
@@ -68,7 +76,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         {
             fixed (SupportedLimits* pLimits = &limits)
             {
-                return Wgpu.AdapterGetLimits((Adapter*)adapter.DangerousGetHandle(), pLimits);
+                return this.wgpu.AdapterGetLimits((Adapter*)adapter.DangerousGetHandle(), pLimits);
             }
         }
     }
@@ -78,7 +86,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.AdapterRequestDevice((Adapter*)adapter.DangerousGetHandle(),
+            this.wgpu.AdapterRequestDevice((Adapter*)adapter.DangerousGetHandle(),
                 in descriptor,
                 new PfnRequestDeviceCallback((status, d, msg, _) => callback(status, (nint)d, (nint)msg, nint.Zero)),
                 null);
@@ -90,7 +98,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.DeviceSetUncapturedErrorCallback((Device*)device.DangerousGetHandle(),
+            this.wgpu.DeviceSetUncapturedErrorCallback((Device*)device.DangerousGetHandle(),
                 new PfnErrorCallback((type, msg, _) => callback(type, (nint)msg, nint.Zero)),
                 null);
         }
@@ -101,7 +109,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.DeviceGetQueue((Device*)device.DangerousGetHandle());
+            return (nint)this.wgpu.DeviceGetQueue((Device*)device.DangerousGetHandle());
         }
     }
 
@@ -110,22 +118,21 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.DeviceRelease((Device*)device);
+            this.wgpu.DeviceRelease((Device*)device);
         }
     }
 
     /// <summary>
     /// Creates a WebGPU surface from a window.
     /// </summary>
-    /// <param name="wgpu">A WebGPU instance.</param>
     /// <param name="window">The window representation.</param>
     /// <param name="instance">The handle to the instance.</param>
     /// <returns>A newly created Surface.</returns>
-    public nint CreateWebGpuSurface(WebGPU wgpu, IWindow window, SafeInstanceHandle instance)
+    public nint CreateWebGpuSurface(IWindow window, SafeInstanceHandle instance)
     {
         unsafe
         {
-            return (nint)window.CreateWebGPUSurface(wgpu, (Instance*)instance.DangerousGetHandle());
+            return (nint)window.CreateWebGPUSurface(this.wgpu, (Instance*)instance.DangerousGetHandle());
         }
     }
 
@@ -134,7 +141,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.QueueRelease((Queue*)queue);
+            this.wgpu.QueueRelease((Queue*)queue);
         }
     }
 
@@ -146,10 +153,11 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         {
             var wgslDesc = new ShaderModuleWGSLDescriptor
             {
-                Chain = new ChainedStruct { SType = SType.ShaderModuleWgslDescriptor }, Code = (byte*)wgslPtr,
+                Chain = new ChainedStruct { SType = SType.ShaderModuleWgslDescriptor },
+                Code = (byte*)wgslPtr,
             };
             var moduleDesc = new ShaderModuleDescriptor { NextInChain = (ChainedStruct*)&wgslDesc, };
-            var moduleHandle = (nint)Wgpu.DeviceCreateShaderModule((Device*)device.DangerousGetHandle(), in moduleDesc);
+            var moduleHandle = (nint)this.wgpu.DeviceCreateShaderModule((Device*)device.DangerousGetHandle(), in moduleDesc);
 
             // DeviceCreateShaderModule copies the source internally, so the
             // temporary pointer is no longer needed after the module is created.
@@ -163,7 +171,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.ShaderModuleRelease((ShaderModule*)handle);
+            this.wgpu.ShaderModuleRelease((ShaderModule*)handle);
         }
     }
 
@@ -172,7 +180,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.AdapterRelease((Adapter*)adapter);
+            this.wgpu.AdapterRelease((Adapter*)adapter);
         }
     }
 
@@ -196,7 +204,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                 Height = height,
                 PresentMode = presentMode,
             };
-            Wgpu.SurfaceConfigure((Surface*)surface.DangerousGetHandle(), in config);
+            this.wgpu.SurfaceConfigure((Surface*)surface.DangerousGetHandle(), in config);
         }
     }
 
@@ -206,7 +214,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         unsafe
         {
             SurfaceTexture st = default;
-            Wgpu.SurfaceGetCurrentTexture((Surface*)surface.DangerousGetHandle(), &st);
+            this.wgpu.SurfaceGetCurrentTexture((Surface*)surface.DangerousGetHandle(), &st);
             return (nint)st.Texture;
         }
     }
@@ -217,7 +225,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         unsafe
         {
             SurfaceTexture st = default;
-            Wgpu.SurfaceGetCurrentTexture((Surface*)surface.DangerousGetHandle(), &st);
+            this.wgpu.SurfaceGetCurrentTexture((Surface*)surface.DangerousGetHandle(), &st);
             return new SafeSurfaceTextureHandle(this, (nint)st.Texture, st.Status);
         }
     }
@@ -227,7 +235,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.SurfaceUnconfigure((Surface*)surface);
+            this.wgpu.SurfaceUnconfigure((Surface*)surface);
         }
     }
 
@@ -236,7 +244,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.SurfaceRelease((Surface*)surface);
+            this.wgpu.SurfaceRelease((Surface*)surface);
         }
     }
 
@@ -245,7 +253,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return Wgpu.SurfaceGetPreferredFormat((Surface*)surface.DangerousGetHandle(), (Adapter*)adapter.DangerousGetHandle());
+            return this.wgpu.SurfaceGetPreferredFormat((Surface*)surface.DangerousGetHandle(), (Adapter*)adapter.DangerousGetHandle());
         }
     }
 
@@ -254,7 +262,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.TextureRelease((Texture*)texture);
+            this.wgpu.TextureRelease((Texture*)texture);
         }
     }
 
@@ -263,7 +271,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderSetPipeline((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
+            this.wgpu.RenderPassEncoderSetPipeline((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
                 (RenderPipeline*)pipeline.DangerousGetHandle());
         }
     }
@@ -277,7 +285,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             unsafe
             {
                 var desc = new PipelineLayoutDescriptor { Label = (byte*)labelPtr, BindGroupLayoutCount = 0, BindGroupLayouts = null, };
-                var handle = (nint)Wgpu.DeviceCreatePipelineLayout((Device*)device.DangerousGetHandle(), in desc);
+                var handle = (nint)this.wgpu.DeviceCreatePipelineLayout((Device*)device.DangerousGetHandle(), in desc);
                 return new SafePipelineLayoutHandle(this, handle);
             }
         }
@@ -311,9 +319,11 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                 {
                     var desc = new PipelineLayoutDescriptor
                     {
-                        Label = (byte*)labelPtr, BindGroupLayoutCount = (uint)bindGroupLayouts.Length, BindGroupLayouts = pLayouts,
+                        Label = (byte*)labelPtr,
+                        BindGroupLayoutCount = (uint)bindGroupLayouts.Length,
+                        BindGroupLayouts = pLayouts,
                     };
-                    var handle = (nint)Wgpu.DeviceCreatePipelineLayout((Device*)device.DangerousGetHandle(), in desc);
+                    var handle = (nint)this.wgpu.DeviceCreatePipelineLayout((Device*)device.DangerousGetHandle(), in desc);
                     return new SafePipelineLayoutHandle(this, handle);
                 }
             }
@@ -362,7 +372,9 @@ internal sealed class WgpuInvoker : IWgpuInvoker
 
                     var colorTarget = new ColorTargetState
                     {
-                        Format = fragTargets[0].Format, WriteMask = fragTargets[0].WriteMask, Blend = pBlend,
+                        Format = fragTargets[0].Format,
+                        WriteMask = fragTargets[0].WriteMask,
+                        Blend = pBlend,
                     };
 
                     var fragState = new FragmentState
@@ -391,7 +403,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                         DepthStencil = null,
                     };
 
-                    var handle = (nint)Wgpu.DeviceCreateRenderPipeline((Device*)device.DangerousGetHandle(), in nativeDesc);
+                    var handle = (nint)this.wgpu.DeviceCreateRenderPipeline((Device*)device.DangerousGetHandle(), in nativeDesc);
 
                     return new SafeRenderPipelineHandle(this, handle);
                 }
@@ -409,7 +421,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.PipelineLayoutRelease((PipelineLayout*)pipelineLayout);
+            this.wgpu.PipelineLayoutRelease((PipelineLayout*)pipelineLayout);
         }
     }
 
@@ -418,7 +430,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPipelineRelease((RenderPipeline*)pipeline);
+            this.wgpu.RenderPipelineRelease((RenderPipeline*)pipeline);
         }
     }
 
@@ -434,7 +446,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             entries[0] = new BindGroupEntry { Binding = 0, TextureView = (TextureView*)textureView.DangerousGetHandle(), };
             entries[1] = new BindGroupEntry { Binding = 1, Sampler = (Sampler*)sampler.DangerousGetHandle(), };
             var desc = new BindGroupDescriptor { Layout = (BindGroupLayout*)layout.DangerousGetHandle(), EntryCount = 2, Entries = entries, };
-            var handle = (nint)Wgpu.DeviceCreateBindGroup((Device*)device.DangerousGetHandle(), in desc);
+            var handle = (nint)this.wgpu.DeviceCreateBindGroup((Device*)device.DangerousGetHandle(), in desc);
             return new SafeBindGroupHandle(this, handle);
         }
     }
@@ -444,7 +456,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.BindGroupRelease((BindGroup*)bindGroup);
+            this.wgpu.BindGroupRelease((BindGroup*)bindGroup);
         }
     }
 
@@ -480,7 +492,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                     Entries = entries,
                 };
 
-                var handle = (nint)Wgpu.DeviceCreateBindGroup((Device*)device.DangerousGetHandle(), in desc);
+                var handle = (nint)this.wgpu.DeviceCreateBindGroup((Device*)device.DangerousGetHandle(), in desc);
 
                 return new SafeBindGroupHandle(this, handle);
             }
@@ -502,7 +514,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             fixed (BindGroupLayoutEntry* pEntries = entries)
             {
                 var desc = new BindGroupLayoutDescriptor { EntryCount = (uint)entries.Length, Entries = pEntries, };
-                var handle = (nint)Wgpu.DeviceCreateBindGroupLayout((Device*)device.DangerousGetHandle(), in desc);
+                var handle = (nint)this.wgpu.DeviceCreateBindGroupLayout((Device*)device.DangerousGetHandle(), in desc);
 
                 return new SafeBindGroupLayoutHandle(this, handle);
             }
@@ -514,7 +526,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.BindGroupLayoutRelease((BindGroupLayout*)bindGroupLayout);
+            this.wgpu.BindGroupLayoutRelease((BindGroupLayout*)bindGroupLayout);
         }
     }
 
@@ -523,7 +535,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            var handle = (nint)Wgpu.DeviceCreateSampler((Device*)device.DangerousGetHandle(), in descriptor);
+            var handle = (nint)this.wgpu.DeviceCreateSampler((Device*)device.DangerousGetHandle(), in descriptor);
             return new SafeSamplerHandle(this, handle);
         }
     }
@@ -533,7 +545,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.SamplerRelease((Sampler*)sampler);
+            this.wgpu.SamplerRelease((Sampler*)sampler);
         }
     }
 
@@ -542,7 +554,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.DeviceCreateTexture((Device*)device.DangerousGetHandle(), in descriptor);
+            return (nint)this.wgpu.DeviceCreateTexture((Device*)device.DangerousGetHandle(), in descriptor);
         }
     }
 
@@ -551,7 +563,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.TextureDestroy((Texture*)texture);
+            this.wgpu.TextureDestroy((Texture*)texture);
         }
     }
 
@@ -560,7 +572,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.DeviceCreateCommandEncoder((Device*)device.DangerousGetHandle(), in descriptor);
+            return (nint)this.wgpu.DeviceCreateCommandEncoder((Device*)device.DangerousGetHandle(), in descriptor);
         }
     }
 
@@ -569,7 +581,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            var handle = (nint)Wgpu.DeviceCreateCommandEncoder((Device*)device.DangerousGetHandle(), in descriptor);
+            var handle = (nint)this.wgpu.DeviceCreateCommandEncoder((Device*)device.DangerousGetHandle(), in descriptor);
 
             return new SafeCommandEncoderHandle(this, handle);
         }
@@ -580,7 +592,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.CommandEncoderRelease((CommandEncoder*)encoder);
+            this.wgpu.CommandEncoderRelease((CommandEncoder*)encoder);
         }
     }
 
@@ -594,9 +606,12 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var desc = new BufferDescriptor
                 {
-                    Label = (byte*)labelPtr, Size = size, Usage = usage, MappedAtCreation = false,
+                    Label = (byte*)labelPtr,
+                    Size = size,
+                    Usage = usage,
+                    MappedAtCreation = false,
                 };
-                var handle = (nint)Wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
+                var handle = (nint)this.wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
                 return new SafeVertexBufferHandle(this, handle);
             }
         }
@@ -619,9 +634,12 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var desc = new BufferDescriptor
                 {
-                    Label = (byte*)labelPtr, Size = size, Usage = usage, MappedAtCreation = false,
+                    Label = (byte*)labelPtr,
+                    Size = size,
+                    Usage = usage,
+                    MappedAtCreation = false,
                 };
-                var handle = (nint)Wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
+                var handle = (nint)this.wgpu.DeviceCreateBuffer((Device*)device.DangerousGetHandle(), in desc);
                 return new SafeIndexBufferHandle(this, handle);
             }
         }
@@ -639,7 +657,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.BufferDestroy((WebGpuBuffer*)buffer);
+            this.wgpu.BufferDestroy((WebGpuBuffer*)buffer);
         }
     }
 
@@ -648,7 +666,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.BufferRelease((WebGpuBuffer*)buffer);
+            this.wgpu.BufferRelease((WebGpuBuffer*)buffer);
         }
     }
 
@@ -657,7 +675,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.TextureCreateView((Texture*)texture.DangerousGetHandle(), in descriptor);
+            return (nint)this.wgpu.TextureCreateView((Texture*)texture.DangerousGetHandle(), in descriptor);
         }
     }
 
@@ -666,7 +684,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.TextureCreateView((Texture*)surfaceTexture.DangerousGetHandle(), in descriptor);
+            return (nint)this.wgpu.TextureCreateView((Texture*)surfaceTexture.DangerousGetHandle(), in descriptor);
         }
     }
 
@@ -675,7 +693,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.TextureViewRelease((TextureView*)textureView);
+            this.wgpu.TextureViewRelease((TextureView*)textureView);
         }
     }
 
@@ -701,7 +719,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
 
             var passDesc = new RenderPassDescriptor { ColorAttachmentCount = 1, ColorAttachments = &colorAttachment, };
 
-            return (nint)Wgpu.CommandEncoderBeginRenderPass((CommandEncoder*)encoder.DangerousGetHandle(), in passDesc);
+            return (nint)this.wgpu.CommandEncoderBeginRenderPass((CommandEncoder*)encoder.DangerousGetHandle(), in passDesc);
         }
     }
 
@@ -725,7 +743,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
                 ClearValue = new Color(r, g, b, a),
             };
             var passDesc = new RenderPassDescriptor { ColorAttachmentCount = 1, ColorAttachments = &colorAttachment, };
-            var handle = (nint)Wgpu.CommandEncoderBeginRenderPass((CommandEncoder*)encoder.DangerousGetHandle(), in passDesc);
+            var handle = (nint)this.wgpu.CommandEncoderBeginRenderPass((CommandEncoder*)encoder.DangerousGetHandle(), in passDesc);
             return new SafeRenderPassEncoderHandle(this, handle);
         }
     }
@@ -735,7 +753,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderEnd((RenderPassEncoder*)renderPassEncoder);
+            this.wgpu.RenderPassEncoderEnd((RenderPassEncoder*)renderPassEncoder);
         }
     }
 
@@ -744,7 +762,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderRelease((RenderPassEncoder*)renderPassEncoder);
+            this.wgpu.RenderPassEncoderRelease((RenderPassEncoder*)renderPassEncoder);
         }
     }
 
@@ -753,7 +771,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            return (nint)Wgpu.CommandEncoderFinish((CommandEncoder*)encoder.DangerousGetHandle(), in descriptor);
+            return (nint)this.wgpu.CommandEncoderFinish((CommandEncoder*)encoder.DangerousGetHandle(), in descriptor);
         }
     }
 
@@ -762,7 +780,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.CommandBufferRelease((CommandBuffer*)commandBuffer);
+            this.wgpu.CommandBufferRelease((CommandBuffer*)commandBuffer);
         }
     }
 
@@ -772,7 +790,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         unsafe
         {
             var cmdBufPtr = (CommandBuffer*)commands;
-            Wgpu.QueueSubmit((Queue*)queue.DangerousGetHandle(), commandCount, &cmdBufPtr);
+            this.wgpu.QueueSubmit((Queue*)queue.DangerousGetHandle(), commandCount, &cmdBufPtr);
         }
     }
 
@@ -781,7 +799,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.SurfacePresent((Surface*)surface.DangerousGetHandle());
+            this.wgpu.SurfacePresent((Surface*)surface.DangerousGetHandle());
         }
     }
 
@@ -790,7 +808,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderSetVertexBuffer((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
+            this.wgpu.RenderPassEncoderSetVertexBuffer((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
                 slot,
                 (WebGpuBuffer*)buffer,
                 offset,
@@ -807,7 +825,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderSetIndexBuffer((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
+            this.wgpu.RenderPassEncoderSetIndexBuffer((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
                 (WebGpuBuffer*)buffer,
                 format,
                 offset,
@@ -825,7 +843,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderDrawIndexed((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
+            this.wgpu.RenderPassEncoderDrawIndexed((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
                 indexCount,
                 instanceCount,
                 firstIndex,
@@ -843,7 +861,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     {
         unsafe
         {
-            Wgpu.RenderPassEncoderSetBindGroup((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
+            this.wgpu.RenderPassEncoderSetBindGroup((RenderPassEncoder*)renderPassEncoder.DangerousGetHandle(),
                 groupIndex,
                 (BindGroup*)bindGroup.DangerousGetHandle(),
                 dynamicOffsetCount,
@@ -858,7 +876,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         {
             fixed (float* pData = data)
             {
-                Wgpu.QueueWriteBuffer((Queue*)queue.DangerousGetHandle(),
+                this.wgpu.QueueWriteBuffer((Queue*)queue.DangerousGetHandle(),
                     (WebGpuBuffer*)buffer,
                     bufferOffset,
                     pData,
@@ -874,7 +892,7 @@ internal sealed class WgpuInvoker : IWgpuInvoker
         {
             fixed (uint* pData = data)
             {
-                Wgpu.QueueWriteBuffer((Queue*)queue.DangerousGetHandle(),
+                this.wgpu.QueueWriteBuffer((Queue*)queue.DangerousGetHandle(),
                     (WebGpuBuffer*)buffer,
                     bufferOffset,
                     pData,
@@ -884,7 +902,13 @@ internal sealed class WgpuInvoker : IWgpuInvoker
     }
 
     /// <inheritdoc/>
-    public void QueueWriteTexture(SafeQueueHandle queue, SafeTextureHandle textureHandle, uint width, uint height, uint alignedBytesPerRow, byte[] data)
+    public void QueueWriteTexture(
+        SafeQueueHandle queue,
+        SafeTextureHandle textureHandle,
+        uint width,
+        uint height,
+        uint alignedBytesPerRow,
+        byte[] data)
     {
         unsafe
         {
@@ -892,12 +916,25 @@ internal sealed class WgpuInvoker : IWgpuInvoker
             {
                 var destination = new ImageCopyTexture
                 {
-                    Texture = (Texture*)textureHandle.DangerousGetHandle(), MipLevel = 0, Origin = new Origin3D { X = 0, Y = 0, Z = 0 }, Aspect = TextureAspect.All,
+                    Texture = (Texture*)textureHandle.DangerousGetHandle(),
+                    MipLevel = 0,
+                    Origin = new Origin3D { X = 0, Y = 0, Z = 0 },
+                    Aspect = TextureAspect.All,
                 };
+
                 var dataLayout = new TextureDataLayout { Offset = 0, BytesPerRow = alignedBytesPerRow, RowsPerImage = height, };
                 var copySize = new Extent3D { Width = width, Height = height, DepthOrArrayLayers = 1, };
-                Wgpu.QueueWriteTexture((Queue*)queue.DangerousGetHandle(), &destination, pData, (nuint)data.Length, &dataLayout, in copySize);
+                this.wgpu.QueueWriteTexture((Queue*)queue.DangerousGetHandle(), &destination, pData, (nuint)data.Length, &dataLayout, in copySize);
             }
+        }
+    }
+
+    /// <inheritdoc cref="IDisposable.Dispose"/>
+    public void Dispose()
+    {
+        if (System.Threading.Interlocked.Exchange(ref this.isDisposed, 1) == 0)
+        {
+            this.wgpu.Dispose();
         }
     }
 }

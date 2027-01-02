@@ -24,7 +24,7 @@ public class StringExtensionsTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<string, bool> ContainsValidDriveTestData =>
-        new ()
+        new()
         {
             { string.Empty, false },
             { null, false },
@@ -44,7 +44,7 @@ public class StringExtensionsTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<string, bool> IsFullyQualifiedDirPathTestData =>
-        new ()
+        new()
         {
             { string.Empty, false },
             { null, false },
@@ -62,7 +62,7 @@ public class StringExtensionsTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<string, bool> IsUNCPathTestData =>
-        new ()
+        new()
         {
             { string.Empty, false },
             { null, false },

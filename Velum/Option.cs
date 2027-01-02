@@ -14,12 +14,12 @@ public sealed class Option : Control
 {
     private const int BoxTextPadding = 5;
     private const float BoxWidthHeight = 20;
-    private static readonly List<(int, Guid, bool)> CheckStates = new ();
+    private static readonly List<(int, Guid, bool)> CheckStates = new();
     private readonly Guid id;
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Color optionColor = Color.FromArgb(255, 89, 149, 224);
     private readonly IDisposable subscription;
     private readonly string text = "Option";

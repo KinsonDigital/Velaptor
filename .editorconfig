@@ -55,15 +55,15 @@ dotnet_style_prefer_conditional_expression_over_return = false:warning
 # Naming Conventions          #
 ###############################
 # Style Definitions
-dotnet_naming_style.pascal_case_style.capitalization             = pascal_case
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
 
 # Use PascalCase for constant fields
 dotnet_naming_rule.constant_fields_should_be_pascal_case.severity = warning
 dotnet_naming_rule.constant_fields_should_be_pascal_case.symbols = constant_fields
 dotnet_naming_rule.constant_fields_should_be_pascal_case.style = pascal_case_style
-dotnet_naming_symbols.constant_fields.applicable_kinds            = field
+dotnet_naming_symbols.constant_fields.applicable_kinds = field
 dotnet_naming_symbols.constant_fields.applicable_accessibilities = *
-dotnet_naming_symbols.constant_fields.required_modifiers          = const
+dotnet_naming_symbols.constant_fields.required_modifiers = const
 
 
 ###############################
@@ -107,7 +107,7 @@ csharp_style_throw_expression = true:warning
 csharp_style_conditional_delegate_call = true:warning
 
 # Modifier preferences
-csharp_preferred_modifier_order = public,private,protected,internal,static,extern,new,virtual,abstract,sealed,override,readonly,unsafe,volatile,async:warning
+csharp_preferred_modifier_order = public, private, protected, internal, static, extern, new, virtual, abstract, sealed, override, readonly, unsafe, volatile, async:warning
 
 # Expression-level preferences
 csharp_prefer_braces = false:none
@@ -190,6 +190,9 @@ dotnet_diagnostic.SA0001.severity = none
 # An element within a C# code file is out of order within regard to access level, in relation to other elements in the code
 dotnet_diagnostic.SA1202.severity = warning
 
+# Using directive for namespace should be qualified
+dotnet_diagnostic.SA1135.severity = none
+
 dotnet_diagnostic.CA1852.severity = warning
 
 # Do not guard 'Dictionary.Remove(key)' with 'Dictionary.ContainsKey(key)'
@@ -212,6 +215,7 @@ resharper_csharp_space_before_new_parentheses = true
 resharper_bad_parens_spaces_highlighting = none
 resharper_bad_list_line_breaks_highlighting = none
 resharper_bad_parens_line_breaks_highlighting = none
+resharper_arrange_this_qualifier_highlighting = suggestion
 
 # inspection EditorConfigKeyCorrectness
 

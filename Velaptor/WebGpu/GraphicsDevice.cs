@@ -6,10 +6,10 @@ namespace Velaptor.WebGpu;
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using Silk.NET.Core.Native;
-using Silk.NET.WebGPU;
 using NativeInterop.WebGpu;
 using NativeInterop.WebGpu.Handles;
+using Silk.NET.Core.Native;
+using Silk.NET.WebGPU;
 
 /// <summary>
 /// Owns the four-object chain that underpins all WebGPU work on this machine:

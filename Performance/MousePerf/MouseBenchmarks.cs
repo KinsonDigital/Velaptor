@@ -12,23 +12,12 @@ namespace MousePerf;
 
 using System.Drawing;
 using BenchmarkDotNet.Attributes;
-using Velaptor.Factories;
 using Velaptor.Input;
 
 [MemoryDiagnoser]
 public class MouseBenchmarks
 {
-    private readonly Mouse mouse;
     private MouseState mouseState;
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MouseBenchmarks"/> class.
-    /// </summary>
-    public MouseBenchmarks()
-    {
-        IReactableFactory factoryFake = new ReactableFactoryFake();
-        this.mouse = new Mouse(factoryFake);
-    }
 
     [Params(MouseButton.LeftButton, MouseButton.RightButton, MouseButton.MiddleButton)]
     public MouseButton MouseButton { get; set; }
@@ -37,16 +26,13 @@ public class MouseBenchmarks
     public bool IsDown { get; set; }
 
     [IterationSetup]
-    public void IterationSetup()
-    {
-        this.mouseState = new MouseState(
+    public void IterationSetup() => this.mouseState = new MouseState(
             new Point(10, 20),
             MouseButton == MouseButton.LeftButton,
             MouseButton == MouseButton.RightButton,
             MouseButton == MouseButton.MiddleButton,
             MouseScrollDirection.ScrollDown,
             30);
-    }
 
     [Benchmark(Description = $"{nameof(MouseState)}.{nameof(GetPosition)}")]
     public void GetPosition() => this.mouseState.GetPosition();
@@ -92,7 +78,4 @@ public class MouseBenchmarks
 
     [Benchmark(Description = $"{nameof(MouseState.GetScrollDirection)}", OperationsPerInvoke = 1_000_000_000)]
     public void GetScrollDirection() => this.mouseState.GetScrollDirection();
-
-    [Benchmark(Description = $"{nameof(Mouse.GetState)}", OperationsPerInvoke = 1_000_000_000)]
-    public void GetState() => this.mouse.GetState();
 }

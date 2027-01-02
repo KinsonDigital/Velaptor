@@ -5,8 +5,8 @@
 namespace Velaptor.WebGpu;
 
 using System;
-using Silk.NET.WebGPU;
 using NativeInterop.WebGpu.Handles;
+using Silk.NET.WebGPU;
 using NETColor = System.Drawing.Color;
 using SilkColor = Silk.NET.WebGPU.Color;
 

@@ -26,7 +26,7 @@ public class RenderingExtensionsTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<Vector2, Vector2, Color, float, Vector2, Vector2, Vector2, Vector2> ExpectedRectPointData =>
-        new ()
+        new()
         {
             // X and Y axis aligned rectangle
             {

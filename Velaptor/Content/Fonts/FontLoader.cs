@@ -17,9 +17,9 @@ using Exceptions;
 using ExtensionMethods;
 using Factories;
 using Graphics;
+using ReactableData;
 using Velaptor.Factories;
 using Velaptor.Services;
-using ReactableData;
 
 /// <summary>
 /// Loads font content for rendering text.
@@ -32,7 +32,7 @@ internal sealed class FontLoader : IFontLoader
     private const string DefaultItalicFontName = $"TimesNewRoman-Italic{FontFileExtension}";
     private const string DefaultBoldItalicFontName = $"TimesNewRoman-BoldItalic{FontFileExtension}";
     private const string DefaultFontPrefix = "[DEFAULT]";
-    private readonly ConcurrentDictionary<string, FontCacheEntry> fontCache = new ();
+    private readonly ConcurrentDictionary<string, FontCacheEntry> fontCache = new();
     private readonly IPushReactable<DisposeTextureData> disposeReactable;
     private readonly IFontAtlasService fontAtlasService;
     private readonly IEmbeddedResourceLoaderService<Stream?> embeddedFontResourceService;
@@ -47,7 +47,7 @@ internal sealed class FontLoader : IFontLoader
     private readonly string[] defaultFontNames =
     [
         DefaultRegularFontName, DefaultBoldFontName,
-        DefaultItalicFontName, DefaultBoldItalicFontName
+        DefaultItalicFontName, DefaultBoldItalicFontName,
     ];
     private int isDisposed;
 

@@ -2,6 +2,7 @@
 // Copyright (c) KinsonDigital. All rights reserved.
 // </copyright>
 
+#pragma warning disable SA1649 // File name should match first type name
 namespace Velaptor.Input;
 
 /// <summary>
@@ -651,4 +652,151 @@ public enum MouseScrollDirection
     /// The mouse wheel scrolling in the up direction.
     /// </summary>
     ScrollUp = 2,
+}
+
+/// <summary>
+/// Represents the different buttons on a game controller.
+/// </summary>
+public enum ControllerButton
+{
+    /// <summary>
+    /// The 'A' button.
+    /// </summary>
+    South = 0x0,
+
+    /// <summary>
+    /// The 'B' button.
+    /// </summary>
+    East = 0x1,
+
+    /// <summary>
+    /// The 'X' button.
+    /// </summary>
+    West = 0x2,
+
+    /// <summary>
+    /// The 'Y' button.
+    /// </summary>
+    North = 0x3,
+
+    /// <summary>
+    /// The back button.
+    /// </summary>
+    Back = 0x4,
+
+    /// <summary>
+    /// The guide button.
+    /// </summary>
+    /// <remarks>
+    /// This is usually the XBox or PlayStation logo button on XBox and PlayStation controllers.
+    /// NOTE: Some controllers have the guide button, button it is not a logo.
+    /// </remarks>
+    Guide = 0x5,
+
+    /// <summary>
+    /// The start button.
+    /// </summary>
+    Start = 0x6,
+
+    /// <summary>
+    /// Clicking the left joystick.
+    /// </summary>
+    LeftStick = 0x7,
+
+    /// <summary>
+    /// Clicking the right joystick.
+    /// </summary>
+    RightStick = 0x8,
+
+    /// <summary>
+    /// The left shoulder/bumper.
+    /// </summary>
+    LeftShoulder = 0x9,
+
+    /// <summary>
+    /// The right shoulder/bumper.
+    /// </summary>
+    RightShoulder = 0xA,
+
+    /// <summary>
+    /// Left on the D-Pad.
+    /// </summary>
+    DPadLeft = 0xD,
+
+    /// <summary>
+    /// Up on the D-Pad.
+    /// </summary>
+    DPadUp = 0xB,
+
+    /// <summary>
+    /// Right on the D-Pad.
+    /// </summary>
+    DPadRight = 0xE,
+
+    /// <summary>
+    /// Down on the D-Pad.
+    /// </summary>
+    DPadDown = 0xC,
+
+    /// <summary>
+    /// The 1 paddle.
+    /// </summary>
+    Paddle1 = 0x10,
+
+    /// <summary>
+    /// The 2 paddle.
+    /// </summary>
+    Paddle2 = 0x11,
+
+    /// <summary>
+    /// The 3 paddle.
+    /// </summary>
+    Paddle3 = 0x12,
+
+    /// <summary>
+    /// The 4 paddle.
+    /// </summary>
+    Paddle4 = 0x13,
+
+    /// <summary>
+    /// The miscellaneous button.
+    /// </summary>
+    Misc1 = 0xF,
+
+    /// <summary>
+    /// The touchpad.
+    /// </summary>
+    TouchPad = 0x14,
+}
+
+/// <summary>
+/// Represents either the left or right thumbsticks on a game controller.
+/// </summary>
+public enum ThumbSticks
+{
+    /// <summary>
+    /// The left thumbstick.
+    /// </summary>
+    Left,
+
+    /// <summary>
+    /// The right thumbstick.
+    /// </summary>
+    Right,
+}
+
+/// <summary>
+/// Represents either the left or right triggers on a game controller.
+/// </summary>
+public enum Triggers
+{
+    /// <summary>
+    /// The left trigger.
+    /// </summary>
+    Left,
+
+    /// <summary>
+    /// The right trigger.
+    /// </summary>
+    Right,
 }

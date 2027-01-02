@@ -30,7 +30,7 @@ public class FontGlyphBatchItemTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<RectangleF, RectangleF, char, float, float, Color, RenderEffects, uint, string, bool> IsEmptyData =>
-        new ()
+        new()
         {
             // Dest Rect, Src Rect, Glyph, Size, Angle, Tint Color, ender Effects, TextureId, TEST NAME, Expected Result
             { RectangleF.Empty, RectangleF.Empty, '\0', 0, 0, Color.Empty, RenderEffects.None, 0, "Fully Empty", true },

@@ -115,5 +115,5 @@ public sealed class SafeRenderPassEncoderHandleTests
     /// Creates a new instance of <see cref="SafeRenderPassEncoderHandle"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private SafeRenderPassEncoderHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeRenderPassEncoderHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

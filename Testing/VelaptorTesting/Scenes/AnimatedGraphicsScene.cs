@@ -6,7 +6,6 @@ namespace VelaptorTesting.Scenes;
 
 using System;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Factories;
@@ -14,6 +13,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>
@@ -25,7 +25,7 @@ public class AnimatedGraphicsScene : SceneBase
     private readonly ITextureRenderer textureRenderer;
     private readonly BackgroundManager backgroundManager;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly Container conMain;
     private IAtlasData? mainAtlas;
     private AtlasSubTextureData[]? frames;

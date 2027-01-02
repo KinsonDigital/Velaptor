@@ -19,9 +19,9 @@ using Velum;
 public class BatchPerfScene : SceneBase
 {
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<KeyboardState> keyboard;
-    private readonly Random random = new ();
-    private readonly List<Line> lines = new ();
+    private readonly IKeyboard keyboard;
+    private readonly Random random = new();
+    private readonly List<Line> lines = new();
     private readonly Label lblTotal;
     private readonly Label lblInstructions;
 

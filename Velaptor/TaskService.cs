@@ -17,7 +17,7 @@ using System.Threading.Tasks;
         $"Cannot test due to direct interaction with the dotnet {nameof(System)}.{nameof(System.Threading)}.{nameof(System.Threading.Tasks)} API.")]
 internal sealed class TaskService : ITaskService
 {
-    private readonly CancellationTokenSource tokenSrc = new ();
+    private readonly CancellationTokenSource tokenSrc = new();
     private Task? internalTask;
 
     /// <inheritdoc/>

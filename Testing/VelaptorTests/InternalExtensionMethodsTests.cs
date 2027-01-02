@@ -226,10 +226,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 30, Item = "itemC" },
-            new () { Layer = 40, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 30, Item = "itemC" },
+            new() { Layer = 40, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -247,10 +247,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 30, Item = "itemC" },
-            new () { Layer = 40, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 30, Item = "itemC" },
+            new() { Layer = 40, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -268,10 +268,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -289,10 +289,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -310,10 +310,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
             default,
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -331,10 +331,10 @@ public class InternalExtensionMethodsTests
         // Arrange
         var renderItems = new RenderItem<string>[]
         {
-            new () { Layer = 10, Item = "itemA" },
-            new () { Layer = 20, Item = "itemB" },
-            new () { Layer = 20, Item = "itemC" },
-            new () { Layer = 30, Item = "itemD" },
+            new() { Layer = 10, Item = "itemA" },
+            new() { Layer = 20, Item = "itemB" },
+            new() { Layer = 20, Item = "itemC" },
+            new() { Layer = 30, Item = "itemD" },
         };
 
         var items = new Memory<RenderItem<string>>(renderItems);
@@ -447,6 +447,22 @@ public class InternalExtensionMethodsTests
 
         // Act
         var actual = keyState.AnyArrowKeysDown();
+
+        // Assert
+        actual.ShouldBe(expected);
+    }
+
+    [Theory]
+    [InlineData(ThumbSticks.Left, true)]
+    [InlineData(ThumbSticks.Right, true)]
+    [InlineData((ThumbSticks)int.MaxValue, false)]
+    public void IsValid_WithValidValues_ReturnsTrue(ThumbSticks thumbSticks, bool expected)
+    {
+        // Arrange
+        var sut = thumbSticks;
+
+        // Act
+        var actual = sut.IsValid();
 
         // Assert
         actual.ShouldBe(expected);

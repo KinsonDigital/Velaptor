@@ -20,7 +20,7 @@ public sealed class AtlasData : IAtlasData
     private const string AtlasDataExtension = ".json";
     private const string TextureExtension = ".png";
     private readonly AtlasSubTextureData[] subTexturesData;
-    private readonly Dictionary<string, AtlasSubTextureData[]> dataGroups = new ();
+    private readonly Dictionary<string, AtlasSubTextureData[]> dataGroups = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AtlasData"/> class.

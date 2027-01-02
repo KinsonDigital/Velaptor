@@ -9,7 +9,6 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Content.Fonts;
@@ -18,6 +17,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using Container = Velum.Container;
 using VelUpdatable = Velaptor.IUpdatable;
 
@@ -37,8 +37,8 @@ public class ShapeScene : SceneBase
     private const float MaxRectWidth = 500;
     private const float MaxRectHeight = 500;
     private const string DefaultRegularFont = "TimesNewRoman-Regular.ttf";
-    private readonly IAppInput<KeyboardState> keyboard;
-    private readonly Dictionary<string, Color> clrList = new ()
+    private readonly IKeyboard keyboard;
+    private readonly Dictionary<string, Color> clrList = new()
     {
         { nameof(Color.Red), Color.IndianRed },
         { nameof(Color.Green), Color.SeaGreen },
@@ -857,7 +857,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            BottomLeft = e.NewValue
+            BottomLeft = e.NewValue,
         };
     }
 
@@ -868,7 +868,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            BottomRight = e.NewValue
+            BottomRight = e.NewValue,
         };
     }
 
@@ -879,7 +879,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            TopRight = e.NewValue
+            TopRight = e.NewValue,
         };
     }
 
@@ -890,7 +890,7 @@ public class ShapeScene : SceneBase
     {
         this.rectangle.CornerRadius = this.rectangle.CornerRadius with
         {
-            TopLeft = e.NewValue
+            TopLeft = e.NewValue,
         };
     }
 }

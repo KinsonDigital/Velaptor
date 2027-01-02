@@ -22,7 +22,8 @@ internal class ReactableFactory : IReactableFactory
     public IPushReactable CreateNoDataPushReactable() => IoC.Container.GetInstance<IPushReactable>();
 
     /// <inheritdoc/>
-    public IPushReactable<RequiredBufferCapacityData> CreateResizeBufferReactable() => IoC.Container.GetInstance<IPushReactable<RequiredBufferCapacityData>>();
+    public IPushReactable<RequiredBufferCapacityData> CreateResizeBufferReactable() =>
+        IoC.Container.GetInstance<IPushReactable<RequiredBufferCapacityData>>();
 
     /// <inheritdoc/>
     public IPushReactable<BatchSizeData> CreateBatchSizeReactable() => IoC.Container.GetInstance<IPushReactable<BatchSizeData>>();
@@ -35,12 +36,6 @@ internal class ReactableFactory : IReactableFactory
 
     /// <inheritdoc/>
     public IPushReactable<ViewPortSizeData> CreateViewPortReactable() => IoC.Container.GetInstance<IPushReactable<ViewPortSizeData>>();
-
-    /// <inheritdoc/>
-    public IPushReactable<MouseStateData> CreateMouseReactable() => IoC.Container.GetInstance<IPushReactable<MouseStateData>>();
-
-    /// <inheritdoc/>
-    public IPushReactable<KeyboardKeyStateData> CreateKeyboardReactable() => IoC.Container.GetInstance<IPushReactable<KeyboardKeyStateData>>();
 
     /// <inheritdoc/>
     public IPushReactable<DisposeTextureData> CreateDisposeTextureReactable() => IoC.Container.GetInstance<IPushReactable<DisposeTextureData>>();

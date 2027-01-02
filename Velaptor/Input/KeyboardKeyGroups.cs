@@ -7,7 +7,6 @@ namespace Velaptor.Input;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
-using System.Linq;
 
 /// <summary>
 /// Holds groups of different keyboard keys.
@@ -19,10 +18,15 @@ internal readonly record struct KeyboardKeyGroups
     /// </summary>
     public const char InvalidCharacter = '□';
 
+    /// <summary>
+    /// Gets the list of keyboard keys used for deletion.
+    /// </summary>
+    public static readonly IReadOnlyList<KeyCode> DeletionKeys = [KeyCode.Delete, KeyCode.Backspace];
+
     private static KeyCode[]? noShiftLetterCharacters;
     private static KeyCode[]? noShiftSymbolCharacters;
     private static KeyCode[]? noShiftStandardNumberCharacters;
-    private static KeyCode[]? noShiftNumpadNumberCharacters;
+    private static KeyCode[]? noShiftNumPadNumberCharacters;
 
     /// <summary>
     /// Gets a list of the cursor movement keys.
@@ -30,7 +34,7 @@ internal readonly record struct KeyboardKeyGroups
     public static IReadOnlyList<KeyCode> CursorMovementKeys { get; } =
     [
         KeyCode.Left, KeyCode.Right, KeyCode.Up, KeyCode.Down, KeyCode.Home,
-        KeyCode.End, KeyCode.Tab, KeyCode.PageUp, KeyCode.PageDown
+        KeyCode.End, KeyCode.Tab, KeyCode.PageUp, KeyCode.PageDown,
     ];
 
     /// <summary>
@@ -43,13 +47,8 @@ internal readonly record struct KeyboardKeyGroups
         KeyCode.F6, KeyCode.F7, KeyCode.F8, KeyCode.F9, KeyCode.F10,
         KeyCode.F11, KeyCode.F12, KeyCode.F13, KeyCode.F14, KeyCode.F15,
         KeyCode.F16, KeyCode.F17, KeyCode.F18, KeyCode.F19, KeyCode.F20,
-        KeyCode.F21, KeyCode.F22, KeyCode.F23, KeyCode.F24
+        KeyCode.F21, KeyCode.F22, KeyCode.F23, KeyCode.F24,
     ];
-
-    /// <summary>
-    /// Gets the list of keyboard keys used for deletion.
-    /// </summary>
-    public static readonly IReadOnlyList<KeyCode> DeletionKeys = [KeyCode.Delete, KeyCode.Backspace];
 
     /// <summary>
     /// Gets the characters associated with the correct <see cref="KeyCode"/> produced by the
@@ -135,7 +134,7 @@ internal readonly record struct KeyboardKeyGroups
     /// the keyboard when no shift modifier keys are in the down position.
     /// </summary>
     [ExcludeFromCodeCoverage(Justification = "Not worth testing")]
-    public static FrozenDictionary<KeyCode, char> NoShiftNumpadNumberCharacters { get; } = new Dictionary<KeyCode, char>
+    public static FrozenDictionary<KeyCode, char> NoShiftNumPadNumberCharacters { get; } = new Dictionary<KeyCode, char>
     {
         { KeyCode.KeyPad0, '0' }, { KeyCode.KeyPad1, '1' }, { KeyCode.KeyPad2, '2' }, { KeyCode.KeyPad3, '3' }, { KeyCode.KeyPad4, '4' },
         { KeyCode.KeyPad5, '5' }, { KeyCode.KeyPad6, '6' }, { KeyCode.KeyPad7, '7' }, { KeyCode.KeyPad8, '8' }, { KeyCode.KeyPad9, '9' },
@@ -147,7 +146,7 @@ internal readonly record struct KeyboardKeyGroups
     /// <returns>The keys that produce a lowercase letter character.</returns>
     public static KeyCode[] GetLetterKeys()
     {
-        noShiftLetterCharacters ??= NoShiftLetterCharacters.Keys.ToArray();
+        noShiftLetterCharacters ??= [.. NoShiftLetterCharacters.Keys];
         return noShiftLetterCharacters;
     }
 
@@ -157,18 +156,18 @@ internal readonly record struct KeyboardKeyGroups
     /// <returns>The keys that produce a standard number character.</returns>
     public static KeyCode[] GetStandardNumberKeys()
     {
-        noShiftStandardNumberCharacters ??= NoShiftStandardNumberCharacters.Keys.ToArray();
+        noShiftStandardNumberCharacters ??= [.. NoShiftStandardNumberCharacters.Keys];
         return noShiftStandardNumberCharacters;
     }
 
     /// <summary>
-    /// Gets a list of all the keys that produce a numpad number character when no shift modifier keys are in the down position.
+    /// Gets a list of all the keys that produce a num pad number character when no shift modifier keys are in the down position.
     /// </summary>
-    /// <returns>The keys that produce a numpad number character.</returns>
-    public static KeyCode[] GetNumpadNumberKeys()
+    /// <returns>The keys that produce a num pad number character.</returns>
+    public static KeyCode[] GetNumPadNumberKeys()
     {
-        noShiftNumpadNumberCharacters ??= NoShiftNumpadNumberCharacters.Keys.ToArray();
-        return noShiftNumpadNumberCharacters;
+        noShiftNumPadNumberCharacters ??= [.. NoShiftNumPadNumberCharacters.Keys];
+        return noShiftNumPadNumberCharacters;
     }
 
     /// <summary>
@@ -177,7 +176,7 @@ internal readonly record struct KeyboardKeyGroups
     /// <returns>The keys that produce a symbol character.</returns>
     public static KeyCode[] GetSymbolKeys()
     {
-        noShiftSymbolCharacters ??= NoShiftSymbolCharacters.Keys.ToArray();
+        noShiftSymbolCharacters ??= [.. NoShiftSymbolCharacters.Keys];
         return noShiftSymbolCharacters;
     }
 }

@@ -27,7 +27,7 @@ internal static class KeyCodeExtensions
     /// <param name="key">The key to check.</param>
     /// <returns><c>true</c> if it is a number key.</returns>
     public static bool IsNumberKey(this KeyCode key) =>
-        KeyboardKeyGroups.NoShiftNumpadNumberCharacters.ContainsKey(key) ||
+        KeyboardKeyGroups.NoShiftNumPadNumberCharacters.ContainsKey(key) ||
         KeyboardKeyGroups.NoShiftStandardNumberCharacters.ContainsKey(key);
 
     /// <summary>
@@ -98,7 +98,7 @@ internal static class KeyCodeExtensions
             }
 
             // When the shift is up, the numpad number keys return numbers
-            if (KeyboardKeyGroups.NoShiftNumpadNumberCharacters.ContainsKey(key))
+            if (KeyboardKeyGroups.NoShiftNumPadNumberCharacters.ContainsKey(key))
             {
                 return InvalidCharacter;
             }
@@ -117,9 +117,9 @@ internal static class KeyCodeExtensions
         }
 
         // When the shift is up, the numpad number keys return numbers
-        if (KeyboardKeyGroups.NoShiftNumpadNumberCharacters.ContainsKey(key))
+        if (KeyboardKeyGroups.NoShiftNumPadNumberCharacters.ContainsKey(key))
         {
-            return KeyboardKeyGroups.NoShiftNumpadNumberCharacters[key];
+            return KeyboardKeyGroups.NoShiftNumPadNumberCharacters[key];
         }
 
         // Process symbol characters with the no shift key pressed

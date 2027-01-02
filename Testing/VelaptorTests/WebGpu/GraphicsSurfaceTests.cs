@@ -36,7 +36,7 @@ public class GraphicsSurfaceTests
         this.mockWgpuInvoker = Substitute.For<IWgpuInvoker>();
 
         this.safeInstanceHandle = new SafeInstanceHandle(this.mockWgpuInvoker, InstanceHandle);
-        this.mockWgpuInvoker.CreateWebGpuSurface(null, this.mockWindow, this.safeInstanceHandle).Returns(InstanceHandle);
+        this.mockWgpuInvoker.CreateWebGpuSurface(this.mockWindow, this.safeInstanceHandle).Returns(InstanceHandle);
 
         this.mockGraphicsDevice = Substitute.For<IGraphicsDevice>();
         this.mockGraphicsDevice.Wgpu.Returns(this.mockWgpuInvoker);
@@ -331,5 +331,5 @@ public class GraphicsSurfaceTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private GraphicsSurface CreateSystemUnderTest()
-        => new (this.mockGraphicsDevice, this.mockWindow);
+        => new(this.mockGraphicsDevice, this.mockWindow);
 }

@@ -11,7 +11,7 @@ using System.Numerics;
 using Silk.NET.GLFW;
 
 /// <summary>
-/// Invokes GLFW calls.
+/// Invokes GLFW functions.
 /// </summary>
 [ExcludeFromCodeCoverage(Justification = "Cannot test it due to direct interaction with the GLFW library.")]
 internal sealed class GlfwInvoker : IGlfwInvoker

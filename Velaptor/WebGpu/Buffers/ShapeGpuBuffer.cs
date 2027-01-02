@@ -5,10 +5,10 @@
 namespace Velaptor.WebGpu.Buffers;
 
 using System;
-using Graphics;
 using Batching;
 using Carbonate;
 using Factories;
+using Graphics;
 
 /// <summary>
 /// Manages GPU vertex and index buffers for rendering rounded rectangles.
@@ -43,7 +43,7 @@ internal sealed class ShapeGpuBuffer : WebGpuBufferBase<ShapeBatchItem>
     /// Initializes a new instance of the <see cref="ShapeGpuBuffer"/> class.
     /// </summary>
     /// <param name="grfxDevice">The graphics device.</param>
-    /// <param name="reactableFactory">Creates reactables.</param>
+    /// <param name="reactableFactory">Creates reactables for sending and receiving notifications with or without data.</param>
     public ShapeGpuBuffer(IGraphicsDevice grfxDevice, IReactableFactory reactableFactory)
         : base(grfxDevice)
     {
@@ -241,7 +241,7 @@ internal sealed class ShapeGpuBuffer : WebGpuBufferBase<ShapeBatchItem>
                 VertexPosition.BottomLeft or VertexPosition.BottomRight =>
                     (item.GradientStop.R, item.GradientStop.G, item.GradientStop.B, item.GradientStop.A),
             },
-            _ => throw new InvalidOperationException($"The '{nameof(ColorGradient)}' enumeration value is invalid.")
+            _ => throw new InvalidOperationException($"The '{nameof(ColorGradient)}' enumeration value is invalid."),
         };
 #pragma warning restore CS8524 // The switch expression does not handle some values of its input type (it is not exhaustive) involving an unnamed enum value.
 

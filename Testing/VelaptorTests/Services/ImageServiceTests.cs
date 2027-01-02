@@ -122,7 +122,7 @@ public class ImageServiceTests : IDisposable
                 pixelClr = x switch
                 {
                     >= 0 and <= 3 when y is >= 0 and <= 3 => NETColor.FromArgb(255, 128, 128, 128),
-                    _ => pixelClr
+                    _ => pixelClr,
                 };
 
                 switch (x)
@@ -358,5 +358,5 @@ public class ImageServiceTests : IDisposable
     /// Creates a new instance of <see cref="ImageService"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private ImageService CreateSystemUnderTest() => new (this.mockFile);
+    private ImageService CreateSystemUnderTest() => new(this.mockFile);
 }

@@ -7,7 +7,6 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Content.Fonts;
@@ -16,6 +15,7 @@ using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
 using VelaptorTesting;
+using Velum;
 
 /// <summary>
 /// Tests the Camera system.
@@ -26,7 +26,7 @@ public class CameraScene : SceneBase
     private const float CamZoomSpeed = 1.0f;
     private const float CameraAngleSpeed = 40f;
     private const int WindowPadding = 15;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;

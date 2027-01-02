@@ -8,9 +8,9 @@ using System.ComponentModel;
 using System.Drawing;
 
 /// <summary>
-/// Represents the state of the mouse.
+/// Represents the state of the mouse device.
 /// </summary>
-public readonly struct MouseState
+public readonly record struct MouseState
 {
     private readonly Point position;
     private readonly int scrollWheelValue;
@@ -98,7 +98,7 @@ public readonly struct MouseState
             _ => throw new InvalidEnumArgumentException(
                 nameof(button),
                 (int)button,
-                typeof(MouseButton))
+                typeof(MouseButton)),
         };
 
     /// <summary>

@@ -5,8 +5,8 @@
 namespace Velaptor.WebGpu;
 
 using System;
-using System.ComponentModel;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -20,11 +20,11 @@ using Input.Exceptions;
 using NativeInterop.GLFW;
 using ReactableData;
 using Scene;
+using Services;
 using Silk.NET.Input;
 using Silk.NET.Maths;
 using Silk.NET.Windowing;
 using Telemetry;
-using Services;
 using SilkIWindow = Silk.NET.Windowing.IWindow;
 using SilkMouseButton = Silk.NET.Input.MouseButton;
 using SilkWindowBorder = Silk.NET.Windowing.WindowBorder;
@@ -44,20 +44,18 @@ internal sealed class WgpuWindow : VelaptorIWindow
     private readonly IPlatform platform;
     private readonly ILoggingService loggingService;
     private readonly IPushReactable pushReactable;
-    private readonly IPushReactable<MouseStateData> mouseReactable;
-    private readonly IPushReactable<KeyboardKeyStateData> keyboardReactable;
     private readonly IPushReactable<ViewPortSizeData> viewPortReactable;
     private readonly IPushReactable<WindowSizeData> pushWinSizeReactable;
-    private readonly Dictionary<string, CachedValue<string>> cachedStringProps = new ();
-    private readonly Dictionary<string, CachedValue<int>> cachedIntProps = new ();
-    private readonly Dictionary<string, CachedValue<uint>> cachedUIntProps = new ();
-    private readonly Dictionary<string, CachedValue<bool>> cachedBoolProps = new ();
+    private readonly IPullReactable<WindowSizeData> pullWinSizeReactable;
+    private readonly Dictionary<string, CachedValue<string>> cachedStringProps = new();
+    private readonly Dictionary<string, CachedValue<int>> cachedIntProps = new();
+    private readonly Dictionary<string, CachedValue<uint>> cachedUIntProps = new();
+    private readonly Dictionary<string, CachedValue<bool>> cachedBoolProps = new();
     private readonly IDisposable pullWinSizeUnsubscriber;
     private readonly IFrameMetricsTracker frameMetricsTracker;
     private CachedValue<StateOfWindow>? cachedWindowState;
     private CachedValue<VelaptorWindowBorder>? cachedTypeOfBorder;
     private CachedValue<Vector2>? cachedPosition;
-    private MouseStateData mouseStateData;
     private IInputContext? inputContext;
 
     /// <summary>
@@ -109,19 +107,17 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.loggingService = loggingService;
         this.frameMetricsTracker = frameMetricsTracker;
 
+        // NOTE: Make sure if any new reactables are added here, to call the
+        // 'UnsubscribeAll()' method for the reactable in the 'Cleanup()' method.
         this.pushReactable = reactableFactory.CreateNoDataPushReactable();
-        this.mouseReactable = reactableFactory.CreateMouseReactable();
-        this.keyboardReactable = reactableFactory.CreateKeyboardReactable();
         this.viewPortReactable = reactableFactory.CreateViewPortReactable();
         this.pushWinSizeReactable = reactableFactory.CreatePushWindowSizeReactable();
-        var pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
-
-        this.mouseStateData = default;
+        this.pullWinSizeReactable = reactableFactory.CreatePullWindowSizeReactable();
 
         SetupWidthHeightPropCaches(width <= 0u ? 1u : width, height <= 0u ? 1u : height);
         SetupOtherPropCaches();
 
-        this.pullWinSizeUnsubscriber = pullWinSizeReactable.CreateOneWayRespond(
+        this.pullWinSizeUnsubscriber = this.pullWinSizeReactable.CreateOneWayRespond(
             PullNotifications.GetWindowSizeId,
             () => new WindowSizeData { Width = Width, Height = Height },
             () => this.pullWinSizeUnsubscriber?.Dispose());
@@ -307,24 +303,6 @@ internal sealed class WgpuWindow : VelaptorIWindow
         this.silkWindow.Size = new Vector2D<int>((int)width, (int)height);
         this.inputContext = this.nativeInputFactory.CreateInput();
 
-        if (this.inputContext.Keyboards.Count <= 0)
-        {
-            throw new NoKeyboardException("Input Exception: No connected keyboards are available.");
-        }
-
-        this.inputContext.Keyboards[0].KeyDown += KeyboardInput_KeyDown;
-        this.inputContext.Keyboards[0].KeyUp += KeyboardInput_KeyUp;
-
-        if (this.inputContext.Mice.Count <= 0)
-        {
-            throw new NoMouseException("Input Exception: No connected mice are available.");
-        }
-
-        this.inputContext.Mice[0].MouseDown += MouseInput_MouseDown;
-        this.inputContext.Mice[0].MouseUp += MouseInput_MouseUp;
-        this.inputContext.Mice[0].MouseMove += MouseMove_MouseMove;
-        this.inputContext.Mice[0].Scroll += MouseInput_MouseScroll;
-
         // Manually invoke the resize to update the rest of the system, such as the viewport.
         Window_Resize(new Vector2D<int>((int)width, (int)height));
     }
@@ -396,6 +374,10 @@ internal sealed class WgpuWindow : VelaptorIWindow
         // GPU resources are never released and the process crashes when the device and
         // native WebGPU library are disposed.
         this.pushReactable.Push(PushNotifications.SystemShuttingDownId);
+        this.pushReactable.Unsubscribe(PushNotifications.SystemShuttingDownId);
+        this.pushReactable.Unsubscribe(PushNotifications.Update);
+
+        this.nativeInputFactory.Dispose();
 
         Cleanup();
     }
@@ -424,20 +406,11 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void Window_Update(double time)
     {
-        var frameTime = new FrameTime
-        {
-            ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0),
-        };
+        this.pushReactable.Push(PushNotifications.Update);
+
+        var frameTime = new FrameTime { ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0), };
 
         Update?.Invoke(frameTime);
-
-        this.mouseStateData = this.mouseStateData with
-        {
-            ScrollDirection = MouseScrollDirection.None,
-            ScrollWheelValue = 0,
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
     }
 
     /// <summary>
@@ -445,10 +418,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
     /// </summary>
     private void Window_Render(double time)
     {
-        var frameTime = new FrameTime
-        {
-            ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0),
-        };
+        var frameTime = new FrameTime { ElapsedTime = TimeSpan.FromMilliseconds(time * 1000.0), };
 
         Draw?.Invoke(frameTime);
 
@@ -460,106 +430,18 @@ internal sealed class WgpuWindow : VelaptorIWindow
     }
 
     /// <summary>
-    /// Invoked when a keyboard key transitions to the down position.
-    /// </summary>
-    private void KeyboardInput_KeyDown(IKeyboard keyboard, Key key, int arg3)
-    {
-        var keyStateData = new KeyboardKeyStateData { Key = (KeyCode)key, IsDown = true };
-
-        this.keyboardReactable.Push(PushNotifications.KeyboardStateChangedId, keyStateData);
-    }
-
-    /// <summary>
-    /// Invoked when a keyboard key transitions to the up position.
-    /// </summary>
-    private void KeyboardInput_KeyUp(IKeyboard keyboard, Key key, int arg3)
-    {
-        var keyStateData = new KeyboardKeyStateData { Key = (KeyCode)key, IsDown = false };
-
-        this.keyboardReactable.Push(PushNotifications.KeyboardStateChangedId, keyStateData);
-    }
-
-    /// <summary>
-    /// Invoked when a mouse button is pressed.
-    /// </summary>
-    private void MouseInput_MouseDown(IMouse mouse, SilkMouseButton button)
-    {
-        this.mouseStateData = this.mouseStateData with
-        {
-            Button = (VelaptorMouseButton)button,
-            ButtonIsDown = true,
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when a mouse button is released.
-    /// </summary>
-    private void MouseInput_MouseUp(IMouse mouse, SilkMouseButton button)
-    {
-        this.mouseStateData = this.mouseStateData with
-        {
-            Button = (VelaptorMouseButton)button,
-            ButtonIsDown = false,
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when the mouse scroll wheel is used.
-    /// </summary>
-    private void MouseInput_MouseScroll(IMouse mouse, ScrollWheel wheelData)
-    {
-        this.mouseStateData = this.mouseStateData with
-        {
-            ScrollWheelValue = (int)wheelData.Y,
-            ScrollDirection = wheelData.Y switch
-            {
-                > 0 => MouseScrollDirection.ScrollUp,
-                < 0 => MouseScrollDirection.ScrollDown,
-                _ => MouseScrollDirection.None
-            },
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
-    /// Invoked when the mouse moves over the window.
-    /// </summary>
-    private void MouseMove_MouseMove(IMouse mouse, Vector2 position)
-    {
-        this.mouseStateData = this.mouseStateData with
-        {
-            X = (int)position.X,
-            Y = (int)position.Y,
-        };
-
-        this.mouseReactable.Push(PushNotifications.MouseStateChangedId, this.mouseStateData);
-    }
-
-    /// <summary>
     /// Cleans up internal setup.
     /// </summary>
     private void Cleanup()
     {
         this.pushReactable.UnsubscribeAll();
+        this.viewPortReactable.UnsubscribeAll();
+        this.pushWinSizeReactable.UnsubscribeAll();
+        this.pullWinSizeReactable.UnsubscribeAll();
 
         this.cachedStringProps.Clear();
         this.cachedIntProps.Clear();
         this.cachedBoolProps.Clear();
-
-        if (this.inputContext is not null)
-        {
-            this.inputContext.Keyboards[0].KeyDown -= KeyboardInput_KeyDown;
-            this.inputContext.Keyboards[0].KeyUp -= KeyboardInput_KeyUp;
-            this.inputContext.Mice[0].MouseDown -= MouseInput_MouseDown;
-            this.inputContext.Mice[0].MouseUp -= MouseInput_MouseUp;
-            this.inputContext.Mice[0].MouseMove -= MouseMove_MouseMove;
-            this.inputContext.Mice[0].Scroll -= MouseInput_MouseScroll;
-        }
 
         this.silkWindow.Load -= Window_Load;
         this.silkWindow.Update -= Window_Update;
@@ -605,7 +487,7 @@ internal sealed class WgpuWindow : VelaptorIWindow
         var mainDisplay = this.systemDisplayService.MainDisplay;
 
         float ToDisplayScale(float value) => value * mainDisplay.HorizontalDPI /
-                   (this.platform.CurrentPlatform == OSPlatform.OSX ? 72f : 96f);
+                                             (this.platform.CurrentPlatform == OSPlatform.OSX ? 72f : 96f);
 
         var halfWidth = ToDisplayScale(Width / 2f);
         var halfHeight = ToDisplayScale(Height / 2f);
@@ -632,15 +514,12 @@ internal sealed class WgpuWindow : VelaptorIWindow
                                             this.inputContext.Mice[0].Cursor.CursorMode == CursorMode.Normal,
                 setterWhenNotCaching: value =>
                 {
-                    if (this.inputContext is null)
+                    if (this.inputContext is null || this.inputContext.Mice.Count <= 0)
                     {
                         return;
                     }
 
-                    foreach (var mouse in this.inputContext.Mice)
-                    {
-                        mouse.Cursor.CursorMode = value ? CursorMode.Normal : CursorMode.Hidden;
-                    }
+                    this.inputContext.Mice[0].Cursor.CursorMode = value ? CursorMode.Normal : CursorMode.Hidden;
                 }));
 
         this.cachedWindowState = new CachedValue<StateOfWindow>(

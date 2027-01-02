@@ -14,5 +14,5 @@ internal static class PullNotifications
     /// <summary>
     /// Gets the unique <see cref="Guid"/> for pull notifications of when requesting the size of the window.
     /// </summary>
-    public static Guid GetWindowSizeId { get; } = new ("76bef3ba-a4c8-49c8-9842-9fa4e3bd7692");
+    public static Guid GetWindowSizeId { get; } = new("76bef3ba-a4c8-49c8-9842-9fa4e3bd7692");
 }

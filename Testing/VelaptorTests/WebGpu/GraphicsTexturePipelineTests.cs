@@ -300,5 +300,5 @@ public class GraphicsTexturePipelineTests
     /// Creates a new instance of <see cref="GraphicsTexturePipeline"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private GraphicsTexturePipeline CreateSystemUnderTest() => new (this.mockGrfxDevice, this.mockSurface, this.mockShader);
+    private GraphicsTexturePipeline CreateSystemUnderTest() => new(this.mockGrfxDevice, this.mockSurface, this.mockShader);
 }

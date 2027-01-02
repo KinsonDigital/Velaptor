@@ -8,13 +8,13 @@ using System;
 using System.Drawing;
 using System.Linq;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Content.Fonts;
 using Velaptor.Factories;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Used to test whether text is properly rendered to the screen.

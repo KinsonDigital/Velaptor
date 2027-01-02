@@ -16,6 +16,7 @@ internal sealed class LoggingService : ILoggingService
     private readonly IFileLoggerService fileLoggerService;
     private readonly IEventLoggerService eventLoggerService;
     private readonly IPath path;
+    private readonly IDebugService debugService;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="LoggingService"/> class.
@@ -25,24 +26,28 @@ internal sealed class LoggingService : ILoggingService
     /// <param name="fileLoggerService">Logs messages to a file.</param>
     /// <param name="eventLoggerService">Logs events to the console or a file.</param>
     /// <param name="path">Processes directory and file paths.</param>
+    /// <param name="debugService">Provides debug related services.</param>
     public LoggingService(
         IAppSettingsService appSettingsService,
         IConsoleLoggerService consoleLoggerService,
         IFileLoggerService fileLoggerService,
         IEventLoggerService eventLoggerService,
-        IPath path)
+        IPath path,
+        IDebugService debugService)
     {
         ArgumentNullException.ThrowIfNull(appSettingsService);
         ArgumentNullException.ThrowIfNull(consoleLoggerService);
         ArgumentNullException.ThrowIfNull(fileLoggerService);
         ArgumentNullException.ThrowIfNull(eventLoggerService);
         ArgumentNullException.ThrowIfNull(path);
+        ArgumentNullException.ThrowIfNull(debugService);
 
         this.appSettingsService = appSettingsService;
         this.consoleLoggerService = consoleLoggerService;
         this.fileLoggerService = fileLoggerService;
         this.eventLoggerService = eventLoggerService;
         this.path = path;
+        this.debugService = debugService;
     }
 
     /// <inheritdoc/>
@@ -125,4 +130,7 @@ internal sealed class LoggingService : ILoggingService
 
     /// <inheritdoc/>
     public void Event(string eventName, string msg) => this.eventLoggerService.Event(eventName, msg);
+
+    /// <inheritdoc/>
+    public void DebugWriteLine(string value) => this.debugService.WriteLine(value);
 }

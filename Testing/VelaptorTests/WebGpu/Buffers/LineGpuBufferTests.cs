@@ -170,5 +170,5 @@ public class LineGpuBufferTests
     /// Creates a new instance of <see cref="LineGpuBuffer"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private LineGpuBuffer CreateSystemUnderTest() => new (this.mockDevice, this.mockReactableFactory);
+    private LineGpuBuffer CreateSystemUnderTest() => new(this.mockDevice, this.mockReactableFactory);
 }

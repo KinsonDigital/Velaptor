@@ -29,7 +29,7 @@ public class LineBatchItemTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<Vector2, Vector2, Color, float, string, bool> IsEmptyTestData =>
-        new ()
+        new()
         {
             // p1, p2, color, thickness, TEST NAME, Expected
             { Vector2.Zero, Vector2.Zero, Color.Empty, 0f, "Fully Empty", true },

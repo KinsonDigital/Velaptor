@@ -17,7 +17,7 @@ internal sealed class GlfwDisplays : IDisplays
     private readonly bool glfwInitialized;
     private readonly IGlfwInvoker glfwInvoker;
     private readonly IPlatform platform;
-    private readonly List<SystemDisplay> displays = new ();
+    private readonly List<SystemDisplay> displays = new();
     private bool isDisposed;
 
     /// <summary>

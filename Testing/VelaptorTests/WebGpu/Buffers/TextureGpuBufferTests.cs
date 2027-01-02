@@ -316,5 +316,5 @@ public class TextureGpuBufferTests
     /// Creates a new instance of <see cref="TextureGpuBuffer"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private TextureGpuBuffer CreateSystemUnderTest() => new (this.mockDevice, this.mockReactableFactory);
+    private TextureGpuBuffer CreateSystemUnderTest() => new(this.mockDevice, this.mockReactableFactory);
 }

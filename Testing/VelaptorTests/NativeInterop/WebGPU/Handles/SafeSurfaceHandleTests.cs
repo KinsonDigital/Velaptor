@@ -7,7 +7,6 @@ namespace VelaptorTests.NativeInterop.WebGpu.Handles;
 using System;
 using NSubstitute;
 using Shouldly;
-using Silk.NET.WebGPU;
 using Silk.NET.Windowing;
 using Velaptor.NativeInterop.WebGpu;
 using Velaptor.NativeInterop.WebGpu.Handles;
@@ -30,7 +29,7 @@ public sealed class SafeSurfaceHandleTests
     public SafeSurfaceHandleTests()
     {
         this.mockWgpuInvoker = Substitute.For<IWgpuInvoker>();
-        this.mockWgpuInvoker.CreateWebGpuSurface(Arg.Any<WebGPU>(), Arg.Any<IWindow>(), Arg.Any<SafeInstanceHandle>())
+        this.mockWgpuInvoker.CreateWebGpuSurface(Arg.Any<IWindow>(), Arg.Any<SafeInstanceHandle>())
             .Returns(UnsafeSurfaceHandle);
 
         this.mockWindow = Substitute.For<IWindow>();
@@ -84,7 +83,7 @@ public sealed class SafeSurfaceHandleTests
     public void Dispose_WithInvalidHandle_DoesNotUnconfigureOrReleaseHandle()
     {
         // Arrange
-        this.mockWgpuInvoker.CreateWebGpuSurface(Arg.Any<WebGPU>(), Arg.Any<IWindow>(), Arg.Any<SafeInstanceHandle>())
+        this.mockWgpuInvoker.CreateWebGpuSurface(Arg.Any<IWindow>(), Arg.Any<SafeInstanceHandle>())
             .Returns(nint.Zero);
         var sut = new SafeSurfaceHandle(this.mockWgpuInvoker, this.mockWindow, this.instanceHandle);
 

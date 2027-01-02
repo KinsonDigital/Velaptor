@@ -29,20 +29,6 @@ public class PushNotificationsTests
     }
 
     [Fact]
-    public void MouseStateChangedId_WhenGettingValue_ReturnsCorrectResult()
-    {
-        // Arrange & Act & Assert
-        PushNotifications.MouseStateChangedId.ToString().ShouldBe("b63c2dcd-3ce4-475e-b574-8951413ff381");
-    }
-
-    [Fact]
-    public void KeyboardStateChangedId_WhenGettingValue_ReturnsCorrectResult()
-    {
-        // Arrange & Act & Assert
-        PushNotifications.KeyboardStateChangedId.ToString().ShouldBe("a18686c8-10c9-4ba9-afaf-ceea77c130e2");
-    }
-
-    [Fact]
     public void TextureDisposedId_WhenGettingValue_ReturnsCorrectResult()
     {
         // Arrange & Act & Assert

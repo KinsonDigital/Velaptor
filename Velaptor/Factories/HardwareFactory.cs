@@ -20,13 +20,19 @@ public static class HardwareFactory
     /// Gets a keyboard object.
     /// </summary>
     /// <returns>The keyboard singleton object.</returns>
-    public static IAppInput<KeyboardState> GetKeyboard() => IoC.Container.GetInstance<IAppInput<KeyboardState>>();
+    public static IKeyboard GetKeyboard() => IoC.Container.GetInstance<IKeyboard>();
 
     /// <summary>
     /// Gets a mouse object.
     /// </summary>
     /// <returns>The keyboard singleton object.</returns>
-    public static IAppInput<MouseState> GetMouse() => IoC.Container.GetInstance<IAppInput<MouseState>>();
+    public static IMouse GetMouse() => IoC.Container.GetInstance<IMouse>();
+
+    /// <summary>
+    /// Gets a game controller object.
+    /// </summary>
+    /// <returns>The game controller singleton object.</returns>
+    public static IGameController GetGameController() => IoC.Container.GetInstance<IGameController>();
 
     /// <summary>
     /// Gets all the displays in the system.
@@ -36,7 +42,7 @@ public static class HardwareFactory
     {
         var displayService = IoC.Container.GetInstance<ISystemDisplayService>();
 
-        return [..displayService.Displays];
+        return [.. displayService.Displays];
     }
 
     /// <summary>

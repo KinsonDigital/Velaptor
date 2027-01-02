@@ -7,7 +7,6 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Factories;
@@ -15,6 +14,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Used to test whether lines are properly rendered to the screen.
@@ -25,8 +25,8 @@ public class LineRenderingScene : SceneBase
     private const float LineMoveSpeed = 200f;
     private readonly BackgroundManager backgroundManager;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState>? mouse;
-    private readonly IAppInput<KeyboardState>? keyboard;
+    private readonly IMouse? mouse;
+    private readonly IKeyboard? keyboard;
     private Line line;
     private MouseState currentMouseState;
     private KeyboardState currentKeyState;

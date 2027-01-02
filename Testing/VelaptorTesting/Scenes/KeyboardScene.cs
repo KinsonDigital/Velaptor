@@ -6,11 +6,11 @@ namespace VelaptorTesting.Scenes;
 
 using System.Numerics;
 using System.Text;
-using Velum;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>
@@ -19,11 +19,11 @@ using VelUpdatable = Velaptor.IUpdatable;
 public class KeyboardScene : SceneBase
 {
     private const string Instructions = "Hit a key on the keyboard to see if it is correct.";
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblInstructions;
     private readonly Label lblDownKeys;
-    private readonly StringBuilder downKeyText = new (Instructions);
+    private readonly StringBuilder downKeyText = new(Instructions);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KeyboardScene"/> class.

@@ -366,3 +366,7 @@ coverage.xml
 
 # Ignore sarif files
 *.sarif
+
+# Ignore files created by Velaptor
+**/VelaptorTesting/logs/log-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9].txt
+**/VelaptorTesting/app-settings.json

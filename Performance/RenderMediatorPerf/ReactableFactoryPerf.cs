@@ -136,14 +136,6 @@ internal sealed class ReactableFactoryPerf : IReactableFactory
         throw new NotImplementedException("Not needed for perf testing");
 
     /// <inheritdoc/>
-    public IPushReactable<MouseStateData> CreateMouseReactable() =>
-        throw new NotImplementedException("Not needed for perf testing");
-
-    /// <inheritdoc/>
-    public IPushReactable<KeyboardKeyStateData> CreateKeyboardReactable() =>
-        throw new NotImplementedException("Not needed for perf testing");
-
-    /// <inheritdoc/>
     public IPushReactable<DisposeTextureData> CreateDisposeTextureReactable() =>
         throw new NotImplementedException("Not needed for perf testing");
 

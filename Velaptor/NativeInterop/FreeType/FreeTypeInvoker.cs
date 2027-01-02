@@ -5,9 +5,9 @@
 namespace Velaptor.NativeInterop.FreeType;
 
 using System;
-using System.Numerics;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using System.Numerics;
 using System.Runtime.InteropServices;
 using ExtensionMethods;
 using FreeTypeSharp;
@@ -23,7 +23,7 @@ using Guards;
 [SuppressMessage("ReSharper", "InconsistentNaming", Justification = "Param naming to match original library.")]
 internal sealed class FreeTypeInvoker : IFreeTypeInvoker
 {
-    private readonly FreeTypeLibrary library = new ();
+    private readonly FreeTypeLibrary library = new();
     private FreeTypeFaceFacade? facade;
 
     /// <inheritdoc/>

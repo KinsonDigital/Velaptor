@@ -175,5 +175,5 @@ public class AppSettingsServiceTests
     /// </summary>
     /// <returns>The instance to test.</returns>
     private AppSettingsService CreateService()
-        => new (this.mockJsonService, this.mockDirService, this.mockFile, this.mockPath);
+        => new(this.mockJsonService, this.mockDirService, this.mockFile, this.mockPath);
 }

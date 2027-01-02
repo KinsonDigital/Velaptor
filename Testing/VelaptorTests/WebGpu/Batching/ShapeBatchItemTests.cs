@@ -31,7 +31,7 @@ public class ShapeBatchItemTests
     /// </summary>
     /// <returns>The test data.</returns>
     public static TheoryData<Vector2, (float, float), Color, bool, float, CornerRadius, ColorGradient, (Color, Color), string, bool> IsEmptyData =>
-        new ()
+        new()
     {
          // Position, Size, Color, IsSolid, BorderThickness, CornerRadius, GradientType, Gradients, TEST NAME, Expected Result
          { Vector2.Zero, (0f, 0f), Color.Empty, false, 0f, CornerRadius.Empty(), ColorGradient.None, (Color.Empty, Color.Empty), "Fully Empty", true },

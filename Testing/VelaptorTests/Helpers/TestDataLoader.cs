@@ -16,12 +16,10 @@ using Xunit;
 /// </summary>
 public static class TestDataLoader
 {
-    private const char WinDirSeparatorChar = '\\';
-    private const char CrossPlatDirSeparatorChar = '/';
-    private const string TestDataFolderName = "SampleTestData";
-    private static readonly string RootDirPath = $"{Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)}"
-                                                     .Replace(WinDirSeparatorChar, CrossPlatDirSeparatorChar) +
-                                                 $"{CrossPlatDirSeparatorChar}{TestDataFolderName}";
+    private static readonly string SampleTestDataDirName = "SampleTestData";
+    private static readonly string RootDirPath = $"{Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)}" +
+                                                 $"{Path.AltDirectorySeparatorChar}{SampleTestDataDirName}";
+    public static string TestDataFolderName { get; set; } = SampleTestDataDirName;
 
     /// <summary>
     /// Loads JSON formatted test data and returns it as type a list of type <typeparamref name="T"/>.
@@ -58,8 +56,7 @@ public static class TestDataLoader
             Assert.Fail($"{loadTestDataPrefix}The file name '{fileName}' must be a file name with an extension.");
         }
 
-        relativeDirPath = relativeDirPath.Replace(WinDirSeparatorChar, CrossPlatDirSeparatorChar);
-        relativeDirPath = relativeDirPath.TrimStart(CrossPlatDirSeparatorChar);
+        relativeDirPath = relativeDirPath.TrimStart(Path.DirectorySeparatorChar).TrimStart(Path.AltDirectorySeparatorChar);
 
         relativeDirPath = Path.HasExtension(relativeDirPath)
             ? Path.GetDirectoryName(relativeDirPath)
@@ -67,24 +64,24 @@ public static class TestDataLoader
 
         // Add a directory separator if one does not exist
         relativeDirPath = Path.EndsInDirectorySeparator(relativeDirPath)
-            ? relativeDirPath
+            ? relativeDirPath[..^1]
             : $"{relativeDirPath}";
 
-        var fullDirPath = $"{RootDirPath}{CrossPlatDirSeparatorChar}{relativeDirPath}";
+        var fullDirPath = $"{RootDirPath}{Path.AltDirectorySeparatorChar}{relativeDirPath}";
 
         if (!Directory.Exists(fullDirPath))
         {
             Assert.Fail($"{loadTestDataPrefix}The directory path '{fullDirPath}' does not exist.");
         }
 
-        var fullTestDataFilePath = $"{fullDirPath}{CrossPlatDirSeparatorChar}{fileName}";
+        var fullTestDataFilePath = $"{fullDirPath}{fileName}";
 
         if (!File.Exists(fullTestDataFilePath))
         {
             Assert.Fail($"{loadTestDataPrefix}The test data file path '{fullTestDataFilePath}' does not exist.");
         }
 
-        var testJSONData = File.ReadAllText(fullTestDataFilePath);
+        var testData = File.ReadAllText(fullTestDataFilePath);
 
         var settings = new JsonSerializerSettings
         {
@@ -94,13 +91,17 @@ public static class TestDataLoader
             },
         };
 
-        var result = JsonConvert.DeserializeObject<T>(testJSONData, settings);
+        var isString = typeof(T) == typeof(string);
 
-        if (result is null)
+        if (isString)
         {
-            throw new Exception("Test data failed to load.");
+            return (T)(object)testData;
         }
+        else
+        {
+            var result = JsonConvert.DeserializeObject<T>(testData, settings) ?? throw new Exception("Test data failed to load.");
 
-        return result;
+            return result;
+        }
     }
 }

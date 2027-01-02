@@ -36,10 +36,33 @@ public class NativeInputFactoryTests
     public void Ctor_WithNonNullWindowFactoryParam_DoesNotThrowException()
     {
         // Arrange & Act
-        var act = () => _ = new NativeInputFactory(Substitute.For<IWindow>());
+        var act = () =>
+        {
+            return _ = new NativeInputFactory(Substitute.For<IWindow>());
+        };
 
         // Assert
         Should.NotThrow(act);
+    }
+    #endregion
+
+    #region Method Tests
+    [Fact]
+    public void CreateInput_WhenAlreadyDisposed_ThrowsException()
+    {
+        // Arrange
+        var sut = new NativeInputFactory(Substitute.For<IWindow>());
+        sut.Dispose();
+
+        // Act
+        var act = () =>
+        {
+            sut.CreateInput();
+        };
+
+        // Assert
+        act.ShouldThrow<ObjectDisposedException>()
+            .Message.ShouldBe("Cannot access a disposed object.\nObject name: 'Velaptor.Factories.NativeInputFactory'.");
     }
     #endregion
 }

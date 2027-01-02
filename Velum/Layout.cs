@@ -317,7 +317,6 @@ public sealed class Layout : Control
         // Example:
         //    P1 = new Vector2(this.area.Left - halfBorderThickness, this.area.Top),
         //    P2 = new Vector2(this.area.Left - halfBorderThickness, this.area.Bottom),
-
         const float halfBorderThickness = BorderThickness / 2f;
 
         this.leftLine = new Line

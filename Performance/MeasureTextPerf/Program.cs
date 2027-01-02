@@ -3,7 +3,10 @@
 // </copyright>
 
 // ReSharper disable once RedundantUsingDirective
+#pragma warning disable IDE0079 // Remove unnecessary suppression
 #pragma warning disable SA1200
+#pragma warning disable IDE0005
+
 using BenchmarkDotNet.Running;
 using MeasureTextPerf;
 

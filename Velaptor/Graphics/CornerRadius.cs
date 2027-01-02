@@ -70,7 +70,7 @@ public readonly record struct CornerRadius
     /// Returns an empty <see cref="CornerRadius"/> instance.
     /// </summary>
     /// <returns>The empty instance.</returns>
-    public static CornerRadius Empty() => new (0f);
+    public static CornerRadius Empty() => new(0f);
 
     /// <summary>
     /// Sets the top left corner value of the given <paramref name="cornerRadius"/> to the given <paramref name="value"/>.
@@ -79,7 +79,7 @@ public readonly record struct CornerRadius
     /// <param name="value">The value to set.</param>
     /// <returns>The corner radius with the updated value.</returns>
     public static CornerRadius SetTopLeft(CornerRadius cornerRadius, float value)
-        => new (value, cornerRadius.TopRight, cornerRadius.BottomRight, cornerRadius.BottomLeft);
+        => new(value, cornerRadius.TopRight, cornerRadius.BottomRight, cornerRadius.BottomLeft);
 
     /// <summary>
     /// Sets the bottom left corner value of the given <paramref name="cornerRadius"/> to the given <paramref name="value"/>.
@@ -88,7 +88,7 @@ public readonly record struct CornerRadius
     /// <param name="value">The value to set.</param>
     /// <returns>The corner radius with the updated value.</returns>
     public static CornerRadius SetBottomLeft(CornerRadius cornerRadius, float value)
-        => new (cornerRadius.TopLeft, cornerRadius.TopRight, cornerRadius.BottomRight, value);
+        => new(cornerRadius.TopLeft, cornerRadius.TopRight, cornerRadius.BottomRight, value);
 
     /// <summary>
     /// Sets the bottom right corner value of the given <paramref name="cornerRadius"/> to the given <paramref name="value"/>.
@@ -97,7 +97,7 @@ public readonly record struct CornerRadius
     /// <param name="value">The value to set.</param>
     /// <returns>The corner radius with the updated value.</returns>
     public static CornerRadius SetBottomRight(CornerRadius cornerRadius, float value)
-        => new (cornerRadius.TopLeft, cornerRadius.TopRight, value, cornerRadius.BottomLeft);
+        => new(cornerRadius.TopLeft, cornerRadius.TopRight, value, cornerRadius.BottomLeft);
 
     /// <summary>
     /// Sets the top right corner value of the given <paramref name="cornerRadius"/> to the given <paramref name="value"/>.
@@ -106,7 +106,7 @@ public readonly record struct CornerRadius
     /// <param name="value">The value to set.</param>
     /// <returns>The corner radius with the updated value.</returns>
     public static CornerRadius SetTopRight(CornerRadius cornerRadius, float value)
-        => new (cornerRadius.TopLeft, value, cornerRadius.BottomRight, cornerRadius.BottomLeft);
+        => new(cornerRadius.TopLeft, value, cornerRadius.BottomRight, cornerRadius.BottomLeft);
 
     /// <summary>
     /// Returns a value indicating if the <see cref="CornerRadius"/> is empty.

@@ -7,7 +7,6 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Factories;
@@ -15,6 +14,7 @@ using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 using VelUpdatable = Velaptor.IUpdatable;
 
 /// <summary>
@@ -23,7 +23,7 @@ using VelUpdatable = Velaptor.IUpdatable;
 public class NonAnimatedGraphicsScene : SceneBase
 {
     private const int WindowPadding = 100;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly ITextureRenderer textureRenderer;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
@@ -102,7 +102,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.FlipHorizontally => RenderEffects.None,
                 RenderEffects.FlipBothDirections => RenderEffects.FlipVertically,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -112,7 +112,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.None => RenderEffects.FlipHorizontally,
                 RenderEffects.FlipVertically => RenderEffects.FlipBothDirections,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -122,7 +122,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.None => RenderEffects.FlipVertically,
                 RenderEffects.FlipHorizontally => RenderEffects.FlipBothDirections,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 
@@ -132,7 +132,7 @@ public class NonAnimatedGraphicsScene : SceneBase
             {
                 RenderEffects.FlipVertically => RenderEffects.None,
                 RenderEffects.FlipBothDirections => RenderEffects.FlipHorizontally,
-                _ => this.renderEffects
+                _ => this.renderEffects,
             };
         }
 

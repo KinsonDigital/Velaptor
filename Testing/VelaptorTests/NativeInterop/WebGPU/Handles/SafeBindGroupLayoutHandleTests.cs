@@ -90,5 +90,5 @@ public sealed class SafeBindGroupLayoutHandleTests
     /// Creates a new <see cref="SafeBindGroupLayoutHandle"/> for testing.
     /// </summary>
     /// <returns>The handle to test.</returns>
-    private SafeBindGroupLayoutHandle CreateHandle() => new (this.mockWgpu, this.validHandle);
+    private SafeBindGroupLayoutHandle CreateHandle() => new(this.mockWgpu, this.validHandle);
 }

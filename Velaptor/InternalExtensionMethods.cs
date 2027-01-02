@@ -14,11 +14,13 @@ using System.Numerics;
 using System.Runtime.CompilerServices;
 using Graphics;
 using Input;
-using WebGpu.Batching;
 using SimpleInjector;
 using SimpleInjector.Diagnostics;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
+using Velaptor.NativeInterop.SDL;
+using Velaptor.NativeInterop.WebGpu;
+using WebGpu.Batching;
 using NETColor = System.Drawing.Color;
 using NETPoint = System.Drawing.Point;
 
@@ -44,15 +46,19 @@ internal static class InternalExtensionMethods
     /// <summary>
     /// Builds a name that represents a location of where an execution took place.
     /// </summary>
-    /// <param name="unused">The object to enable this extension method to be executed anywhere.</param>
+    /// <param name="_">The object to enable this extension method to be executed anywhere.</param>
     /// <param name="postFixValue">The value to add to the end of the name.</param>
     /// <param name="memberName">The name of the member invoked this method.</param>
     /// <returns>The formatted member name of where this was invoked.</returns>
     /// <exception cref="Exception">Occurs if the stack frame is null.</exception>
-    [SuppressMessage("ReSharper", "UnusedParameter.Global", Justification = "Helper method.")]
     [ExcludeFromCodeCoverage]
     public static string GetExecutionMemberName(
-        this object unused,
+#pragma warning disable SA1313 // Parameter names should begin with lower-case letter
+#pragma warning disable SA1114 // Parameter list should follow declaration
+        this object _,
+#pragma warning restore SA1114 // Parameter list should follow declaration
+#pragma warning restore SA1313 // Parameter names should begin with lower-case letter
+
         string postFixValue = "",
         [CallerMemberName] string memberName = "")
     {
@@ -213,12 +219,21 @@ internal static class InternalExtensionMethods
     /// <param name="container">The container that holds the registrations.</param>
     /// <returns>The list of disposable registration types.</returns>
     [ExcludeFromCodeCoverage(Justification = $"Cannot test due to interaction with '{nameof(IoC)}' container.")]
-    public static ImmutableArray<Type> GetDisposableRegistrations(this Container container) =>
-    [
-        ..container.GetCurrentRegistrations()
-            .Where(r => typeof(IDisposable).IsAssignableFrom(r.ServiceType))
-            .Select(r => r.ServiceType)
-    ];
+    public static ImmutableArray<Type> GetDisposableRegistrations(this Container container)
+    {
+        // Do not include 'IWgpuInvoker' and 'ISdlInvoker' in the disposable list.
+        // This is because WGPU needs to be disposed of last, and SDL
+        // should not be created, just to be disposed in 'IoC.DisposeOfRegisteredTypes()'.
+        // If a game never uses the game controller class, sdl is not used. So this prevents
+        // us from creating it just to immediately disposing of it.
+        var registrations = container.GetCurrentRegistrations()
+            .Where(r => typeof(IDisposable).IsAssignableFrom(r.ServiceType) &&
+                r.ServiceType != typeof(ISdlInvoker) &&
+                r.ServiceType != typeof(IWgpuInvoker))
+            .Select(r => r.ServiceType).ToImmutableArray();
+
+        return registrations;
+    }
 
     /// <summary>
     /// Disposes of the given <paramref name="type"/> in the <see cref="SimpleInjector"/>/<see cref="Container"/>.
@@ -317,7 +332,7 @@ internal static class InternalExtensionMethods
     /// </summary>
     /// <param name="value">The value to convert.</param>
     /// <returns>The <see cref="Vector2"/> result.</returns>
-    public static Vector2 ToVector2(this NETPoint value) => new (value.X, value.Y);
+    public static Vector2 ToVector2(this NETPoint value) => new(value.X, value.Y);
 
     /// <summary>
     /// Converts the given <paramref name="value"/> from the type <see cref="Vector2"/> to the type <see cref="NETPoint"/>.
@@ -329,7 +344,7 @@ internal static class InternalExtensionMethods
     ///     integer components of a <see cref="NETPoint"/> could result in a loss of information.
     ///     Regular casting rules apply.
     /// </remarks>
-    public static NETPoint ToPoint(this Vector2 value) => new ((int)value.X, (int)value.Y);
+    public static NETPoint ToPoint(this Vector2 value) => new((int)value.X, (int)value.Y);
 
     /// <summary>
     /// Dequeues the given <paramref name="queue"/> of items until the <paramref name="untilPredicate"/> returns true.
@@ -407,7 +422,7 @@ internal static class InternalExtensionMethods
     }
 
     /// <summary>
-    /// Returns the index of the first occurence of an item that matches the given <paramref name="predicate"/> result.
+    /// Returns the index of the first occurrence of an item that matches the given <paramref name="predicate"/> result.
     /// </summary>
     /// <param name="items">The items to check.</param>
     /// <param name="predicate">Indicates whether if the item index should be returned.</param>
@@ -529,7 +544,7 @@ internal static class InternalExtensionMethods
     /// <param name="rect">The circle shape to convert.</param>
     /// <returns>The batch item.</returns>
     public static ShapeBatchItem ToBatchItem(this RectShape rect) =>
-        new (rect.Position,
+        new(rect.Position,
             rect.Width,
             rect.Height,
             rect.Color,
@@ -546,7 +561,7 @@ internal static class InternalExtensionMethods
     /// <param name="circle">The circle shape to convert.</param>
     /// <returns>The batch item.</returns>
     public static ShapeBatchItem ToBatchItem(this CircleShape circle) =>
-        new (circle.Position,
+        new(circle.Position,
             circle.Diameter,
             circle.Diameter,
             circle.Color,
@@ -556,4 +571,39 @@ internal static class InternalExtensionMethods
             circle.GradientType,
             circle.GradientStart,
             circle.GradientStop);
+
+    /// <summary>
+    /// Returns a value indicating if the given <paramref name="value"/> a valid value.
+    /// </summary>
+    /// <param name="value">The value to check.</param>
+    /// <typeparam name="T">The enumeration to check.</typeparam>
+    /// <returns>True if valid; false otherwise.</returns>
+    public static bool IsValid<T>(this T value)
+        where T : struct, Enum
+    {
+        var longValue = ToUInt64(value);
+
+        return (longValue & ~EnumCache<T>.AllEnumsMask) == 0;
+    }
+
+    /// <summary>
+    /// Converts the enum of type <typeparamref name="T"/> to an 64 bit unsigned integer.
+    /// </summary>
+    /// <typeparam name="T">The enum type.</typeparam>
+    /// <param name="value">The enum to convert.</param>
+    /// <returns>The integer value.</returns>
+    /// <exception cref="NotSupportedException">
+    /// Thrown when the enum is not 1, 2, 4, or 8 bytes in size.
+    /// </exception>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ulong ToUInt64<T>(this T value)
+        where T : struct, Enum => Unsafe.SizeOf<T>() switch
+        {
+            // Unsafe.As avoids boxing by treating the enum as its underlying 64-bit integer
+            1 => Unsafe.As<T, byte>(ref value),
+            2 => Unsafe.As<T, ushort>(ref value),
+            4 => Unsafe.As<T, uint>(ref value),
+            8 => Unsafe.As<T, ulong>(ref value),
+            _ => throw new NotSupportedException("Enum size not supported."),
+        };
 }

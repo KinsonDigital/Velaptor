@@ -8,13 +8,13 @@ using System;
 using System.ComponentModel;
 using System.Drawing;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Graphics;
 using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Tests out layered rendering with rectangles.
@@ -27,7 +27,7 @@ public class LayeredRectRenderingScene : SceneBase
     private const int RectHeight = 200;
     private const RenderLayer BlueLayer = RenderLayer.Two;
     private const RenderLayer OrangeLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly BackgroundManager backgroundManager;
     private RectShape orangeRect;
     private RectShape whiteRect;
@@ -181,7 +181,7 @@ public class LayeredRectRenderingScene : SceneBase
                 RenderLayer.One => RenderLayer.Three,
                 RenderLayer.Three => RenderLayer.Five,
                 RenderLayer.Five => RenderLayer.One,
-                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer))
+                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer)),
             };
         }
     }

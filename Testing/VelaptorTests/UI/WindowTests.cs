@@ -19,7 +19,6 @@ using Velaptor.Graphics.Renderers;
 using Velaptor.Input;
 using Velaptor.Scene;
 using Velaptor.UI;
-using Velaptor.WebGpu.Batching;
 using Xunit;
 
 /// <summary>
@@ -33,7 +32,7 @@ public class WindowTests : TestsBase
     private readonly IContentManager mockContentManager;
     private readonly ITextRenderer mockTextRenderer;
     private readonly IFont mockFont;
-    private readonly IAppInput<KeyboardState> mockKeyboard;
+    private readonly IKeyboard mockKeyboard;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="WindowTests"/> class.
@@ -49,7 +48,7 @@ public class WindowTests : TestsBase
         this.mockContentManager.LoadFont(Arg.Any<string>(), Arg.Any<uint>()).Returns(this.mockFont);
 
         this.mockTextRenderer = Substitute.For<ITextRenderer>();
-        this.mockKeyboard = Substitute.For<IAppInput<KeyboardState>>();
+        this.mockKeyboard = Substitute.For<IKeyboard>();
 
         this.mockWindow = Substitute.For<IWindow>();
         this.mockWindow.SceneManager.Returns(this.mockSceneManager);
@@ -705,7 +704,7 @@ public class WindowTests : TestsBase
     /// of testing the abstract <see cref="Window"/> class.
     /// </summary>
     /// <returns>The instance used for testing.</returns>
-    private WindowFake CreateSystemUnderTest() => new (
+    private WindowFake CreateSystemUnderTest() => new(
         this.mockWindow,
         this.mockBatcher,
         this.mockContentManager,

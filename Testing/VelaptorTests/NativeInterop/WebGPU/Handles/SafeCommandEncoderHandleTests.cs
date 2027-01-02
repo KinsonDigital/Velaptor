@@ -93,5 +93,5 @@ public sealed class SafeCommandEncoderHandleTests
     /// <param name="handle">The native handle.</param>
     /// <returns>The instance to test.</returns>
     private SafeCommandEncoderHandle CreateCommandEncoderHandle(nint handle)
-        => new (this.mockWgpu, handle);
+        => new(this.mockWgpu, handle);
 }

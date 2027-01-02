@@ -8,10 +8,10 @@ using System;
 using System.Globalization;
 using System.IO;
 using System.Numerics;
-using Velum;
 using Velaptor;
 using Velaptor.Content;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Tests out audio functionality using the new Velum controls.

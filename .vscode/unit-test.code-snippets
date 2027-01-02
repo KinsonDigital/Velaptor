@@ -1,0 +1,66 @@
+{
+	// Place your Release Notes workspace snippets here. Each snippet is defined under a snippet name and has a scope, prefix, body and 
+	// description. Add comma separated ids of the languages where the snippet is applicable in the scope field. If scope 
+	// is left empty or omitted, the snippet gets applied to all languages. The prefix is what is 
+	// used to trigger the snippet and the body will be expanded and inserted. Possible variables are: 
+	// $1, $2 for tab stops, $0 for the final cursor position, and ${1:label}, ${2:another} for placeholders. 
+	// Placeholders with the same ids are connected.
+	// Example:
+	// "Print to console": {
+	// 	"scope": "javascript,typescript",
+	// 	"prefix": "log",
+	// 	"body": [
+	// 		"console.log('$1');",
+	// 		"$2"
+	// 	],
+	// 	"description": "Log output to console"
+	// }
+
+    "XUnit Ctor Null Param": {
+        "scope": "csharp",
+        "prefix": "xunit-ctor-null-param",
+        "body": [
+            "[Fact]",
+            "public void Ctor_WithNull${1:PARAM-NAME}Param_ThrowsException()",
+            "{",
+                "\t// Arrange & Act",
+                "\tvar act = () =>",
+                "\t{",
+                    "\t\t_ = new ${2:CLASS-NAME}();",
+                "\t};",
+                "",
+                "\t// Assert",
+                "\tvar exception = act.ShouldThrow<ArgumentNullException>();",
+                "\texception.Message.ShouldBe(\"Value cannot be null. (Parameter '${0}${1:PARAM-NAME}')\");",
+            "}",
+        ]
+    },
+    "XUnit Method Test": {
+        "scope": "csharp",
+        "prefix": "xunit-method-test",
+        "body": [
+            "[Fact]",
+            "public void ${1:MEMBER}_${2:SCENARIO}_${3:EXPECTED-RESULT}()",
+            "{",
+                "\t// Arrange",
+                "\t${0}",
+                "\t// Act",
+                "\t\t",
+                "\t// Assert",
+                "",
+            "}",
+        ]
+    },
+    "XUnit SUS": {
+        "scope": "csharp",
+        "prefix": "xunit-sus",
+        "body": [
+            "/// <summary>",
+            "/// Creates a new instance of <see cref=\"GameController\"/> for the purpose of testing.",
+            "/// </summary>",
+            "/// <returns>The instance to test.</returns>",
+            "private ${1:CLASS} CreateSystemUnderTest() =>",
+                "\tnew (${0});",
+        ]
+    },
+}

@@ -25,7 +25,7 @@ public class LayeredTextRenderingScene : SceneBase
     private const float Speed = 100f;
     private const RenderLayer OrangeLayer = RenderLayer.Two;
     private const RenderLayer BlueLayer = RenderLayer.Four;
-    private readonly IAppInput<KeyboardState>? keyboard;
+    private readonly IKeyboard? keyboard;
     private readonly IContentManager contentManager;
     private readonly BackgroundManager backgroundManager;
     private ITextRenderer? textRenderer;
@@ -199,7 +199,7 @@ public class LayeredTextRenderingScene : SceneBase
                 RenderLayer.One => RenderLayer.Three,
                 RenderLayer.Three => RenderLayer.Five,
                 RenderLayer.Five => RenderLayer.One,
-                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer))
+                _ => throw new InvalidEnumArgumentException($"this.{nameof(this.whiteLayer)}", (int)this.whiteLayer, typeof(RenderLayer)),
             };
         }
     }

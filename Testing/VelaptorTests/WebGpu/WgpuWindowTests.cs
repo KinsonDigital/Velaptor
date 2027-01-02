@@ -18,8 +18,6 @@ using Silk.NET.Maths;
 using Silk.NET.Windowing;
 using Velaptor;
 using Velaptor.Factories;
-using Velaptor.Input;
-using Velaptor.Input.Exceptions;
 using Velaptor.NativeInterop.GLFW;
 using Velaptor.ReactableData;
 using Velaptor.Scene;
@@ -27,8 +25,7 @@ using Velaptor.Services;
 using Velaptor.Telemetry;
 using Velaptor.WebGpu;
 using Xunit;
-using SilkMouseButton = Silk.NET.Input.MouseButton;
-using VelaptorButton = Velaptor.Input.MouseButton;
+using ISilkKeyboard = Silk.NET.Input.IKeyboard;
 using SilkWindowBorder = Silk.NET.Windowing.WindowBorder;
 using VelaptorWindowBorder = Velaptor.WindowBorder;
 
@@ -48,8 +45,6 @@ public class WgpuWindowTests
     private readonly ILoggingService mockLoggingService;
     private readonly IFrameMetricsTracker mockMetricsTracker;
     private readonly IPushReactable mockPushReactable;
-    private readonly IPushReactable<MouseStateData> mockMouseReactable;
-    private readonly IPushReactable<KeyboardKeyStateData> mockKeyboardReactable;
     private readonly IPushReactable<ViewPortSizeData> mockViewPortReactable;
     private readonly IPushReactable<WindowSizeData> mockPushWinSizeReactable;
 
@@ -67,16 +62,12 @@ public class WgpuWindowTests
         this.mockSceneManager = Substitute.For<ISceneManager>();
 
         this.mockPushReactable = Substitute.For<IPushReactable>();
-        this.mockMouseReactable = Substitute.For<IPushReactable<MouseStateData>>();
-        this.mockKeyboardReactable = Substitute.For<IPushReactable<KeyboardKeyStateData>>();
         this.mockViewPortReactable = Substitute.For<IPushReactable<ViewPortSizeData>>();
         this.mockPushWinSizeReactable = Substitute.For<IPushReactable<WindowSizeData>>();
         var mockPullWinSizeReactable = Substitute.For<IPullReactable<WindowSizeData>>();
 
         this.mockReactableFactory = Substitute.For<IReactableFactory>();
         this.mockReactableFactory.CreateNoDataPushReactable().Returns(this.mockPushReactable);
-        this.mockReactableFactory.CreateMouseReactable().Returns(this.mockMouseReactable);
-        this.mockReactableFactory.CreateKeyboardReactable().Returns(this.mockKeyboardReactable);
         this.mockReactableFactory.CreateViewPortReactable().Returns(this.mockViewPortReactable);
         this.mockReactableFactory.CreatePushWindowSizeReactable().Returns(this.mockPushWinSizeReactable);
         this.mockReactableFactory.CreatePullWindowSizeReactable().Returns(mockPullWinSizeReactable);
@@ -690,55 +681,10 @@ public class WgpuWindowTests
 
     #region Internal Tests
     [Fact]
-    public void InternalLoad_WhenNoKeyboardsAvailable_ThrowsException()
-    {
-        // Arrange
-        var mockInputContext = Substitute.For<IInputContext>();
-        var keyboards = new List<IKeyboard>([]);
-
-        mockInputContext.Keyboards.Returns(keyboards);
-        this.mockNativeInputFactory.CreateInput().Returns(mockInputContext);
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-
-        // Act
-        var act = () => this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Assert
-        act.ShouldThrow<NoKeyboardException>()
-            .Message.ShouldBe("Input Exception: No connected keyboards are available.");
-    }
-
-    [Fact]
-    public void InternalLoad_WhenNoMiceAreAvailable_ThrowsException()
-    {
-        // Arrange
-        var mockKeyboard = Substitute.For<IKeyboard>();
-        var mockInputContext = Substitute.For<IInputContext>();
-        var keyboards = new List<IKeyboard>([mockKeyboard]);
-        var mice = new List<IMouse>([]);
-
-        mockInputContext.Keyboards.Returns(keyboards);
-        mockInputContext.Mice.Returns(mice);
-        this.mockNativeInputFactory.CreateInput().Returns(mockInputContext);
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-
-        // Act
-        var act = () => this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Assert
-        act.ShouldThrow<NoMouseException>()
-            .Message.ShouldBe("Input Exception: No connected mice are available.");
-    }
-
-    [Fact]
     public void InternalInit_WhenInvoked_InitializesWindow()
     {
         // Arrange
-        (IInputContext mockInputContext, IKeyboard mockKeyboard, IMouse mockMouse) = MockInputContext();
+        (IInputContext mockInputContext, ISilkKeyboard mockKeyboard, IMouse mockMouse) = MockInputContext();
 
         var winResizeInvoked = false;
         var expectedViewPortSize = new ViewPortSizeData { Width = 111, Height = 222 };
@@ -762,14 +708,6 @@ public class WgpuWindowTests
         this.mockSilkWindow.Load += Raise.Event<Action>();
 
         // Assert
-        mockInputContext.Keyboards.ShouldHaveSingleItem();
-        mockKeyboard.Received(1).KeyDown += Arg.Any<Action<IKeyboard, Key, int>>();
-        mockKeyboard.Received(1).KeyUp += Arg.Any<Action<IKeyboard, Key, int>>();
-        mockMouse.Received(1).MouseDown += Arg.Any<Action<IMouse, SilkMouseButton>>();
-        mockMouse.Received(1).MouseUp += Arg.Any<Action<IMouse, SilkMouseButton>>();
-        mockMouse.Received(1).MouseMove += Arg.Any<Action<IMouse, Vector2>>();
-        mockMouse.Received(1).Scroll += Arg.Any<Action<IMouse, ScrollWheel>>();
-
         this.mockPushReactable.Received(1).Push(PushNotifications.SurfaceReconfigureId);
         winResizeInvoked.ShouldBeTrue($"The {nameof(WgpuWindow.WinResize)} is not being invoked.");
         this.mockViewPortReactable.Received(2).Push(PushNotifications.ViewPortSizeChangedId, expectedViewPortSize);
@@ -822,7 +760,6 @@ public class WgpuWindowTests
     public void InternalUpdate_WhenInvoked_ProcessesUpdate()
     {
         // Arrange
-        var expectedMouseData = new MouseStateData { ScrollDirection = MouseScrollDirection.None, ScrollWheelValue = 0, };
         var updateInvoked = false;
 
         var sut = CreateSystemUnderTest();
@@ -838,7 +775,6 @@ public class WgpuWindowTests
 
         // Assert
         updateInvoked.ShouldBeTrue($"The '${nameof(WgpuWindow.Update)}' property was not invoked.");
-        this.mockMouseReactable.Received(1).Push(PushNotifications.MouseStateChangedId, expectedMouseData);
     }
 
     [Fact]
@@ -857,7 +793,6 @@ public class WgpuWindowTests
 
         // Assert
         updateInvoked.ShouldBeFalse($"The '${nameof(WgpuWindow.Update)}' property was invoked.");
-        this.mockMouseReactable.DidNotReceive().Push(PushNotifications.MouseStateChangedId, Arg.Any<MouseStateData>());
     }
 
     [Fact]
@@ -931,136 +866,20 @@ public class WgpuWindowTests
         this.mockMetricsTracker.DidNotReceive().RecordFrame(Arg.Any<double>());
         sut.Fps.ShouldBe(0f);
     }
-
-    [Fact]
-    public void InternalKeyDown_WhenInvoked_ProcessesKeyboardKeyDown()
-    {
-        // Arrange
-        var expectedKeyState = new KeyboardKeyStateData { Key = KeyCode.A, IsDown = true };
-        (IInputContext _, IKeyboard mockKeyboard, IMouse _) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockKeyboard.KeyDown += Raise.Event<Action<IKeyboard, Key, int>>(mockKeyboard, Key.A, 0);
-
-        // Assert
-        this.mockKeyboardReactable.Received(1).Push(PushNotifications.KeyboardStateChangedId, expectedKeyState);
-    }
-
-    [Fact]
-    public void InternalKeyUp_WhenInvoked_ProcessesKeyboardKeyUp()
-    {
-        // Arrange
-        var expectedKeyState = new KeyboardKeyStateData { Key = KeyCode.B, IsDown = false };
-        (IInputContext _, IKeyboard mockKeyboard, IMouse _) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockKeyboard.KeyUp += Raise.Event<Action<IKeyboard, Key, int>>(mockKeyboard, Key.B, 0);
-
-        // Assert
-        this.mockKeyboardReactable.Received(1).Push(PushNotifications.KeyboardStateChangedId, expectedKeyState);
-    }
-
-    [Fact]
-    public void InternalMouseDown_WhenInvoked_ProcessesKeyboardMouseDown()
-    {
-        // Arrange
-        var expectedMouseState = new MouseStateData { Button = VelaptorButton.LeftButton, ButtonIsDown = true };
-        (IInputContext _, IKeyboard _, IMouse mockMouse) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockMouse.MouseDown += Raise.Event<Action<IMouse, SilkMouseButton>>(mockMouse, SilkMouseButton.Left);
-
-        // Assert
-        this.mockMouseReactable.Received(1).Push(PushNotifications.MouseStateChangedId, expectedMouseState);
-    }
-
-    [Fact]
-    public void InternalMouseUp_WhenInvoked_ProcessesKeyboardMouseUp()
-    {
-        // Arrange
-        var expectedMouseState = new MouseStateData { Button = VelaptorButton.LeftButton, ButtonIsDown = false };
-        (IInputContext _, IKeyboard _, IMouse mockMouse) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockMouse.MouseUp += Raise.Event<Action<IMouse, SilkMouseButton>>(mockMouse, SilkMouseButton.Left);
-
-        // Assert
-        this.mockMouseReactable.Received(1).Push(PushNotifications.MouseStateChangedId, expectedMouseState);
-    }
-
-    [Theory]
-    [InlineData(10, MouseScrollDirection.ScrollUp)]
-    [InlineData(-10, MouseScrollDirection.ScrollDown)]
-    [InlineData(0, MouseScrollDirection.None)]
-    public void InternalMouseScroll_WhenInvoked_ProcessesKeyboardMouseScroll(int wheelPos, MouseScrollDirection direction)
-    {
-        // Arrange
-        var expectedMouseState = new MouseStateData
-        {
-            ScrollWheelValue = wheelPos,
-            ScrollDirection = direction,
-        };
-        (IInputContext _, IKeyboard _, IMouse mockMouse) = MockInputContext();
-
-        var wheelData = new ScrollWheel(44, wheelPos);
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockMouse.Scroll += Raise.Event<Action<IMouse, ScrollWheel>>(mockMouse, wheelData);
-
-        // Assert
-        this.mockMouseReactable.Received(1).Push(PushNotifications.MouseStateChangedId, expectedMouseState);
-    }
-
-    [Fact]
-    public void InternalMouseMove_WhenInvoked_ProcessesKeyboardMouseMove()
-    {
-        // Arrange
-        var expectedMouseState = new MouseStateData { X = 10, Y = 20, };
-        (IInputContext _, IKeyboard _, IMouse mockMouse) = MockInputContext();
-
-        var sut = CreateSystemUnderTest();
-        sut.Show();
-        this.mockSilkWindow.Load += Raise.Event<Action>();
-
-        // Act
-        mockMouse.MouseMove += Raise.Event<Action<IMouse, Vector2>>(mockMouse, new Vector2(10, 20));
-
-        // Assert
-        this.mockMouseReactable.Received(1).Push(PushNotifications.MouseStateChangedId, expectedMouseState);
-    }
     #endregion
 
     /// <summary>
     /// Mocks the input context with a single keyboard and mouse.
     /// </summary>
     /// <returns>The mocked input, keyboard, and mouse objects.</returns>
-    private (IInputContext inputContext, IKeyboard keyboard, IMouse mouse) MockInputContext()
+    private (IInputContext InputContext, ISilkKeyboard Keyboard, IMouse Mouse) MockInputContext()
     {
         var mockInputContext = Substitute.For<IInputContext>();
 
-        var mockKeyboard = Substitute.For<IKeyboard>();
+        var mockKeyboard = Substitute.For<ISilkKeyboard>();
         var mockMouse = Substitute.For<IMouse>();
 
-        var keyboards = new List<IKeyboard>([mockKeyboard]);
+        var keyboards = new List<ISilkKeyboard>([mockKeyboard]);
         var mice = new List<IMouse>([mockMouse]);
 
         mockInputContext.Keyboards.Returns(keyboards);

@@ -23,7 +23,7 @@ public class KeyCodeExtensionsTests
     /// Gets the data for testing the <see cref="KeyCodeExtensions.ToChar(KeyCode, bool)"/> method.
     /// </summary>
     public static TheoryData<KeyCode, bool, char> ToCharTestData =>
-        new ()
+        new()
         {
             { KeyCode.A, true, 'A' },
             { KeyCode.A, false, 'a' },
@@ -174,7 +174,7 @@ public class KeyCodeExtensionsTests
     {
         // Arrange
         var keyCodes = CreateDefaultTestData();
-        var numPadKeys = KeyboardKeyGroups.GetNumpadNumberKeys();
+        var numPadKeys = KeyboardKeyGroups.GetNumPadNumberKeys();
         var standardNumKeys = KeyboardKeyGroups.GetStandardNumberKeys();
         SetKeysToValue(numPadKeys, keyCodes, true);
         SetKeysToValue(standardNumKeys, keyCodes, true);
@@ -213,7 +213,7 @@ public class KeyCodeExtensionsTests
         var letterKeys = KeyboardKeyGroups.GetLetterKeys();
         var symbolKeys = KeyboardKeyGroups.GetSymbolKeys();
         var standardNumKeys = KeyboardKeyGroups.GetStandardNumberKeys();
-        var numPadKeys = KeyboardKeyGroups.GetNumpadNumberKeys();
+        var numPadKeys = KeyboardKeyGroups.GetNumPadNumberKeys();
         SetKeysToValue(letterKeys, keyCodes, true);
         SetKeysToValue(symbolKeys, keyCodes, true);
         SetKeysToValue(standardNumKeys, keyCodes, true);
@@ -236,7 +236,7 @@ public class KeyCodeExtensionsTests
         var letterKeys = KeyboardKeyGroups.GetLetterKeys();
         var symbolKeys = KeyboardKeyGroups.GetSymbolKeys();
         var standardNumKeys = KeyboardKeyGroups.GetStandardNumberKeys();
-        var numPadKeys = KeyboardKeyGroups.GetNumpadNumberKeys();
+        var numPadKeys = KeyboardKeyGroups.GetNumPadNumberKeys();
         SetKeysToValue(letterKeys, keyCodes, false);
         SetKeysToValue(symbolKeys, keyCodes, false);
         SetKeysToValue(standardNumKeys, keyCodes, false);

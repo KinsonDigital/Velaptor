@@ -14,7 +14,7 @@ using HardwareInfo = global::Hardware.Info.HardwareInfo;
 [ExcludeFromCodeCoverage(Justification = "Not worth testing due to library calls.")]
 internal class CpuService : ICpuService
 {
-    private readonly HardwareInfo hw = new ();
+    private readonly HardwareInfo hw = new();
     private readonly IPlatform platform;
 
     /// <summary>

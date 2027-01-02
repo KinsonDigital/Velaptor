@@ -126,5 +126,5 @@ public class TexturePathResolverTests
     /// Creates a new instance of <see cref="TexturePathResolver"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private TexturePathResolver CreateSystemUnderTest() => new (this.mockAppService, this.mockFile, this.mockPath);
+    private TexturePathResolver CreateSystemUnderTest() => new(this.mockAppService, this.mockFile, this.mockPath);
 }

@@ -6,9 +6,9 @@ namespace Velaptor.WebGpu.Buffers;
 
 using System;
 using System.Linq;
-using ExtensionMethods;
 using Batching;
 using Carbonate;
+using ExtensionMethods;
 using Factories;
 
 /// <summary>
@@ -38,7 +38,7 @@ internal sealed class LineGpuBuffer : WebGpuBufferBase<LineBatchItem>
     /// Initializes a new instance of the <see cref="LineGpuBuffer"/> class.
     /// </summary>
     /// <param name="grfxDevice">The graphics device.</param>
-    /// <param name="reactableFactory">Creates reactables.</param>
+    /// <param name="reactableFactory">Creates reactables for sending and receiving notifications with or without data.</param>
     public LineGpuBuffer(IGraphicsDevice grfxDevice, IReactableFactory reactableFactory)
         : base(grfxDevice)
     {

@@ -12,12 +12,12 @@ using Batching;
 using Buffers;
 using Carbonate;
 using Content;
+using Factories;
 using Graphics;
 using Graphics.Renderers;
 using Graphics.Renderers.Exceptions;
 using NativeInterop.WebGpu;
 using Velaptor.Batching;
-using Factories;
 using NETRect = System.Drawing.Rectangle;
 
 /// <inheritdoc cref="ITextureRenderer"/>

@@ -26,11 +26,11 @@ public abstract class Window : IWindow
 {
     private readonly IWindow nativeWindow;
     private readonly IBatcher batcher;
-    private readonly IAppInput<KeyboardState> keyboard;
+    private readonly IKeyboard keyboard;
     private readonly IContentManager contentManager;
     private readonly ITextRenderer textRenderer;
-    private readonly Dictionary<decimal, (string text, SizeF size)> fpsCache = new ();
-    private readonly Queue<decimal> cacheInsertionOrder = new ();
+    private readonly Dictionary<decimal, (string Text, SizeF Size)> fpsCache = new();
+    private readonly Queue<decimal> cacheInsertionOrder = new();
     private KeyboardState prevKeyState;
     private IFont? font;
     private bool vpsVisible;
@@ -45,7 +45,7 @@ public abstract class Window : IWindow
         this.batcher = IoC.Container.GetInstance<IBatcher>();
         this.contentManager = IoC.Container.GetInstance<IContentManager>();
         this.textRenderer = IoC.Container.GetInstance<ITextRenderer>();
-        this.keyboard = IoC.Container.GetInstance<IAppInput<KeyboardState>>();
+        this.keyboard = IoC.Container.GetInstance<IKeyboard>();
 
         // Eagerly create the render coordinator and batch manager so they subscribe
         // to their reactables BEFORE the window fires GLInitializedId.
@@ -75,7 +75,7 @@ public abstract class Window : IWindow
         IBatcher batcher,
         IContentManager contentManager,
         ITextRenderer textRenderer,
-        IAppInput<KeyboardState> keyboard)
+        IKeyboard keyboard)
     {
         ArgumentNullException.ThrowIfNull(window);
         ArgumentNullException.ThrowIfNull(batcher);
@@ -341,18 +341,18 @@ public abstract class Window : IWindow
                 this.fpsCache.Remove(oldestKey);
             }
 
-            fpsData.text = roundedFps.ToString(CultureInfo.CurrentCulture);
-            var size = this.font.Measure(fpsData.text);
-            fpsData.size = size;
+            fpsData.Text = roundedFps.ToString(CultureInfo.CurrentCulture);
+            var size = this.font.Measure(fpsData.Text);
+            fpsData.Size = size;
 
             this.fpsCache[roundedFps] = fpsData;
             this.cacheInsertionOrder.Enqueue(roundedFps);
         }
 
-        var halfWidth = fpsData.size.Width / 2f;
-        var halfHeight = fpsData.size.Height / 2f;
+        var halfWidth = fpsData.Size.Width / 2f;
+        var halfHeight = fpsData.Size.Height / 2f;
 
-        this.textRenderer.Render(this.font, fpsData.text, new Vector2(halfWidth + 10, Height - (halfHeight + 10)), FpsDisplayColor);
+        this.textRenderer.Render(this.font, fpsData.Text, new Vector2(halfWidth + 10, Height - (halfHeight + 10)), FpsDisplayColor);
     }
 
     /// <summary>

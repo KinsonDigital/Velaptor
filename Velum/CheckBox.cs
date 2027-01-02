@@ -23,7 +23,7 @@ public sealed class CheckBox : Control
     private readonly IShapeRenderer shapeRenderer;
     private readonly ITextRenderer textRenderer;
     private readonly IContentManager contentManager;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly IDisposable subscription;
     private readonly Color markEnabledClr = Color.FromArgb(255, 89, 149, 224);
     private readonly Color markDisabledClr;

@@ -101,6 +101,11 @@ Prefer a different platform? You can also support via [Open Collective](https://
 
 <br/>
 
+
+<h2 style="font-weight:bold;" align="center">Third-Party Notices</h2>
+
+**Velaptor** bundles a copy of the [SDL Game Controller DB](https://github.com/mdqinc/SDL_GameControllerDB), a community-maintained collection of game controller mappings.  The database is stored in this repository at `Velaptor/Input/game-controller-db.txt` and is embedded into the library to provide accurate button, axis, and sensor layouts across a wide range of controllers and platforms.  Attribution and license terms for this data are included with the file itself and remain available in the upstream project.
+
 ---
 
 ### 🏆 Current Sponsors
@@ -109,6 +114,7 @@ Special thanks to the amazing individuals and organizations keeping Velaptor ali
 
 <!-- github-sponsors-start -->
 
+[![GitHub Avatar](https://github.com/eddiejaoude.png?size=50)](https://github.com/eddiejaoude)
 [![GitHub Avatar](https://github.com/imgrammy.png?size=50)](https://github.com/imgrammy)
 
 <!-- github-sponsors-end -->

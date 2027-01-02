@@ -68,7 +68,7 @@ public class FontLoaderTests
         GlyphMetrics[] glyphMetricData1 =
         [
             GenerateMetricData(0),
-            GenerateMetricData(10)
+            GenerateMetricData(10),
         ];
 
         // Mock for full file paths with metadata
@@ -629,7 +629,7 @@ public class FontLoaderTests
     /// Creates an instance of <see cref="AtlasLoader"/> for the purpose of testing.
     /// </summary>
     /// <returns>The instance to test.</returns>
-    private FontLoader CreateSystemUnderTest() => new (
+    private FontLoader CreateSystemUnderTest() => new(
         this.mockFontPathResolver,
         this.mockTextureFactory,
         this.mockReactableFactory,

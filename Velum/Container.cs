@@ -15,14 +15,14 @@ public class Container : Control
     private const int TitleBarHalfHeight = TitleBarHeight / 2;
     private const float BorderThickness = 3f;
     private readonly IShapeRenderer shapeRenderer;
-    private readonly IAppInput<MouseState> mouse;
+    private readonly IMouse mouse;
     private readonly Label titleBarText;
     private Color titleBarClr = Color.FromArgb(255, 45, 74, 117);
     private readonly Color titleBarMouseNotOverClr = Color.FromArgb(255, 45, 74, 117);
     private readonly Color titleBarMouseOverClr = Color.FromArgb(255, 55, 91, 142);
     private readonly Color borderClr = Color.FromArgb(255, 45, 74, 117);
     private readonly IDisposable subscription;
-    private Layout layout = new ();
+    private Layout layout = new();
     private RectShape area;
     private RectShape titleBar;
     private Vector2 logicalPosition;
@@ -304,7 +304,6 @@ public class Container : Control
         // This means that the width and height will have to be calculated by adding the half thickness of
         // the border as long as the border is set to visible.  This is to prevent half of the border being rendered
         // internally and overlapping any of the edges of controls when rendering
-
         const float halfBorderThickness = BorderThickness / 2f;
         var titleBarOffset = TitleBarVisible ? TitleBarHeight : 0f;
 

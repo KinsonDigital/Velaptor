@@ -7,11 +7,11 @@ namespace VelaptorTesting.Scenes;
 using System;
 using System.Numerics;
 using System.Text;
-using Velum;
 using Velaptor;
 using Velaptor.Factories;
 using Velaptor.Input;
 using Velaptor.Scene;
+using Velum;
 
 /// <summary>
 /// Used to test that the mouse works correctly.
@@ -20,8 +20,8 @@ public class MouseScene : SceneBase
 {
     private readonly BackgroundManager backgroundManager;
     private readonly Label lblMouseState;
-    private readonly IAppInput<MouseState>? mouse;
-    private readonly StringBuilder mouseText = new ();
+    private readonly IMouse? mouse;
+    private readonly StringBuilder mouseText = new();
     private MouseScrollDirection scrollDirection;
 
     /// <summary>

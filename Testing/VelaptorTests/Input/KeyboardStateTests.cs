@@ -19,7 +19,7 @@ using Xunit;
 public class KeyboardStateTests
 {
     private const char InvalidCharacter = '□';
-    private readonly Dictionary<KeyCode, bool> keyStates = new ();
+    private readonly Dictionary<KeyCode, bool> keyStates = new();
 
     /// <summary>
     /// Initializes a new instance of the <see cref="KeyboardStateTests"/> class.
@@ -35,7 +35,7 @@ public class KeyboardStateTests
     }
 
     public static TheoryData<KeyCode, bool> StandardNumberKeyCodeData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -63,7 +63,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> StandardNumberKeysWithShiftDownCharacterData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -81,7 +81,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> StandardNumberKeysWithShiftUpCharacterData =>
-        new ()
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -98,8 +98,8 @@ public class KeyboardStateTests
             // ReSharper restore MultipleSpaces
         };
 
-    public static TheoryData<KeyCode, bool> NumpadNumberKeyCodeData =>
-        new ()
+    public static TheoryData<KeyCode, bool> NumPadNumberKeyCodeData =>
+        new()
         {
             // ReSharper disable MultipleSpaces
             //              key param       expected param
@@ -127,7 +127,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> LetterKeyUpperCaseCharacterData =>
-        new ()
+        new()
         {
             { KeyCode.A, 'A' },
             { KeyCode.B, 'B' },
@@ -159,7 +159,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> LetterKeyLowerCaseCharacterData =>
-        new ()
+        new()
         {
             { KeyCode.A, 'a' },
             { KeyCode.B, 'b' },
@@ -191,7 +191,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> SymbolKeyCharacterWithShiftUpData =>
-        new ()
+        new()
         {
             { KeyCode.Equal, '=' },
             { KeyCode.Comma, ',' },
@@ -211,7 +211,7 @@ public class KeyboardStateTests
         };
 
     public static TheoryData<KeyCode, char> SymbolKeyCharacterWithShiftDownData =>
-        new ()
+        new()
         {
             { KeyCode.Equal, '+' },
             { KeyCode.Comma, '<' },
@@ -238,6 +238,26 @@ public class KeyboardStateTests
             { KeyCode.KeyPadSubtract, '-' },
             { KeyCode.Equal, '+' },
         };
+
+    #region Invariant Tests
+    [Fact]
+    public void KeyCode_WhenGettingNonNegativeKeyCount_DoesNotExceedMaskCapacity()
+    {
+        // KeyboardState stores every key as one bit across two 64-bit masks, which gives
+        // it 128 slots in total. Adding new keys to the KeyCode enum can push the count
+        // past that limit, and the extra keys would silently share or overwrite existing
+        // bits. This test guards that limit: if it fails, add another mask in
+        // KeyboardState so every key still has its own bit.
+
+        // Arrange
+        var nonNegativeKeyCount = Enum.GetValues<KeyCode>().Count(key => (int)key >= 0);
+
+        // Act & Assert
+        nonNegativeKeyCount.ShouldBeLessThanOrEqualTo(
+            128,
+            "KeyboardState only has 128 bits in its two masks. Increase the mask count if new KeyCode values were added.");
+    }
+    #endregion
 
     #region Prop Tests
     [Fact]
@@ -327,7 +347,20 @@ public class KeyboardStateTests
 
     #region Method Tests
     [Fact]
-    public void GetDownKeys_WhenInvoked_ReturnsCorrectResult()
+    public void GetDownKeys_WithNoDownKeys_ReturnsEmpty()
+    {
+        // Arrange
+        var state = new KeyboardState();
+
+        // Act
+        var actual = state.GetDownKeys();
+
+        // Assert
+        actual.ToArray().ShouldBeEmpty();
+    }
+
+    [Fact]
+    public void GetDownKeys_WithDownKeys_ReturnsCorrectResult()
     {
         // Arrange
         var expected = new[]
@@ -381,15 +414,15 @@ public class KeyboardStateTests
     }
 
     [Theory]
-    [MemberData(nameof(NumpadNumberKeyCodeData))]
-    public void AnyNumpadNumberKeysDown_WhenInvokedWithNumberKeyDown_ReturnsTrue(KeyCode key, bool expected)
+    [MemberData(nameof(NumPadNumberKeyCodeData))]
+    public void AnyNumPadNumberKeysDown_WhenInvokedWithNumberKeyDown_ReturnsTrue(KeyCode key, bool expected)
     {
         // Arrange
         var state = new KeyboardState();
         state.SetKeyState(key, expected);
 
         // Act
-        var actual = state.AnyNumpadNumberKeysDown();
+        var actual = state.AnyNumPadNumberKeysDown();
 
         // Assert
         actual.ShouldBe(expected);
@@ -461,7 +494,6 @@ public class KeyboardStateTests
 
     [Theory]
     [MemberData(nameof(StandardNumberKeysWithShiftDownCharacterData))]
-    [SuppressMessage("csharpsquid|Methods should not have identical implementations", "S4144", Justification = "Intentional")]
     public void KeyToChar_WithShiftKeyDownAndStandardNumberAndSymbolKeys_ReturnsCorrectResult(KeyCode key, char expected)
     {
         // Arrange
@@ -478,7 +510,6 @@ public class KeyboardStateTests
 
     [Theory]
     [MemberData(nameof(SymbolKeyCharacterWithShiftDownData))]
-    [SuppressMessage("csharpsquid|Methods should not have identical implementations", "S4144", Justification = "Intentional")]
     public void KeyToChar_WithShiftKeyDownAndSymbolKeys_ReturnsCorrectResult(KeyCode key, char expected)
     {
         // Arrange
@@ -511,7 +542,6 @@ public class KeyboardStateTests
 
     [Theory]
     [MemberData(nameof(SymbolKeyCharacterWithShiftUpData))]
-    [SuppressMessage("csharpsquid|Methods should not have identical implementations", "S4144", Justification = "Intentional")]
     public void KeyToChar_WithShiftKeyUpAndSymbolKeys_ReturnsCorrectResult(KeyCode key, char expected)
     {
         // Arrange
@@ -528,7 +558,6 @@ public class KeyboardStateTests
 
     [Theory]
     [MemberData(nameof(StandardNumberKeysWithShiftUpCharacterData))]
-    [SuppressMessage("csharpsquid|Methods should not have identical implementations", "S4144", Justification = "Intentional")]
     public void KeyToChar_WithShiftKeyUpAndStandardNumberKeys_ReturnsCorrectResult(KeyCode key, char expected)
     {
         // Arrange
@@ -556,6 +585,22 @@ public class KeyboardStateTests
 
         // Assert
         actual.ShouldBe(InvalidCharacter);
+    }
+
+    [Theory]
+    [InlineData(int.MinValue)]
+    [InlineData(int.MaxValue)]
+    public void TryGetKeyIndex_WhenKeyIsInvalidValue_ReturnsFalse(int keyCode)
+    {
+        // Arrange
+        var key = (KeyCode)keyCode;
+
+        // Act
+        var actual = KeyboardState.TryGetKeyIndex(key, out var result);
+
+        // Assert
+        actual.ShouldBeFalse();
+        result.ShouldBe(-1);
     }
     #endregion
 
